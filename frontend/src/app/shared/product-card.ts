@@ -1,0 +1,71 @@
+import { Component, inject, input, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Cart } from '../core/cart.service';
+import { KesPipe } from '../core/format';
+import { Toast } from '../core/toast.service';
+
+@Component({
+  selector: 'product-card',
+  imports: [RouterLink, KesPipe, FormsModule],
+  template: `
+    @let p = product();
+    <article class="card flex h-full flex-col overflow-hidden">
+      <a [routerLink]="['/product', p.id]" class="relative block bg-asphalt px-4 pb-3 pt-4 text-white">
+        <div class="flex items-start justify-between gap-2">
+          <span class="tag bg-white/10 text-slate-200">{{ p.tyre_category_label }}</span>
+          @if (p.inspection) {
+            <span class="tag bg-road text-asphalt">Grade {{ p.inspection.grade }}</span>
+          } @else if (p.special_type) {
+            <span class="tag bg-white text-asphalt">{{ p.special_type }}</span>
+          }
+        </div>
+        <p class="display mt-6 text-[26px] font-extrabold tracking-tight">{{ p.size }}</p>
+        <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
+      </a>
+      <div class="flex flex-1 flex-col p-4">
+        <h3 class="text-base font-bold leading-snug"><a [routerLink]="['/product', p.id]" class="hover:underline">{{ p.brand }} {{ p.pattern }}</a></h3>
+        @if (p.inspection; as i) {
+          <p class="mt-1 text-[13px] text-slate-600">Tread {{ i.tread_depth_mm }} mm · ex-{{ i.country_of_origin }} · {{ i.status === 'passed' ? 'Inspection passed' : 'Inspection ' + i.status }}</p>
+          <div class="mt-2 h-1.5 rounded bg-slate-200" title="Tread depth vs 8 mm new">
+            <div class="h-1.5 rounded" [class]="+i.tread_depth_mm >= 6 ? 'bg-ok' : +i.tread_depth_mm >= 4.5 ? 'bg-road-dark' : 'bg-brake'" [style.width.%]="(+i.tread_depth_mm / 8) * 100"></div>
+          </div>
+        } @else {
+          <p class="mt-1 text-[13px] text-slate-600">Made {{ p.manufactured || '-' }} · {{ p.warranty.startsWith('Manufacturer') ? '5-year warranty' : p.warranty }}</p>
+        }
+        @if (p.compatible === true) {
+          <p class="mt-2 text-[13px] font-semibold text-ok">Fits your vehicle</p>
+        }
+        <div class="mt-auto pt-4">
+          <p class="display text-xl font-extrabold">{{ p.price | kes }} <span class="font-sans text-xs font-normal text-slate-500">each</span></p>
+          <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-road-dark' : 'text-ok'">
+            {{ p.available <= 0 ? 'Out of stock' : p.available <= 4 ? 'Only ' + p.available + ' left' : p.available + ' in stock' }}
+          </p>
+          <div class="mt-3 flex gap-2">
+            <select class="input !mt-0 !w-20" [(ngModel)]="qty" [disabled]="p.available <= 0" aria-label="Quantity">
+              @for (n of qtys(); track n) { <option [ngValue]="n">{{ n }}</option> }
+            </select>
+            <button class="btn-dark flex-1" (click)="add()" [disabled]="p.available <= 0">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `,
+  host: { class: 'block' },
+})
+export class ProductCard {
+  product = input.required<any>();
+  private cart = inject(Cart);
+  private toast = inject(Toast);
+  qty = 2;
+  qtys = () => Array.from({ length: Math.max(1, Math.min(8, this.product().available)) }, (_, i) => i + 1);
+
+  ngOnInit() {
+    const p = this.product();
+    this.qty = p.tyre_category === 'motorcycle' ? 1 : Math.min(p.tyre_category === 'commercial' ? 2 : 2, Math.max(1, p.available));
+  }
+  add() {
+    this.cart.add(this.product(), this.qty);
+    this.toast.show(`Added ${this.qty} x ${this.product().brand} ${this.product().size} to cart`);
+  }
+}

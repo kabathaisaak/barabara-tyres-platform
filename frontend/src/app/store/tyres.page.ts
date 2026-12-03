@@ -1,0 +1,169 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Api } from '../core/api.service';
+import { ProductCard } from '../shared/product-card';
+import { TyreGraphic } from '../shared/tyre-graphic';
+
+type Mode = 'size' | 'vehicle' | 'brand';
+
+@Component({
+  selector: 'tyres-page',
+  imports: [FormsModule, ProductCard, TyreGraphic, RouterLink],
+  template: `
+    <section class="bg-asphalt text-white">
+      <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
+        <div class="min-w-0">
+          <h1 class="text-[34px] font-extrabold sm:text-5xl">Tyres, spare parts and a workshop that finishes the job</h1>
+          <p class="mt-4 max-w-xl text-base text-slate-300">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
+
+          <div class="mt-6 rounded-xl bg-white p-4 text-ink shadow-xl sm:p-5">
+            <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold" role="tablist">
+              @for (m of modes; track m.v) {
+                <button role="tab" class="flex-1 rounded-md px-3 py-2" [class]="mode() === m.v ? 'bg-white shadow-sm' : 'text-slate-500'" (click)="mode.set(m.v)">{{ m.l }}</button>
+              }
+            </div>
+            @switch (mode()) {
+              @case ('size') {
+                <div class="mt-4 grid grid-cols-3 gap-2">
+                  <label class="field">Width<select class="input" [(ngModel)]="w"><option value="">Any</option>@for (x of f()?.widths; track x) {<option [value]="x">{{ x }}</option>}</select></label>
+                  <label class="field">Profile<select class="input" [(ngModel)]="pr"><option value="">Any</option>@for (x of f()?.profiles; track x) {<option [value]="x">{{ x }}</option>}</select></label>
+                  <label class="field">Rim<select class="input" [(ngModel)]="r"><option value="">Any</option>@for (x of f()?.rims; track x) {<option [value]="x">R{{ x }}</option>}</select></label>
+                </div>
+                <label class="field mt-3">Truck, motorcycle and farm sizes
+                  <select class="input" [(ngModel)]="other"><option value="">-</option>@for (x of f()?.other_sizes; track x) {<option [value]="x">{{ x }}</option>}</select>
+                </label>
+                <p class="mt-2 text-xs text-slate-500">The size is on your tyre's sidewall, for example 185/60 R15.</p>
+              }
+              @case ('vehicle') {
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <label class="field">Make<select class="input" [(ngModel)]="make" (ngModelChange)="model = ''"><option value="">Choose</option>@for (m of makes(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
+                  <label class="field">Model<select class="input" [(ngModel)]="model" [disabled]="!make"><option value="">Choose</option>@for (m of modelsFor(make); track m.id) {<option [value]="m.model">{{ m.model }}</option>}</select></label>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">@if (vehicleSize()) { Standard size: <b>{{ vehicleSize() }}</b> } @else { We'll match your vehicle's standard tyre size. }</p>
+              }
+              @case ('brand') {
+                <label class="field mt-4">Brand<select class="input" [(ngModel)]="brandPick"><option value="">All brands</option>@for (b of f()?.tyre_brands; track b) {<option [value]="b">{{ b }}</option>}</select></label>
+              }
+            }
+            <button class="btn-primary mt-4 w-full" (click)="search()">Show tyres</button>
+          </div>
+        </div>
+        <div class="order-first mx-auto aspect-square w-full max-w-[200px] sm:max-w-[320px] lg:order-none lg:max-w-[440px]">
+          <tyre-graphic [size]="heroSize()" [spin]="spin()" />
+        </div>
+      </div>
+      <div class="lane-line"></div>
+    </section>
+
+    <section class="wrap py-8">
+      <div class="flex gap-2 overflow-x-auto pb-2">
+        <button class="chip shrink-0" [class.chip-on]="!cat()" (click)="setCat('')">All tyres</button>
+        @for (c of f()?.tyre_categories; track c.value) {
+          <button class="chip shrink-0" [class.chip-on]="cat() === c.value" (click)="setCat(c.value)">{{ c.label.split(' (')[0] }} <span class="ml-1.5 text-xs opacity-60">{{ c.count }}</span></button>
+        }
+      </div>
+      <div class="mt-4 flex flex-wrap items-end gap-3">
+        <h2 class="mr-auto text-2xl font-extrabold">{{ products().length }} tyres{{ activeLabel() }}</h2>
+        <input class="input !mt-0 !w-56" placeholder="Search brand or pattern" [(ngModel)]="q" (keyup.enter)="load()" aria-label="Search" />
+        <select class="input !mt-0 !w-44" [(ngModel)]="sort" aria-label="Sort">
+          <option value="price">Price: low to high</option><option value="-price">Price: high to low</option><option value="brand">Brand A to Z</option>
+        </select>
+        @if (size() || brand() || cat() || q) { <button class="btn-ghost btn-sm" (click)="clear()">Clear filters</button> }
+      </div>
+      @if (cat() === 'grade') {
+        <p class="mt-4 rounded-lg border border-road/50 bg-road/10 p-3 text-sm">Every grade tyre has an inspection record: tread depth in mm, physical and sidewall condition, repair history, origin and photos. Open a tyre to see it.</p>
+      }
+      @if (loading()) {
+        <p class="py-16 text-center text-slate-500">Loading tyres…</p>
+      } @else if (!products().length) {
+        <div class="py-16 text-center">
+          <p class="text-lg font-semibold">No tyres match that search.</p>
+          <p class="mt-1 text-slate-500">We can import most sizes. <a routerLink="/services" fragment="quote" class="font-semibold underline">Request a quotation</a>.</p>
+        </div>
+      } @else {
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          @for (p of sorted(); track p.id) { <product-card [product]="p" /> }
+        </div>
+      }
+    </section>
+
+    <section class="bg-panel">
+      <div class="wrap grid gap-6 py-10 md:grid-cols-3">
+        @for (b of benefits; track b.t) {
+          <div><h3 class="text-lg font-extrabold">{{ b.t }}</h3><p class="mt-1 text-slate-600">{{ b.d }}</p></div>
+        }
+      </div>
+    </section>
+  `,
+})
+export class TyresPage {
+  private api = inject(Api);
+  modes: { v: Mode; l: string }[] = [{ v: 'size', l: 'By size' }, { v: 'vehicle', l: 'By vehicle' }, { v: 'brand', l: 'By brand' }];
+  benefits = [
+    { t: 'Inspected grade tyres', d: 'Ex-Japan and EU tyres graded A to C with measured tread depth and photos, so you know what you are buying.' },
+    { t: 'Fit it the same day', d: 'Add fitting and balancing at checkout and collect at Industrial Area or Thika Rd. Alignment from KES 2,500.' },
+    { t: 'Delivery across Kenya', d: 'Same-day delivery in Nairobi from KES 300, courier to other towns from KES 1,500.' },
+  ];
+  mode = signal<Mode>('size');
+  f = signal<any>(null);
+  vehicles = signal<any[]>([]);
+  products = signal<any[]>([]);
+  loading = signal(true);
+  cat = signal('');
+  size = signal('');
+  brand = signal('');
+  spin = signal(0);
+  w = ''; pr = ''; r = ''; other = ''; make = ''; model = ''; brandPick = ''; q = ''; sort = 'price';
+
+  makes = computed(() => [...new Set(this.vehicles().filter((v) => v.tyre_size).map((v) => v.make))]);
+  heroSize = computed(() => this.size() || '185/60R15');
+  activeLabel = computed(() => [this.size() && ` in ${this.size()}`, this.brand() && ` by ${this.brand()}`].filter(Boolean).join(''));
+  sorted = computed(() => {
+    const s = this.sort, list = [...this.products()];
+    return s === 'brand' ? list.sort((a, b) => a.brand.localeCompare(b.brand)) : list.sort((a, b) => (s === '-price' ? -1 : 1) * (a.price - b.price));
+  });
+
+  constructor() {
+    this.api.get('store/filters/').subscribe((f) => this.f.set(f));
+    this.api.get('vehicle-models/').subscribe((v) => this.vehicles.set(v));
+    this.load();
+  }
+  modelsFor(make: string) {
+    return this.vehicles().filter((v) => v.make === make && v.tyre_size);
+  }
+  vehicleSize() {
+    return this.vehicles().find((v) => v.make === this.make && v.model === this.model)?.tyre_size || '';
+  }
+  search() {
+    let size = '', brand = '';
+    if (this.mode() === 'size') size = this.other || (this.w && this.pr && this.r ? `${this.w}/${this.pr}R${this.r}` : '');
+    if (this.mode() === 'vehicle') size = this.vehicleSize();
+    if (this.mode() === 'brand') brand = this.brandPick;
+    if (this.mode() === 'size' && !size && (this.w || this.pr || this.r)) {
+      // partial size: filter client side after load
+      this.size.set(''); this.brand.set('');
+      this.load(true);
+    } else {
+      this.size.set(size); this.brand.set(brand);
+      this.load();
+    }
+    this.spin.update((s) => s + 120);
+  }
+  setCat(c: string) {
+    this.cat.set(c);
+    this.load();
+  }
+  clear() {
+    this.size.set(''); this.brand.set(''); this.cat.set(''); this.q = ''; this.w = this.pr = this.r = this.other = '';
+    this.load();
+  }
+  load(partial = false) {
+    this.loading.set(true);
+    this.api.get<any[]>('products/', { kind: 'tyre', tyre_category: this.cat(), size: this.size(), brand: this.brand(), q: this.q }).subscribe((ps) => {
+      if (partial) ps = ps.filter((p) => (!this.w || p.width == this.w) && (!this.pr || p.profile == this.pr) && (!this.r || Number(p.rim) == Number(this.r)));
+      this.products.set(ps);
+      this.loading.set(false);
+    });
+  }
+}
