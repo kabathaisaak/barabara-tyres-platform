@@ -103,7 +103,8 @@ export class PartsPage {
   cats = signal<any[]>([]);
   parts = signal<any[]>([]);
   loading = signal(true);
-  cat = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('cat') || '');
+  cat = signal('');
+  private route = inject(ActivatedRoute);
   vehicle = signal<{ make: string; model: string; year: string } | null>(this.saved());
   make = this.vehicle()?.make || '';
   model = this.vehicle()?.model || '';
@@ -116,7 +117,10 @@ export class PartsPage {
   constructor() {
     this.api.get('vehicle-models/').subscribe((v) => this.vehicles.set(v));
     this.api.get('store/filters/').subscribe((f) => this.cats.set(f.part_categories));
-    this.load();
+    this.route.queryParamMap.subscribe((q) => {
+      this.cat.set(q.get('cat') || '');
+      this.load();
+    });
   }
   private saved() {
     try { return JSON.parse(localStorage.getItem(VKEY) || 'null'); } catch { return null; }

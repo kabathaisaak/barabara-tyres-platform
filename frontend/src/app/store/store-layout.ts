@@ -1,10 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Api } from '../core/api.service';
 import { Cart } from '../core/cart.service';
 
 @Component({
   selector: 'store-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, NgTemplateOutlet],
   template: `
     <div class="bg-brake text-white">
       <p class="wrap flex justify-center gap-x-6 overflow-hidden whitespace-nowrap py-1.5 text-xs font-extrabold uppercase tracking-wider sm:text-[13px]">
@@ -12,31 +16,79 @@ import { Cart } from '../core/cart.service';
       </p>
     </div>
     <header class="sticky top-0 z-40 border-b-4 border-road bg-asphalt text-white">
-      <div class="wrap flex h-16 items-center gap-3">
+      <div class="flex h-16 items-center gap-3 px-4 lg:px-6">
+        <button class="grid h-10 w-10 place-items-center rounded-md border-2 border-white/20 lg:hidden" (click)="open.set(true)" aria-label="Open menu" [attr.aria-expanded]="open()">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
           <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-road bg-asphalt"><span class="h-2.5 w-2.5 rounded-full bg-road"></span></span>
           <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-road">Auto Tyres</span></span>
         </a>
-        <nav class="ml-4 hidden items-center gap-1 text-sm font-medium md:flex">
-          @for (l of links; track l.path) {
-            <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-road" [routerLinkActiveOptions]="{ exact: l.path === '/' }" class="rounded-md px-3 py-2 font-bold uppercase tracking-wide text-slate-200 hover:text-road">{{ l.label }}</a>
-          }
-        </nav>
         <div class="ml-auto flex items-center gap-2">
-          <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm text-slate-200 hover:text-white sm:inline">Track order</a>
+          <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm text-slate-200 hover:text-white sm:inline lg:hidden">Track order</a>
           <a routerLink="/cart" class="btn-primary btn-sm" aria-label="Cart">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2l2-8H6.2" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></svg>
             Cart <span class="rounded bg-asphalt px-1.5 text-xs text-road">{{ cart.count() }}</span>
           </a>
         </div>
       </div>
-      <nav class="wrap flex gap-1 overflow-x-auto pb-2 text-sm md:hidden">
-        @for (l of links.concat([{ path: '/track', label: 'Track' }]); track l.path) {
-          <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-road" [routerLinkActiveOptions]="{ exact: l.path === '/' }" class="shrink-0 rounded-md px-3 py-1.5 text-slate-200">{{ l.label }}</a>
-        }
-      </nav>
     </header>
-    <main class="min-h-[70vh]"><router-outlet /></main>
+    <div class="flex">
+      <aside class="sticky top-[68px] hidden h-[calc(100vh-68px)] w-64 shrink-0 overflow-y-auto border-r-4 border-road bg-asphalt lg:block">
+        <ng-container *ngTemplateOutlet="side" />
+      </aside>
+      <main class="min-h-[70vh] min-w-0 flex-1"><router-outlet /></main>
+    </div>
+
+    @if (open()) {
+      <div class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="absolute inset-0 bg-black/50" (click)="open.set(false)"></div>
+        <aside class="drawer-in absolute inset-y-0 left-0 flex w-[82%] max-w-[300px] flex-col overflow-y-auto border-r-4 border-road bg-asphalt">
+          <div class="flex items-center justify-between px-4 py-3">
+            <span class="display text-xl text-white">Menu</span>
+            <button class="grid h-9 w-9 place-items-center rounded-md text-white hover:bg-white/10" (click)="open.set(false)" aria-label="Close menu">✕</button>
+          </div>
+          <ng-container *ngTemplateOutlet="side" />
+        </aside>
+      </div>
+    }
+
+    <ng-template #side>
+      <nav class="flex flex-col gap-3 p-4 text-white" aria-label="Shop sections">
+        @for (sec of sections; track sec.path) {
+          @let on = isActive(sec.path);
+          <div class="rounded-xl" [class.bg-asphalt-2]="on">
+            <a [routerLink]="sec.path" (click)="open.set(false)"
+               class="flex items-center gap-3 rounded-xl border-2 px-3 py-3 font-extrabold uppercase tracking-wide transition"
+               [class]="on ? 'border-road bg-road text-asphalt shadow-[0_4px_0_#b38f00]' : 'border-white/15 text-white hover:border-road hover:text-road'">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-asphalt text-road' : 'bg-white/10 text-road'">
+                @switch (sec.icon) {
+                  @case ('tyre') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg> }
+                  @case ('part') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M10.5 2.5h3l.5 2.6 2 .9 2.2-1.5 2.1 2.1-1.5 2.2.9 2 2.6.5v3l-2.6.5-.9 2 1.5 2.2-2.1 2.1-2.2-1.5-2 .9-.5 2.6h-3l-.5-2.6-2-.9-2.2 1.5-2.1-2.1 1.5-2.2-.9-2-2.6-.5v-3l2.6-.5.9-2-1.5-2.2 2.1-2.1 2.2 1.5 2-.9z" /><circle cx="12" cy="12" r="3" /></svg> }
+                  @default { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg> }
+                }
+              </span>
+              <span class="flex-1 leading-tight">{{ sec.label }}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            @if (on && sec.subs().length) {
+              <ul class="px-2 pb-3 pt-2 text-sm">
+                @for (c of sec.subs(); track c.v) {
+                  <li>
+                    <a [routerLink]="sec.path" [queryParams]="c.v ? { cat: c.v } : {}" [fragment]="c.f" (click)="open.set(false)"
+                       class="flex items-center justify-between rounded-md px-3 py-1.5 font-semibold transition hover:bg-white/10 hover:text-road"
+                       [class.text-road]="c.v === currentCat()" [class.text-slate-300]="c.v !== currentCat()">
+                      <span>{{ c.l }}</span>@if (c.n !== undefined) { <span class="text-xs text-slate-500">{{ c.n }}</span> }
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+        <a routerLink="/track" (click)="open.set(false)" class="mt-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-300 hover:text-road">Track my order</a>
+      </nav>
+    </ng-template>
     <footer class="mt-16 bg-asphalt text-slate-300">
       <div class="lane-line"></div>
       <div class="wrap grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -63,9 +115,24 @@ import { Cart } from '../core/cart.service';
 })
 export class StoreLayout {
   cart = inject(Cart);
-  links = [
-    { path: '/', label: 'Tyres' },
-    { path: '/parts', label: 'Spare parts' },
-    { path: '/services', label: 'Workshop & booking' },
+  private router = inject(Router);
+  open = signal(false);
+  private f = signal<any>(null);
+  private url = toSignal(this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
+  currentCat = computed(() => new URL(this.url(), 'http://x').searchParams.get('cat') || '');
+  sections = [
+    { path: '/', label: 'Tyres', icon: 'tyre',
+      subs: computed(() => [{ v: '', l: 'All tyres', f: undefined as string | undefined, n: undefined as number | undefined }, ...(this.f()?.tyre_categories || []).map((c: any) => ({ v: c.value, l: c.label.split(' (')[0], f: undefined, n: c.count }))]) },
+    { path: '/parts', label: 'Spare parts', icon: 'part',
+      subs: computed(() => [{ v: '', l: 'All parts', f: undefined as string | undefined, n: undefined as number | undefined }, ...(this.f()?.part_categories || []).map((c: any) => ({ v: c.value, l: c.label, f: undefined, n: c.count }))]) },
+    { path: '/services', label: 'Workshop & booking', icon: 'tool', subs: computed(() => [] as any[]) },
   ];
+
+  constructor() {
+    inject(Api).get('store/filters/').subscribe((f) => this.f.set(f));
+  }
+  isActive(path: string) {
+    const p = this.url().split(/[?#]/)[0];
+    return path === '/' ? p === '/' || p.startsWith('/product') : p.startsWith(path);
+  }
 }

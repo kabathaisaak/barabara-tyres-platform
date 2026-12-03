@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from '../core/api.service';
 import { ProductCard } from '../shared/product-card';
 import { PartIcon } from '../shared/part-icon';
@@ -154,7 +154,12 @@ export class TyresPage {
   constructor() {
     this.api.get('store/filters/').subscribe((f) => this.f.set(f));
     this.api.get('vehicle-models/').subscribe((v) => this.vehicles.set(v));
-    this.load();
+    // the sidebar links here with ?cat=<category>
+    inject(ActivatedRoute).queryParamMap.subscribe((q) => {
+      this.cat.set(q.get('cat') || '');
+      this.load();
+      if (q.get('cat')) setTimeout(() => document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' }));
+    });
   }
   modelsFor(make: string) {
     return this.vehicles().filter((v) => v.make === make && v.tyre_size);
