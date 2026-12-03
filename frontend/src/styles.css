@@ -24,21 +24,20 @@
   h3 { font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
   .hl { color: var(--color-road); }
   /* Homepage hero: deep racing red with a lit spot behind the tyre */
-  .hero-bg {
-    background:
-      radial-gradient(55% 65% at 78% 42%, rgb(255 90 40 / 0.35), transparent 70%),
-      repeating-linear-gradient(115deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 14px),
-      linear-gradient(135deg, #a80f07 0%, #c8150b 45%, #6d0804 100%);
-  }
-  /* photos slide past behind the hero in an endless loop, under a red wash so the text stays readable */
-  .hero-bg { position: relative; isolation: isolate; overflow: hidden; }
+  /* Homepage hero: white, with photos sliding past in an endless loop.
+     A soft white fade sits only behind the text column so the photos show clearly on the right. */
+  .hero-bg { position: relative; isolation: isolate; overflow: hidden; background: #fff; }
   .hero-bg::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(90deg, rgb(140 12 6 / 0.9) 0%, rgb(150 14 7 / 0.72) 50%, rgb(110 8 4 / 0.5) 100%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.85) 45%, rgb(255 255 255 / 0.9));
   }
+  @media (min-width: 1024px) {
+    .hero-bg::before { background: linear-gradient(90deg, rgb(255 255 255 / 0.94) 0%, rgb(255 255 255 / 0.8) 42%, rgb(255 255 255 / 0) 62%); }
+  }
+  .hero-bg .hl { color: var(--color-brake); }
   .hero-slides { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
   .hero-track { display: flex; height: 100%; width: max-content; animation: hero-slide 70s linear infinite; }
-  .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; margin-right: 2rem; filter: saturate(0.85); }
+  .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; margin-right: 2rem; }
   @keyframes hero-slide { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .hero-track { animation: none; } }
   .hero-float { animation: hero-float 4s ease-in-out infinite; }

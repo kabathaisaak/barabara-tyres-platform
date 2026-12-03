@@ -12,7 +12,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
   selector: 'tyres-page',
   imports: [FormsModule, ProductCard, Tyre3D, PartIcon, RouterLink],
   template: `
-    <section class="hero-bg text-white">
+    <section class="hero-bg text-ink">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-track">
           @for (copy of [0, 1]; track copy) {
@@ -23,7 +23,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
       <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
         <div class="min-w-0">
           <h1 class="text-[52px] sm:text-7xl xl:text-[88px]">Tyres. Spare parts. <span class="hl">Workshop.</span><span class="mt-2 block text-[28px] sm:text-4xl"><span class="hl-box">All in one stop.</span></span></h1>
-          <p class="mt-5 max-w-xl text-lg font-medium text-white/90">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
+          <p class="mt-5 max-w-xl text-lg font-semibold text-slate-700">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
 
           <div class="mt-6 rounded-xl bg-white p-4 text-ink shadow-xl sm:p-5">
             <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold" role="tablist">
@@ -67,11 +67,11 @@ type Mode = 'size' | 'vehicle' | 'brand';
                 <tyre-3d class="relative h-full w-full" [size]="sl.size" [loadSpeed]="sl.loadSpeed" [category]="sl.category" />
               }
             </div>
-            <div class="mt-4 flex items-end justify-between gap-3">
+            <div class="mt-4 flex items-end justify-between gap-3 rounded-xl bg-white/90 p-3 shadow-lg backdrop-blur-sm">
               <div class="min-w-0">
-                <p class="text-xs font-extrabold uppercase tracking-wider text-road">{{ sl.label }}</p>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-brake">{{ sl.label }}</p>
                 <p class="display text-4xl sm:text-5xl">{{ sl.size }}</p>
-                @if (sl.price) { <p class="text-sm text-white/80">From <b class="text-white">KES {{ sl.price.toLocaleString('en-KE') }}</b> · {{ sl.count }} {{ sl.count === 1 ? 'option' : 'options' }}</p> }
+                @if (sl.price) { <p class="text-sm font-medium text-slate-700">From <b class="text-ink">KES {{ sl.price.toLocaleString('en-KE') }}</b> · {{ sl.count }} {{ sl.count === 1 ? 'option' : 'options' }}</p> }
               </div>
               @if (sl.price) { <button class="btn-primary btn-sm shrink-0" (click)="shopSize(sl.size)">Shop size</button> }
             </div>
