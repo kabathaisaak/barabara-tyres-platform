@@ -23,6 +23,13 @@
   h1, h2, .display { font-family: var(--font-display); font-weight: 400 !important; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98; }
   h3 { font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
   .hl { color: var(--color-road); }
+  /* Homepage hero: deep racing red with a lit spot behind the tyre */
+  .hero-bg {
+    background:
+      radial-gradient(55% 65% at 78% 42%, rgb(255 90 40 / 0.35), transparent 70%),
+      repeating-linear-gradient(115deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 14px),
+      linear-gradient(135deg, #a80f07 0%, #c8150b 45%, #6d0804 100%);
+  }
   .hl-box { background: var(--color-road); color: var(--color-asphalt); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   input, select, textarea { font-size: 16px; }
   :focus-visible { outline: 2px solid var(--color-road-dark); outline-offset: 2px; }

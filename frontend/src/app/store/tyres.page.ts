@@ -3,19 +3,19 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Api } from '../core/api.service';
 import { ProductCard } from '../shared/product-card';
-import { TyreGraphic } from '../shared/tyre-graphic';
+import { Tyre3D } from '../shared/tyre-3d';
 
 type Mode = 'size' | 'vehicle' | 'brand';
 
 @Component({
   selector: 'tyres-page',
-  imports: [FormsModule, ProductCard, TyreGraphic, RouterLink],
+  imports: [FormsModule, ProductCard, Tyre3D, RouterLink],
   template: `
-    <section class="bg-asphalt text-white">
+    <section class="hero-bg text-white">
       <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
         <div class="min-w-0">
           <h1 class="text-[52px] sm:text-7xl xl:text-[88px]">Tyres. Spare parts. <span class="hl">Workshop.</span><span class="mt-2 block text-[28px] sm:text-4xl"><span class="hl-box">All in one stop.</span></span></h1>
-          <p class="mt-5 max-w-xl text-lg font-medium text-slate-200">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
+          <p class="mt-5 max-w-xl text-lg font-medium text-white/90">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
 
           <div class="mt-6 rounded-xl bg-white p-4 text-ink shadow-xl sm:p-5">
             <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold" role="tablist">
@@ -52,25 +52,25 @@ type Mode = 'size' | 'vehicle' | 'brand';
         <div class="order-first mx-auto w-full max-w-[260px] sm:max-w-[360px] lg:order-none lg:max-w-[460px]" (mouseenter)="paused = true" (mouseleave)="paused = false">
           @if (slide(); as sl) {
             <div class="relative aspect-square">
-              <div class="absolute inset-0 rounded-full bg-road/10 blur-2xl"></div>
+              <div class="absolute inset-x-[12%] bottom-[2%] h-[10%] rounded-[50%] bg-black/45 blur-xl"></div>
               @if (sl.image) {
                 <img [src]="sl.image" [alt]="sl.size + ' tyre'" class="relative h-full w-full rounded-full object-cover" />
               } @else {
-                <tyre-graphic class="relative h-full w-full" [size]="sl.size" [loadSpeed]="sl.loadSpeed" [category]="sl.category" [spin]="spin()" />
+                <tyre-3d class="relative h-full w-full" [size]="sl.size" [loadSpeed]="sl.loadSpeed" [category]="sl.category" />
               }
             </div>
             <div class="mt-4 flex items-end justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-xs font-extrabold uppercase tracking-wider text-road">{{ sl.label }}</p>
                 <p class="display text-4xl sm:text-5xl">{{ sl.size }}</p>
-                @if (sl.price) { <p class="text-sm text-slate-300">From <b class="text-white">KES {{ sl.price.toLocaleString('en-KE') }}</b> · {{ sl.count }} {{ sl.count === 1 ? 'option' : 'options' }}</p> }
+                @if (sl.price) { <p class="text-sm text-white/80">From <b class="text-white">KES {{ sl.price.toLocaleString('en-KE') }}</b> · {{ sl.count }} {{ sl.count === 1 ? 'option' : 'options' }}</p> }
               </div>
               @if (sl.price) { <button class="btn-primary btn-sm shrink-0" (click)="shopSize(sl.size)">Shop size</button> }
             </div>
             @if (slides().length > 1 && !size()) {
               <div class="mt-3 flex gap-1.5" role="tablist" aria-label="Featured tyre sizes">
                 @for (x of slides(); track x.size; let i = $index) {
-                  <button role="tab" class="h-2 flex-1 rounded-full transition" [class]="i === idx() ? 'bg-road' : 'bg-white/20 hover:bg-white/40'" [attr.aria-label]="x.size" (click)="go(i)"></button>
+                  <button role="tab" class="h-2 flex-1 rounded-full transition" [class]="i === idx() ? 'bg-road' : 'bg-black/25 hover:bg-black/40'" [attr.aria-label]="x.size" (click)="go(i)"></button>
                 }
               </div>
             }
@@ -137,7 +137,6 @@ export class TyresPage {
   cat = signal('');
   size = signal('');
   brand = signal('');
-  spin = signal(0);
   w = ''; pr = ''; r = ''; other = ''; make = ''; model = ''; brandPick = ''; q = ''; sort = 'price';
 
   makes = computed(() => [...new Set(this.vehicles().filter((v) => v.tyre_size).map((v) => v.make))]);
@@ -194,7 +193,6 @@ export class TyresPage {
   }
   go(i: number) {
     this.idx.set(i % this.slides().length);
-    this.spin.update((s) => s + 360);
   }
   shopSize(sz: string) {
     this.size.set(sz);
@@ -215,7 +213,6 @@ export class TyresPage {
       this.size.set(size); this.brand.set(brand);
       this.load();
     }
-    this.spin.update((s) => s + 120);
   }
   setCat(c: string) {
     this.cat.set(c);
