@@ -176,3 +176,21 @@ class ReportTests(Base):
         c = self.staff.get("/api/admin/customers/", {"search": "Mwangi"}).data[0]
         h = self.staff.get(f"/api/admin/customers/{c['id']}/history/").data
         self.assertTrue(h)
+
+
+class ProductImageTests(Base):
+    def test_upload_and_remove_image(self):
+        import io
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", (40, 40), "black").save(buf, "PNG")
+        p = Product.objects.get(sku="TY-101")
+        r = self.staff.post(f"/api/admin/products/{p.id}/image/", {"image": SimpleUploadedFile("t.png", buf.getvalue(), "image/png")}, format="multipart")
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertIn("/media/products/", r.data["image"])
+        self.assertTrue(self.public.get(f"/api/products/{p.id}/").data["image"])
+        r = self.staff.delete(f"/api/admin/products/{p.id}/image/")
+        self.assertFalse(r.data["image"])

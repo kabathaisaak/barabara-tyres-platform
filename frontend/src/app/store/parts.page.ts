@@ -50,7 +50,12 @@ const VKEY = 'westlands.vehicle';
       </div>
       <div class="mt-4 divide-y divide-line rounded-lg border border-line">
         @for (p of parts(); track p.id) {
-          <div class="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div class="grid grid-cols-[64px_1fr] gap-3 p-4 sm:grid-cols-[64px_1fr_auto] sm:items-center">
+            @if (p.image) {
+              <img [src]="p.image" [alt]="p.name" loading="lazy" class="h-16 w-16 rounded-lg object-cover" />
+            } @else {
+              <div class="grid h-16 w-16 place-items-center rounded-lg bg-asphalt text-center text-[10px] font-extrabold uppercase leading-tight text-road">{{ p.part_category_label.split(' ')[0] }}</div>
+            }
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <a [routerLink]="['/product', p.id]" class="font-bold hover:underline">{{ p.name }}</a>
@@ -66,7 +71,7 @@ const VKEY = 'westlands.vehicle';
                 <p class="mt-1 text-[13px] text-slate-500">Fits {{ fitText(p) }}</p>
               }
             </div>
-            <div class="flex items-center gap-3 sm:justify-end">
+            <div class="col-span-2 flex items-center gap-3 sm:col-span-1 sm:justify-end">
               <div class="text-right">
                 <p class="display text-lg font-extrabold">{{ p.price | kes }}</p>
                 <p class="text-xs" [class]="p.available > 0 ? 'text-ok' : 'text-brake'">{{ p.available > 0 ? p.available + ' in stock' : 'Out of stock' }}</p>

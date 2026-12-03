@@ -17,8 +17,10 @@ import { TyreGraphic } from '../shared/tyre-graphic';
         <a [routerLink]="p.kind === 'tyre' ? '/' : '/parts'" class="text-sm text-slate-500 hover:underline">← Back to {{ p.kind === 'tyre' ? 'tyres' : 'spare parts' }}</a>
         <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
           <div class="min-w-0">
-            @if (p.kind === 'tyre') {
-              <div class="rounded-xl bg-asphalt p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" /></div></div>
+            @if (p.image) {
+              <img [src]="p.image" [alt]="p.display_name" class="aspect-square w-full rounded-xl bg-panel object-cover" />
+            } @else if (p.kind === 'tyre') {
+              <div class="rounded-xl bg-asphalt p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" [category]="p.tyre_category" /></div></div>
             } @else {
               <div class="grid aspect-[4/3] place-items-center rounded-xl bg-panel p-6 text-center">
                 <div><p class="display text-3xl font-extrabold">{{ p.part_number }}</p><p class="mt-2 text-slate-500">{{ p.part_category_label }}</p></div>

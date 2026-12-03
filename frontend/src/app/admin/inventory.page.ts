@@ -5,10 +5,11 @@ import { Api, apiError } from '../core/api.service';
 import { KesPipe, kes } from '../core/format';
 import { Toast } from '../core/toast.service';
 import { Modal } from '../shared/modal';
+import { TyreGraphic } from '../shared/tyre-graphic';
 
 @Component({
   selector: 'inventory-page',
-  imports: [FormsModule, DatePipe, KesPipe, Modal],
+  imports: [FormsModule, DatePipe, KesPipe, Modal, TyreGraphic],
   template: `
     <div class="flex flex-wrap items-end gap-3">
       <h1 class="mr-auto text-4xl sm:text-5xl">Inventory</h1>
@@ -32,12 +33,19 @@ import { Modal } from '../shared/modal';
       </div>
       <div class="mt-3 overflow-x-auto rounded-lg border border-line bg-white">
         <table class="tbl">
-          <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th>
+          <thead><tr><th>Image</th><th>SKU</th><th>Product</th><th>Category</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th>
             @for (w of warehouses(); track w.id) { <th class="num">{{ w.code }}</th> }
             <th class="num">Reserved</th><th class="num">Available</th><th></th></tr></thead>
           <tbody>
             @for (p of shown(); track p.id) {
               <tr [class.bg-red-50]="avail(p) <= p.reorder_level">
+                <td class="w-14">
+                  <button class="block h-12 w-12 overflow-hidden rounded-md bg-asphalt" (click)="edit(p)" [attr.aria-label]="'Image for ' + p.sku">
+                    @if (p.image) { <img [src]="p.image" alt="" class="h-full w-full object-cover" /> }
+                    @else if (p.kind === 'tyre') { <tyre-graphic class="h-full w-full" [size]="p.size" [category]="p.tyre_category" [showText]="false" /> }
+                    @else { <span class="grid h-full place-items-center text-[9px] font-bold uppercase text-road">No photo</span> }
+                  </button>
+                </td>
                 <td class="whitespace-nowrap font-mono text-xs">{{ p.sku }}</td>
                 <td><b>{{ p.display_name }}</b>@if (p.inspection) {<span class="tag ml-1 bg-road/30">Grade {{ p.inspection.grade }} · {{ p.inspection.tread_depth_mm }} mm</span>}</td>
                 <td class="whitespace-nowrap text-xs">{{ p.kind === 'tyre' ? p.tyre_category_label : p.part_category_label }}<br /><span class="text-slate-500">{{ p.origin }}</span></td>
@@ -122,6 +130,22 @@ import { Modal } from '../shared/modal';
           <label class="field">Reorder level<input type="number" class="input" [(ngModel)]="e.reorder_level" /></label>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" [(ngModel)]="e.is_active" /> Active in shop</label>
         </div>
+        @if (e.id) {
+          <div class="mt-4 flex flex-wrap items-center gap-4 border-t border-line pt-4">
+            <div class="h-24 w-24 overflow-hidden rounded-lg bg-asphalt">
+              @if (e.image) { <img [src]="e.image" alt="" class="h-full w-full object-cover" /> }
+              @else if (e.kind === 'tyre') { <tyre-graphic class="h-full w-full" [size]="e.size" [category]="e.tyre_category" [showText]="false" /> }
+            </div>
+            <div class="text-sm">
+              <p class="field">Product photo</p>
+              <p class="text-xs text-slate-500">JPG or PNG, square works best. Without a photo, tyres show a drawing to scale.</p>
+              <div class="mt-2 flex items-center gap-2">
+                <label class="btn-dark btn-sm cursor-pointer">Upload photo<input type="file" accept="image/*" class="sr-only" (change)="uploadImage(e, $event)" /></label>
+                @if (e.image) { <button class="btn-danger btn-sm" (click)="removeImage(e)">Remove</button> }
+              </div>
+            </div>
+          </div>
+        }
         @if (e.kind === 'part' && e.id) { <p class="mt-3 text-xs text-slate-500">Vehicle fitments are managed in Django admin (Products → Fitments).</p> }
         <button class="btn-primary mt-4" (click)="saveProduct(e)">Save product</button>
       </ui-modal>
@@ -212,9 +236,22 @@ export class InventoryPage {
   saveProduct(e: any) {
     const body = { ...e };
     if (body.kind === 'tyre') body.name = `${body.brand} ${body.pattern}`;
-    for (const k of ['stock', 'on_hand', 'reserved', 'inspection', 'fitments', 'available', 'compatible', 'display_name', 'manufactured', 'tyre_category_label', 'part_category_label']) delete body[k];
+    for (const k of ['image', 'stock', 'on_hand', 'reserved', 'inspection', 'fitments', 'available', 'compatible', 'display_name', 'manufactured', 'tyre_category_label', 'part_category_label']) delete body[k];
     const req = e.id ? this.api.patch(`admin/products/${e.id}/`, body) : this.api.post('admin/products/', body);
     req.subscribe({ next: () => { this.editing.set(null); this.load(); this.toast.show('Product saved'); }, error: (err) => this.toast.show(apiError(err), 'err') });
+  }
+  uploadImage(e: any, ev: Event) {
+    const file = (ev.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('image', file);
+    this.api.post(`admin/products/${e.id}/image/`, fd).subscribe({
+      next: (r) => { this.editing.set({ ...e, image: r.image }); this.load(); this.toast.show('Photo uploaded'); },
+      error: (err) => this.toast.show(apiError(err), 'err'),
+    });
+  }
+  removeImage(e: any) {
+    this.api.delete(`admin/products/${e.id}/image/`).subscribe(() => { this.editing.set({ ...e, image: null }); this.load(); this.toast.show('Photo removed'); });
   }
   openInspection(p: any) {
     const i = p.inspection || {};

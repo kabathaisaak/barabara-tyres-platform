@@ -71,6 +71,8 @@ def compatibility(product, v):
 
 
 class ProductAdminSerializer(ProductSerializer):
+    image = serializers.ImageField(read_only=True)
+
     stock = serializers.SerializerMethodField()
     on_hand = serializers.SerializerMethodField()
     reserved = serializers.SerializerMethodField()

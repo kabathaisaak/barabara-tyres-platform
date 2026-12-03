@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Cart } from '../core/cart.service';
 import { KesPipe } from '../core/format';
 import { Toast } from '../core/toast.service';
+import { TyreGraphic } from './tyre-graphic';
 
 @Component({
   selector: 'product-card',
-  imports: [RouterLink, KesPipe, FormsModule],
+  imports: [RouterLink, KesPipe, FormsModule, TyreGraphic],
   template: `
     @let p = product();
     <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#ffcc00]">
@@ -20,8 +21,17 @@ import { Toast } from '../core/toast.service';
             <span class="tag bg-white text-asphalt">{{ p.special_type }}</span>
           }
         </div>
-        <p class="display mt-5 text-4xl text-road">{{ p.size }}</p>
-        <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
+        <div class="mt-3 flex items-end justify-between gap-2">
+          <div class="min-w-0">
+            <p class="display text-4xl text-road">{{ p.size }}</p>
+            <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
+          </div>
+          @if (p.image) {
+            <img [src]="p.image" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-24 w-24 shrink-0 rounded-lg object-cover" />
+          } @else {
+            <tyre-graphic class="-mb-1 h-24 w-24 shrink-0" [size]="p.size" [category]="p.tyre_category" [showText]="false" />
+          }
+        </div>
       </a>
       <div class="flex flex-1 flex-col p-4">
         <h3 class="text-base font-bold leading-snug"><a [routerLink]="['/product', p.id]" class="hover:underline">{{ p.brand }} {{ p.pattern }}</a></h3>

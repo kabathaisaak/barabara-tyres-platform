@@ -76,6 +76,19 @@ class ProductAdminViewSet(viewsets.ModelViewSet):
         qs = Product.objects.all().select_related("inspection").prefetch_related("stock_levels", "fitments__vehicle", "inspection__photos")
         return filter_products(qs, self.request.query_params)
 
+    @action(detail=True, methods=["post", "delete"], parser_classes=[MultiPartParser, FormParser, JSONParser])
+    def image(self, request, pk=None):
+        """Upload (POST multipart 'image') or remove (DELETE) the product photo."""
+        product = self.get_object()
+        if product.image:
+            product.image.delete(save=False)
+        if request.method == "POST":
+            if "image" not in request.FILES:
+                return Response({"detail": "Choose an image file"}, status=400)
+            product.image = request.FILES["image"]
+        product.save()
+        return Response(self.get_serializer(product).data)
+
     @action(detail=True, methods=["put", "patch"])
     def inspection(self, request, pk=None):
         product = self.get_object()

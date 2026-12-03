@@ -41,6 +41,7 @@ class Product(models.Model):
     reorder_level = models.PositiveIntegerField(default=4)
     is_active = models.BooleanField(default=True)
     origin = models.CharField(max_length=10, choices=ORIGINS, default="imported")
+    image = models.ImageField(upload_to="products/", blank=True, help_text="Product photo. Tyres without one show a drawing to scale.")
 
     # Tyre attributes
     tyre_category = models.CharField(max_length=12, choices=TYRE_CATEGORIES, blank=True)

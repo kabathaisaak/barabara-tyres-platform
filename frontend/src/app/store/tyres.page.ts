@@ -49,14 +49,38 @@ type Mode = 'size' | 'vehicle' | 'brand';
             <button class="btn-primary mt-4 min-h-13 w-full text-base" (click)="search()">Find my tyres →</button>
           </div>
         </div>
-        <div class="order-first mx-auto aspect-square w-full max-w-[200px] sm:max-w-[320px] lg:order-none lg:max-w-[440px]">
-          <tyre-graphic [size]="heroSize()" [spin]="spin()" />
+        <div class="order-first mx-auto w-full max-w-[260px] sm:max-w-[360px] lg:order-none lg:max-w-[460px]" (mouseenter)="paused = true" (mouseleave)="paused = false">
+          @if (slide(); as sl) {
+            <div class="relative aspect-square">
+              <div class="absolute inset-0 rounded-full bg-road/10 blur-2xl"></div>
+              @if (sl.image) {
+                <img [src]="sl.image" [alt]="sl.size + ' tyre'" class="relative h-full w-full rounded-full object-cover" />
+              } @else {
+                <tyre-graphic class="relative h-full w-full" [size]="sl.size" [loadSpeed]="sl.loadSpeed" [category]="sl.category" [spin]="spin()" />
+              }
+            </div>
+            <div class="mt-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-road">{{ sl.label }}</p>
+                <p class="display text-4xl sm:text-5xl">{{ sl.size }}</p>
+                @if (sl.price) { <p class="text-sm text-slate-300">From <b class="text-white">KES {{ sl.price.toLocaleString('en-KE') }}</b> · {{ sl.count }} {{ sl.count === 1 ? 'option' : 'options' }}</p> }
+              </div>
+              @if (sl.price) { <button class="btn-primary btn-sm shrink-0" (click)="shopSize(sl.size)">Shop size</button> }
+            </div>
+            @if (slides().length > 1 && !size()) {
+              <div class="mt-3 flex gap-1.5" role="tablist" aria-label="Featured tyre sizes">
+                @for (x of slides(); track x.size; let i = $index) {
+                  <button role="tab" class="h-2 flex-1 rounded-full transition" [class]="i === idx() ? 'bg-road' : 'bg-white/20 hover:bg-white/40'" [attr.aria-label]="x.size" (click)="go(i)"></button>
+                }
+              </div>
+            }
+          }
         </div>
       </div>
       <div class="lane-line"></div>
     </section>
 
-    <section class="wrap py-8">
+    <section id="results" class="wrap scroll-mt-24 py-8">
       <div class="flex gap-2 overflow-x-auto pb-2">
         <button class="chip shrink-0" [class.chip-on]="!cat()" (click)="setCat('')">All tyres</button>
         @for (c of f()?.tyre_categories; track c.value) {
@@ -117,7 +141,33 @@ export class TyresPage {
   w = ''; pr = ''; r = ''; other = ''; make = ''; model = ''; brandPick = ''; q = ''; sort = 'price';
 
   makes = computed(() => [...new Set(this.vehicles().filter((v) => v.tyre_size).map((v) => v.make))]);
-  heroSize = computed(() => this.size() || '185/60R15');
+  allTyres = signal<any[]>([]);
+  idx = signal(0);
+  paused = false;
+  private timer: any;
+  /** One featured size per category for the hero slideshow. */
+  slides = computed(() => {
+    const order = ['new', '4x4', 'commercial', 'grade', 'motorcycle', 'special'];
+    const labels: Record<string, string> = { new: 'Saloon & hatchback', '4x4': '4x4 & SUV', commercial: 'Truck & bus', grade: 'Inspected grade', motorcycle: 'Boda boda & tuk-tuk', special: 'Low-profile performance' };
+    const out: any[] = [];
+    for (const c of order) {
+      const ps = this.allTyres().filter((p) => p.tyre_category === c && p.available > 0);
+      if (!ps.length) continue;
+      const bySize: Record<string, any[]> = {};
+      for (const p of ps) (bySize[p.size] ||= []).push(p);
+      const [sz, list] = Object.entries(bySize).sort((a, b) => b[1].length - a[1].length)[0];
+      const cheapest = list.reduce((a, b) => (+a.price <= +b.price ? a : b));
+      out.push({ size: sz, category: c, label: labels[c], loadSpeed: cheapest.load_speed, price: +cheapest.price, count: list.length, image: list.find((p) => p.image)?.image || '' });
+    }
+    return out;
+  });
+  slide = computed(() => {
+    if (this.size()) {
+      const p = this.allTyres().find((t) => t.size === this.size());
+      return { size: this.size(), category: p?.tyre_category || '', label: 'Your size', loadSpeed: p?.load_speed || '', price: 0, count: 0, image: '' };
+    }
+    return this.slides()[this.idx() % Math.max(1, this.slides().length)];
+  });
   activeLabel = computed(() => [this.size() && ` in ${this.size()}`, this.brand() && ` by ${this.brand()}`].filter(Boolean).join(''));
   sorted = computed(() => {
     const s = this.sort, list = [...this.products()];
@@ -125,6 +175,10 @@ export class TyresPage {
   });
 
   constructor() {
+    this.api.get<any[]>('products/', { kind: 'tyre' }).subscribe((t) => this.allTyres.set(t));
+    this.timer = setInterval(() => {
+      if (!this.paused && !this.size() && this.slides().length > 1) this.go(this.idx() + 1);
+    }, 3500);
     this.api.get('store/filters/').subscribe((f) => this.f.set(f));
     this.api.get('vehicle-models/').subscribe((v) => this.vehicles.set(v));
     this.load();
@@ -134,6 +188,19 @@ export class TyresPage {
   }
   vehicleSize() {
     return this.vehicles().find((v) => v.make === this.make && v.model === this.model)?.tyre_size || '';
+  }
+  ngOnDestroy() {
+    clearInterval(this.timer);
+  }
+  go(i: number) {
+    this.idx.set(i % this.slides().length);
+    this.spin.update((s) => s + 360);
+  }
+  shopSize(sz: string) {
+    this.size.set(sz);
+    this.brand.set('');
+    this.load();
+    document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' });
   }
   search() {
     let size = '', brand = '';
