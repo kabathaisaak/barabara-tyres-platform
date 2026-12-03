@@ -40,9 +40,6 @@
   .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; margin-right: 2rem; }
   @keyframes hero-slide { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .hero-track { animation: none; } }
-  .hero-float { animation: hero-float 4s ease-in-out infinite; }
-  @keyframes hero-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
-  @media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }
   .hl-box { background: var(--color-road); color: var(--color-asphalt); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   input, select, textarea { font-size: 16px; }
   :focus-visible { outline: 2px solid var(--color-road-dark); outline-offset: 2px; }
