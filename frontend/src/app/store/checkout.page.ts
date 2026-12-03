@@ -15,7 +15,7 @@ import { InvoiceDoc } from '../shared/invoice';
         <div class="mx-auto max-w-3xl">
           <div class="rounded-xl bg-asphalt p-6 text-white">
             <p class="text-sm font-semibold text-road">Order confirmed</p>
-            <h1 class="mt-1 text-4xl font-extrabold">{{ r.order.number }}</h1>
+            <h1 class="mt-1 text-5xl sm:text-6xl">{{ r.order.number }}</h1>
             <p class="mt-2 text-slate-300">
               @if (r.order.payment_status === 'paid') { Payment received. Your stock is allocated and the invoice is below. }
               @else if (r.order.payment_method === 'bank') { Pay by bank transfer using {{ r.order.number }} as the reference. We hold your items for 48 hours. }
@@ -35,12 +35,12 @@ import { InvoiceDoc } from '../shared/invoice';
         </div>
       } @else if (!cart.lines().length) {
         <div class="py-20 text-center">
-          <h1 class="text-3xl font-extrabold">Your cart is empty</h1>
+          <h1 class="text-4xl sm:text-5xl">Your cart is empty</h1>
           <p class="mt-2 text-slate-500">Find tyres by size or vehicle, or browse spare parts.</p>
           <div class="mt-5 flex justify-center gap-2"><a routerLink="/" class="btn-dark">Shop tyres</a><a routerLink="/parts" class="btn-ghost">Spare parts</a></div>
         </div>
       } @else {
-        <h1 class="text-3xl font-extrabold">Cart and checkout</h1>
+        <h1 class="text-4xl sm:text-5xl">Cart and checkout</h1>
         <form class="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]" (submit)="$event.preventDefault(); placeOrder()">
           <div class="grid min-w-0 content-start gap-6">
             <section class="card divide-y divide-line">

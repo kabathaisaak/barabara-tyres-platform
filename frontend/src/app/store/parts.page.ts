@@ -15,7 +15,7 @@ const VKEY = 'barabara.vehicle';
     <section class="border-b border-line bg-panel">
       <div class="wrap grid gap-6 py-8 lg:grid-cols-[1fr_1.2fr] lg:items-end">
         <div>
-          <h1 class="text-[34px] font-extrabold sm:text-[44px]">Spare parts that fit your vehicle</h1>
+          <h1 class="text-5xl sm:text-6xl">Spare parts that fit your vehicle</h1>
           <p class="mt-2 max-w-lg text-slate-600">Choose your vehicle and we check every part against its make, model and year. Local stock ships today; imported parts on request.</p>
         </div>
         <div class="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-[1fr_1fr_110px_auto] sm:items-end">
@@ -44,7 +44,7 @@ const VKEY = 'barabara.vehicle';
         }
       </div>
       <div class="mt-6 flex flex-wrap items-end gap-3">
-        <h2 class="mr-auto text-2xl font-extrabold">{{ parts().length }} parts</h2>
+        <h2 class="mr-auto text-3xl sm:text-4xl">{{ parts().length }} parts</h2>
         <input class="input !mt-0 !w-64" placeholder="Part name or number" [(ngModel)]="q" (keyup.enter)="load()" aria-label="Search parts" />
         <select class="input !mt-0 !w-40" [(ngModel)]="origin" (ngModelChange)="load()" aria-label="Origin"><option value="">Local & imported</option><option value="local">Local</option><option value="imported">Imported</option></select>
       </div>

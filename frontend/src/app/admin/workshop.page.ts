@@ -14,7 +14,7 @@ const STEPS = ['Check-in', 'Inspection', 'Job card', 'Customer approval', 'Assig
   imports: [FormsModule, DatePipe, KesPipe, Modal, InvoiceDoc],
   template: `
     <div class="flex flex-wrap items-end gap-3">
-      <h1 class="mr-auto text-3xl font-extrabold">Workshop</h1>
+      <h1 class="mr-auto text-4xl sm:text-5xl">Workshop</h1>
       <input class="input !mt-0 !w-56" placeholder="Job no., reg or customer" [(ngModel)]="q" (keyup.enter)="load()" />
       <button class="btn-primary btn-sm" (click)="startCheckin()">New check-in</button>
     </div>

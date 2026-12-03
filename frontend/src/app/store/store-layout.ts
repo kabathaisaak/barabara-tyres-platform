@@ -6,15 +6,20 @@ import { Cart } from '../core/cart.service';
   selector: 'store-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <header class="sticky top-0 z-40 bg-asphalt text-white">
+    <div class="bg-brake text-white">
+      <p class="wrap flex justify-center gap-x-6 overflow-hidden whitespace-nowrap py-1.5 text-xs font-extrabold uppercase tracking-wider sm:text-[13px]">
+        <span>Lipa na M-Pesa</span><span class="hidden sm:inline">Same-day delivery in Nairobi</span><span>Roadside help 24/7</span><span class="hidden md:inline">Inspected grade tyres</span>
+      </p>
+    </div>
+    <header class="sticky top-0 z-40 border-b-4 border-road bg-asphalt text-white">
       <div class="wrap flex h-16 items-center gap-3">
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
           <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-road bg-asphalt"><span class="h-2.5 w-2.5 rounded-full bg-road"></span></span>
-          <span class="display text-lg font-extrabold leading-none">Barabara<span class="block text-[11px] font-semibold tracking-wide text-slate-300">Tyres & Auto</span></span>
+          <span class="display text-2xl leading-none">Barabara<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-road">Tyres & Auto</span></span>
         </a>
         <nav class="ml-4 hidden items-center gap-1 text-sm font-medium md:flex">
           @for (l of links; track l.path) {
-            <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-road" [routerLinkActiveOptions]="{ exact: l.path === '/' }" class="rounded-md px-3 py-2 text-slate-200 hover:text-white">{{ l.label }}</a>
+            <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-road" [routerLinkActiveOptions]="{ exact: l.path === '/' }" class="rounded-md px-3 py-2 font-bold uppercase tracking-wide text-slate-200 hover:text-road">{{ l.label }}</a>
           }
         </nav>
         <div class="ml-auto flex items-center gap-2">
@@ -36,7 +41,7 @@ import { Cart } from '../core/cart.service';
       <div class="lane-line"></div>
       <div class="wrap grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p class="display text-lg font-extrabold text-white">Barabara Tyres & Auto</p>
+          <p class="display text-3xl text-white">Barabara <span class="text-road">Tyres & Auto</span></p>
           <p class="mt-2">New and grade tyres, local and imported spare parts, and a full tyre workshop.</p>
         </div>
         <div>

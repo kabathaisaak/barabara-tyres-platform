@@ -11,7 +11,7 @@ import { Modal } from '../shared/modal';
   imports: [FormsModule, DatePipe, KesPipe, Modal],
   template: `
     <div class="flex flex-wrap items-end gap-3">
-      <h1 class="mr-auto text-3xl font-extrabold">Customers</h1>
+      <h1 class="mr-auto text-4xl sm:text-5xl">Customers</h1>
       <input class="input !mt-0 !w-64" placeholder="Name, phone or registration" [(ngModel)]="q" (keyup.enter)="load()" />
       <select class="input !mt-0 !w-36" [(ngModel)]="kind" (ngModelChange)="load()"><option value="">All</option><option value="retail">Retail</option><option value="fleet">Fleet</option></select>
     </div>

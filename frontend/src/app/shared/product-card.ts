@@ -10,17 +10,17 @@ import { Toast } from '../core/toast.service';
   imports: [RouterLink, KesPipe, FormsModule],
   template: `
     @let p = product();
-    <article class="card flex h-full flex-col overflow-hidden">
+    <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#ffcc00]">
       <a [routerLink]="['/product', p.id]" class="relative block bg-asphalt px-4 pb-3 pt-4 text-white">
         <div class="flex items-start justify-between gap-2">
-          <span class="tag bg-white/10 text-slate-200">{{ p.tyre_category_label }}</span>
+          <span class="tag bg-white/10 text-slate-200">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
           @if (p.inspection) {
             <span class="tag bg-road text-asphalt">Grade {{ p.inspection.grade }}</span>
           } @else if (p.special_type) {
             <span class="tag bg-white text-asphalt">{{ p.special_type }}</span>
           }
         </div>
-        <p class="display mt-6 text-[26px] font-extrabold tracking-tight">{{ p.size }}</p>
+        <p class="display mt-5 text-4xl text-road">{{ p.size }}</p>
         <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
       </a>
       <div class="flex flex-1 flex-col p-4">
@@ -37,7 +37,7 @@ import { Toast } from '../core/toast.service';
           <p class="mt-2 text-[13px] font-semibold text-ok">Fits your vehicle</p>
         }
         <div class="mt-auto pt-4">
-          <p class="display text-xl font-extrabold">{{ p.price | kes }} <span class="font-sans text-xs font-normal text-slate-500">each</span></p>
+          <p class="display text-3xl">{{ p.price | kes }} <span class="font-sans text-xs font-normal text-slate-500">each</span></p>
           <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-road-dark' : 'text-ok'">
             {{ p.available <= 0 ? 'Out of stock' : p.available <= 4 ? 'Only ' + p.available + ' left' : p.available + ' in stock' }}
           </p>

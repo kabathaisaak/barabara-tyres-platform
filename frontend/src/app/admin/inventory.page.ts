@@ -11,7 +11,7 @@ import { Modal } from '../shared/modal';
   imports: [FormsModule, DatePipe, KesPipe, Modal],
   template: `
     <div class="flex flex-wrap items-end gap-3">
-      <h1 class="mr-auto text-3xl font-extrabold">Inventory</h1>
+      <h1 class="mr-auto text-4xl sm:text-5xl">Inventory</h1>
       <div class="flex gap-1 rounded-lg bg-white p-1 text-sm font-semibold">
         @for (t of tabs; track t.v) { <button class="rounded-md px-3 py-1.5" [class]="tab() === t.v ? 'bg-asphalt text-white' : ''" (click)="tab.set(t.v); t.v === 'moves' && loadMoves()">{{ t.l }}</button> }
       </div>

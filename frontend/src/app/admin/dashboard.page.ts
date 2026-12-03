@@ -12,7 +12,7 @@ import { KesPipe, kes } from '../core/format';
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="text-sm text-slate-500">{{ today | date: 'EEEE d MMMM y' }}</p>
-          <h1 class="text-3xl font-extrabold">{{ headline() }}</h1>
+          <h1 class="text-4xl sm:text-5xl">{{ headline() }}</h1>
         </div>
         <a routerLink="/admin/reports" class="btn-ghost btn-sm">Full reports</a>
       </div>

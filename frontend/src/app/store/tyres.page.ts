@@ -14,8 +14,8 @@ type Mode = 'size' | 'vehicle' | 'brand';
     <section class="bg-asphalt text-white">
       <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
         <div class="min-w-0">
-          <h1 class="text-[34px] font-extrabold sm:text-5xl">Tyres, spare parts and a workshop that finishes the job</h1>
-          <p class="mt-4 max-w-xl text-base text-slate-300">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
+          <h1 class="text-[52px] sm:text-7xl xl:text-[88px]">Tyres. Spare parts. <span class="hl">Workshop.</span><span class="mt-2 block text-[28px] sm:text-4xl"><span class="hl-box">All in one stop.</span></span></h1>
+          <p class="mt-5 max-w-xl text-lg font-medium text-slate-200">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
 
           <div class="mt-6 rounded-xl bg-white p-4 text-ink shadow-xl sm:p-5">
             <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold" role="tablist">
@@ -46,7 +46,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
                 <label class="field mt-4">Brand<select class="input" [(ngModel)]="brandPick"><option value="">All brands</option>@for (b of f()?.tyre_brands; track b) {<option [value]="b">{{ b }}</option>}</select></label>
               }
             }
-            <button class="btn-primary mt-4 w-full" (click)="search()">Show tyres</button>
+            <button class="btn-primary mt-4 min-h-13 w-full text-base" (click)="search()">Find my tyres →</button>
           </div>
         </div>
         <div class="order-first mx-auto aspect-square w-full max-w-[200px] sm:max-w-[320px] lg:order-none lg:max-w-[440px]">
@@ -64,7 +64,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
         }
       </div>
       <div class="mt-4 flex flex-wrap items-end gap-3">
-        <h2 class="mr-auto text-2xl font-extrabold">{{ products().length }} tyres{{ activeLabel() }}</h2>
+        <h2 class="mr-auto text-3xl sm:text-4xl">{{ products().length }} tyres{{ activeLabel() }}</h2>
         <input class="input !mt-0 !w-56" placeholder="Search brand or pattern" [(ngModel)]="q" (keyup.enter)="load()" aria-label="Search" />
         <select class="input !mt-0 !w-44" [(ngModel)]="sort" aria-label="Sort">
           <option value="price">Price: low to high</option><option value="-price">Price: high to low</option><option value="brand">Brand A to Z</option>
@@ -88,10 +88,10 @@ type Mode = 'size' | 'vehicle' | 'brand';
       }
     </section>
 
-    <section class="bg-panel">
-      <div class="wrap grid gap-6 py-10 md:grid-cols-3">
+    <section class="bg-asphalt text-white">
+      <div class="wrap grid gap-8 py-12 md:grid-cols-3">
         @for (b of benefits; track b.t) {
-          <div><h3 class="text-lg font-extrabold">{{ b.t }}</h3><p class="mt-1 text-slate-600">{{ b.d }}</p></div>
+          <div class="border-l-8 border-road pl-4"><h3 class="display text-2xl">{{ b.t }}</h3><p class="mt-2 text-slate-300">{{ b.d }}</p></div>
         }
       </div>
     </section>

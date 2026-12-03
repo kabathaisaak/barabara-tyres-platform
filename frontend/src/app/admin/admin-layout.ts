@@ -9,7 +9,7 @@ import { Auth } from '../core/auth.service';
     <div class="min-h-screen bg-panel lg:grid lg:grid-cols-[220px_1fr]">
       <aside class="bg-asphalt text-slate-300 lg:sticky lg:top-0 lg:h-screen">
         <div class="flex items-center justify-between px-4 py-4 lg:block">
-          <a routerLink="/admin" class="display text-lg font-extrabold text-white">Barabara <span class="text-road">Admin</span></a>
+          <a routerLink="/admin" class="display text-2xl text-white">Barabara <span class="text-road">Admin</span></a>
           <div class="flex gap-3 text-sm lg:hidden"><a routerLink="/" class="hover:text-white">Shop</a><button (click)="logout()" class="hover:text-white">Log out</button></div>
         </div>
         <nav class="flex gap-1 overflow-x-auto px-2 pb-3 text-sm lg:flex-col lg:overflow-visible">

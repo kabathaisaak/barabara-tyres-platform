@@ -10,7 +10,7 @@ import { BarList } from '../shared/bar-list';
   imports: [FormsModule, KesPipe, BarList, DatePipe],
   template: `
     <div class="flex flex-wrap items-end gap-3">
-      <h1 class="mr-auto text-3xl font-extrabold">Reports & analytics</h1>
+      <h1 class="mr-auto text-4xl sm:text-5xl">Reports & analytics</h1>
       <select class="input !mt-0 !w-44" [(ngModel)]="days" (ngModelChange)="load()"><option [ngValue]="7">Last 7 days</option><option [ngValue]="30">Last 30 days</option><option [ngValue]="90">Last 90 days</option><option [ngValue]="365">Last 12 months</option></select>
     </div>
     @if (r(); as r) {

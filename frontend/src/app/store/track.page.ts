@@ -12,7 +12,7 @@ const STATUS_LABEL: Record<string, string> = { confirmed: 'Confirmed', paid: 'Pa
   imports: [FormsModule, DatePipe, KesPipe, InvoiceDoc],
   template: `
     <div class="wrap py-8">
-      <h1 class="text-3xl font-extrabold">Track an order, job card or quotation</h1>
+      <h1 class="text-4xl sm:text-5xl">Track an order, job card or quotation</h1>
       <form class="mt-4 grid max-w-2xl gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end" (submit)="$event.preventDefault(); lookup()">
         <label class="field">Number<input class="input uppercase" name="ref" [(ngModel)]="refIn" placeholder="ORD-01001, JC-00501 or QT-01001" /></label>
         <label class="field">Phone used<input class="input" name="phone" [(ngModel)]="phoneIn" placeholder="07XX XXX XXX" /></label>

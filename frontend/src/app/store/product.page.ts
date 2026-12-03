@@ -27,7 +27,7 @@ import { TyreGraphic } from '../shared/tyre-graphic';
           </div>
           <div class="min-w-0">
             <p class="text-sm font-semibold text-slate-500">{{ p.kind === 'tyre' ? p.tyre_category_label : p.part_category_label }} · SKU {{ p.sku }}</p>
-            <h1 class="mt-1 text-3xl font-extrabold sm:text-4xl">{{ p.kind === 'tyre' ? p.brand + ' ' + p.pattern : p.name }}</h1>
+            <h1 class="mt-1 text-4xl sm:text-6xl">{{ p.kind === 'tyre' ? p.brand + ' ' + p.pattern : p.name }}</h1>
             @if (p.kind === 'tyre') { <p class="display mt-2 text-2xl font-bold">{{ p.size }} <span class="text-slate-500">{{ p.load_speed }}</span></p> }
             <p class="display mt-5 text-3xl font-extrabold">{{ p.price | kes }} <span class="font-sans text-sm font-normal text-slate-500">each, VAT incl.</span></p>
             <p class="mt-1 font-medium" [class]="p.available > 0 ? 'text-ok' : 'text-brake'">{{ p.available > 0 ? p.available + ' available across our branches' : 'Out of stock, request a quotation' }}</p>
@@ -53,7 +53,7 @@ import { TyreGraphic } from '../shared/tyre-graphic';
         @if (p.inspection; as i) {
           <section class="mt-10 rounded-xl border border-line p-5 sm:p-6">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 class="text-2xl font-extrabold">Inspection record</h2>
+              <h2 class="text-3xl sm:text-4xl">Inspection record</h2>
               <span class="tag" [class]="i.status === 'passed' ? 'bg-ok/10 text-ok' : 'bg-road/20'">{{ i.status === 'passed' ? 'Passed' : i.status }} · {{ i.inspected_by }}{{ i.inspected_at ? ', ' + date(i.inspected_at) : '' }}</span>
             </div>
             <div class="mt-5 grid gap-6 md:grid-cols-[280px_1fr]">
@@ -95,7 +95,7 @@ import { TyreGraphic } from '../shared/tyre-graphic';
 
         @if (related().length) {
           <section class="mt-12">
-            <h2 class="text-2xl font-extrabold">Other tyres in {{ p.size }}</h2>
+            <h2 class="text-3xl sm:text-4xl">Other tyres in {{ p.size }}</h2>
             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               @for (r of related(); track r.id) { <product-card [product]="r" /> }
             </div>

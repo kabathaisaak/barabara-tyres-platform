@@ -14,7 +14,7 @@ const ACTION = ['', 'Send PO, start documents', 'Documents complete, ship', 'Rec
   imports: [FormsModule, DatePipe, DecimalPipe, KesPipe, Modal],
   template: `
     <div class="flex flex-wrap items-end gap-3">
-      <h1 class="mr-auto text-3xl font-extrabold">Import management</h1>
+      <h1 class="mr-auto text-4xl sm:text-5xl">Import management</h1>
       <div class="flex gap-1 rounded-lg bg-white p-1 text-sm font-semibold">
         <button class="rounded-md px-3 py-1.5" [class]="tab() === 'po' ? 'bg-asphalt text-white' : ''" (click)="tab.set('po')">Purchase orders</button>
         <button class="rounded-md px-3 py-1.5" [class]="tab() === 'sup' ? 'bg-asphalt text-white' : ''" (click)="tab.set('sup')">Suppliers</button>

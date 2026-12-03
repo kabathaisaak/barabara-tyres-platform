@@ -10,7 +10,7 @@ import { KesPipe } from '../core/format';
   template: `
     <section class="bg-asphalt text-white">
       <div class="wrap py-10">
-        <h1 class="max-w-3xl text-[34px] font-extrabold sm:text-[44px]">Tyre workshop, booking and roadside help</h1>
+        <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and roadside help</h1>
         <p class="mt-3 max-w-2xl text-slate-300">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
         <ol class="mt-6 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 lg:grid-cols-8">
           @for (s of steps; track s; let i = $index) {
@@ -23,7 +23,7 @@ import { KesPipe } from '../core/format';
 
     <section class="wrap grid gap-8 py-10 lg:grid-cols-[1fr_1fr]">
       <div class="min-w-0">
-        <h2 class="text-2xl font-extrabold">Services and prices</h2>
+        <h2 class="text-3xl sm:text-4xl">Services and prices</h2>
         <div class="mt-4 overflow-x-auto rounded-lg border border-line">
           <table class="tbl">
             <thead><tr><th>Service</th><th>Unit</th><th class="num">Price</th></tr></thead>
