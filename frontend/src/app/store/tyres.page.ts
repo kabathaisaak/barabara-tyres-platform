@@ -15,7 +15,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-track">
           @for (copy of [0, 1]; track copy) {
-            @for (b of heroPhotos; track b) { <img [src]="b" alt="" /> }
+            @for (b of heroPhotos; track $index) { <img [src]="b" alt="" /> }
           }
         </div>
       </div>
@@ -125,8 +125,8 @@ type Mode = 'size' | 'vehicle' | 'brand';
   `,
 })
 export class TyresPage {
-  /** Background photos that slide past behind the hero, looping forever. */
-  heroPhotos = ['/img/wheel-balancing.webp', '/img/tyre-wall.webp', '/img/bg-rim-red-lip.webp', '/img/spare-parts.webp', '/img/rim-face.webp', '/img/tyre-photo.webp'];
+  /** Row of tyres that slides past behind the hero, looping forever (the tile wraps seamlessly). */
+  heroPhotos = ['/img/tyre-wall.webp', '/img/tyre-wall.webp', '/img/tyre-wall.webp'];
   private api = inject(Api);
   modes: { v: Mode; l: string }[] = [{ v: 'size', l: 'By size' }, { v: 'vehicle', l: 'By vehicle' }, { v: 'brand', l: 'By brand' }];
   benefits = [

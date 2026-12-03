@@ -36,8 +36,8 @@
   }
   .hero-bg .hl { color: var(--color-brake); }
   .hero-slides { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-  .hero-track { display: flex; height: 100%; width: max-content; animation: hero-slide 70s linear infinite; }
-  .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; margin-right: 2rem; }
+  .hero-track { display: flex; height: 100%; width: max-content; animation: hero-slide 90s linear infinite; }
+  .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; }
   @keyframes hero-slide { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .hero-track { animation: none; } }
   .hl-box { background: var(--color-road); color: var(--color-asphalt); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
