@@ -73,6 +73,8 @@ TYRES = [
     ("special", "Pirelli", "P Zero", "225/45R17", "94Y", 26500, 19800, [2, 2, 0], {"special": "Performance"}),
     ("special", "Firestone", "Super All Traction 23°", "14.9-28", "8PR", 42000, 32000, [0, 4, 0], {"special": "Agricultural"}),
     ("4x4", "Ultra Force", "Ultra A/T", "175/80R14", "92T XL", 9800, 7100, [8, 6, 4], {"photo": "ultraforce-at-175-80r14.webp"}),
+    ("new", "MRF", "ZTX", "155/80R14", "88S", 6200, 4300, [12, 16, 6], {"photo": "mrf-ztx.webp"}),
+    ("4x4", "Farroad", "FRD66 H/T", "265/65R17", "112H", 14500, 10400, [6, 6, 2], {"photo": "farroad-frd66.webp"}),
 ]
 
 # category, name, brand, origin, part no, price, cost, stock, fits ("*" = universal)

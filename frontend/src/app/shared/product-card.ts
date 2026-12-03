@@ -12,6 +12,12 @@ import { TyreGraphic } from './tyre-graphic';
   template: `
     @let p = product();
     <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#ffcc00]">
+      @if (photo(p); as src) {
+        <a [routerLink]="['/product', p.id]" class="relative block h-44 border-b-4 border-road bg-white">
+          <img [src]="src" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-full w-full object-contain p-2" />
+          @if (!p.image) { <span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Illustration</span> }
+        </a>
+      }
       <a [routerLink]="['/product', p.id]" class="relative block bg-asphalt px-4 pb-3 pt-4 text-white">
         <div class="flex items-start justify-between gap-2">
           <span class="tag bg-white/10 text-slate-200">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
@@ -26,9 +32,7 @@ import { TyreGraphic } from './tyre-graphic';
             <p class="display text-4xl text-road">{{ p.size }}</p>
             <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
           </div>
-          @if (p.image) {
-            <img [src]="p.image" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-24 w-24 shrink-0 rounded-lg object-cover" />
-          } @else {
+          @if (!photo(p)) {
             <tyre-graphic class="-mb-1 h-24 w-24 shrink-0" [size]="p.size" [category]="p.tyre_category" [showText]="false" />
           }
         </div>
@@ -65,6 +69,12 @@ import { TyreGraphic } from './tyre-graphic';
 })
 export class ProductCard {
   product = input.required<any>();
+  /** The product's own photo; brand-new car tyres without one show a generic tyre photo, marked as an illustration. */
+  photo(p: any): string {
+    if (p.image) return p.image;
+    if (p.kind !== 'tyre' || !['new', 'special'].includes(p.tyre_category)) return '';
+    return p.id % 2 ? '/img/tyre-illus-1.webp' : '/img/tyre-illus-2.webp';
+  }
   private cart = inject(Cart);
   private toast = inject(Toast);
   qty = 2;

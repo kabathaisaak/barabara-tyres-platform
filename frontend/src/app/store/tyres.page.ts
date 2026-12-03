@@ -86,7 +86,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
           <p class="mt-1 text-slate-500">We can import most sizes. <a routerLink="/services" fragment="quote" class="font-semibold underline">Request a quotation</a>.</p>
         </div>
       } @else {
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           @for (p of sorted(); track p.id) { <product-card [product]="p" /> }
         </div>
       }
