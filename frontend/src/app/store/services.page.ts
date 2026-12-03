@@ -10,8 +10,13 @@ import { KesPipe } from '../core/format';
   template: `
     <section class="bg-asphalt text-white">
       <div class="wrap py-10">
-        <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and roadside help</h1>
-        <p class="mt-3 max-w-2xl text-slate-300">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
+        <div class="grid items-center gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
+          <div>
+            <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and roadside help</h1>
+            <p class="mt-3 max-w-2xl text-slate-300">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
+          </div>
+          <img src="/img/wheel-balancing.webp" alt="Wheel on a computerised balancing machine" class="aspect-[4/3] w-full rounded-xl border-4 border-road object-cover shadow-xl md:aspect-square" />
+        </div>
         <ol class="mt-6 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 lg:grid-cols-8">
           @for (s of steps; track s; let i = $index) {
             <li class="rounded-lg bg-asphalt-2 p-3"><span class="display block text-xl font-extrabold text-road">{{ i + 1 }}</span>{{ s }}</li>

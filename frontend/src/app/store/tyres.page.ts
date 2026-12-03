@@ -13,6 +13,13 @@ type Mode = 'size' | 'vehicle' | 'brand';
   imports: [FormsModule, ProductCard, Tyre3D, PartIcon, RouterLink],
   template: `
     <section class="hero-bg text-white">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-track">
+          @for (copy of [0, 1]; track copy) {
+            @for (b of heroPhotos; track b) { <img [src]="b" alt="" /> }
+          }
+        </div>
+      </div>
       <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
         <div class="min-w-0">
           <h1 class="text-[52px] sm:text-7xl xl:text-[88px]">Tyres. Spare parts. <span class="hl">Workshop.</span><span class="mt-2 block text-[28px] sm:text-4xl"><span class="hl-box">All in one stop.</span></span></h1>
@@ -115,12 +122,14 @@ type Mode = 'size' | 'vehicle' | 'brand';
 
     <section class="border-t-8 border-road bg-asphalt text-white">
       <div class="wrap py-12">
-        <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
           <div>
             <p class="text-sm font-extrabold uppercase tracking-wider text-road">Local and imported, matched to your car</p>
             <h2 class="text-4xl sm:text-5xl">Spare parts <span class="hl">for every make</span></h2>
+            <p class="mt-3 max-w-xl text-slate-300">Shocks, brake discs and pads, filters, bearings, batteries, rims and more. Pick your vehicle and we only show parts that fit.</p>
+            <a routerLink="/parts" class="btn-primary mt-5">Shop all parts →</a>
           </div>
-          <a routerLink="/parts" class="btn-primary">Shop all parts →</a>
+          <img src="/img/spare-parts.webp" alt="Shock absorbers, brake disc, oil and air filters, bearing and gear" class="mx-auto w-full max-w-[420px] drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]" loading="lazy" />
         </div>
         <div class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           @for (c of f()?.part_categories; track c.value) {
@@ -144,6 +153,8 @@ type Mode = 'size' | 'vehicle' | 'brand';
   `,
 })
 export class TyresPage {
+  /** Background photos that slide past behind the hero, looping forever. */
+  heroPhotos = ['/img/wheel-balancing.webp', '/img/tyre-wall.webp', '/img/bg-rim-red-lip.webp', '/img/spare-parts.webp', '/img/rim-face.webp', '/img/tyre-photo.webp'];
   private api = inject(Api);
   modes: { v: Mode; l: string }[] = [{ v: 'size', l: 'By size' }, { v: 'vehicle', l: 'By vehicle' }, { v: 'brand', l: 'By brand' }];
   benefits = [

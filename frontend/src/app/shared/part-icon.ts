@@ -55,6 +55,10 @@ import { Component, input } from '@angular/core';
           <circle cx="32" cy="32" r="10" />
           <path d="M28 6h8l1 7 6 3 6-4 6 6-4 6 3 6 7 1v8l-7 1-3 6 4 6-6 6-6-4-6 3-1 7h-8l-1-7-6-3-6 4-6-6 4-6-3-6-7-1v-8l7-1 3-6-4-6 6-6 6 4 6-3z" />
         }
+        @case ('wheels') {
+          <circle cx="32" cy="32" r="26" /><circle cx="32" cy="32" r="21" stroke-width="2" /><circle cx="32" cy="32" r="5" />
+          @for (a of [0, 72, 144, 216, 288]; track a) { <path d="M30 26 L28 12 h8 L34 26" [attr.transform]="'rotate(' + a + ' 32 32)'" /> }
+        }
         @default { <circle cx="32" cy="32" r="22" /> }
       }
     </svg>

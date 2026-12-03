@@ -28,6 +28,7 @@ class Product(models.Model):
         ("clutch", "Clutch systems"),
         ("belts", "Belts, hoses and bearings"),
         ("lighting", "Vehicle lighting"),
+        ("wheels", "Rims and alloy wheels"),
     ]
     ORIGINS = [("local", "Local"), ("imported", "Imported")]
 

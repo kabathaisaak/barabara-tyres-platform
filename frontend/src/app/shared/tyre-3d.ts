@@ -77,6 +77,7 @@ export class Tyre3D implements OnDestroy {
   private pivot?: THREE.Group;
   private wheel?: THREE.Group;
   private still?: THREE.Group;
+  private rimTex?: THREE.Texture;
   private raf = 0;
   private last = 0;
   private t = 0;
@@ -144,6 +145,13 @@ export class Tyre3D implements OnDestroy {
       io.observe(canvas);
       this.observers.push(ro, io);
       this.resize();
+      // photo of a real multi-spoke alloy, used as the wheel face on car and 4x4 tyres
+      this.rimTex = await new T.TextureLoader().loadAsync('/img/rim-face.webp').catch(() => undefined);
+      if (this.rimTex) {
+        this.rimTex.colorSpace = T.SRGBColorSpace;
+        this.rimTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        this.rimTex.userData['keep'] = true;
+      }
       this.rebuild(this.size(), this.category(), this.loadSpeed(), this.brand());
       this.last = performance.now();
       this.raf = requestAnimationFrame((n) => this.frame(n));
@@ -254,6 +262,13 @@ export class Tyre3D implements OnDestroy {
       hub.position.z = face;
       wheel.add(hub);
       studs(T, wheel, 10, rimR * 0.4, face + 0.02, metal);
+    } else if (this.rimTex && tread !== 'motorcycle') {
+      const photo = new T.Mesh(
+        new T.CircleGeometry(rimR * 1.005, 96),
+        new T.MeshStandardMaterial({ map: this.rimTex, emissive: 0xffffff, emissiveMap: this.rimTex, emissiveIntensity: 0.3, alphaTest: 0.5, metalness: 0.45, roughness: 0.3 }),
+      );
+      photo.position.z = face;
+      wheel.add(photo);
     } else {
       // brake disc and calliper sit behind the spokes and do not turn
       const brake = new T.Mesh(cyl(T, rimR * 0.74, 0.035), new T.MeshStandardMaterial({ color: 0x8d9298, metalness: 0.9, roughness: 0.45 }));
@@ -293,9 +308,11 @@ export class Tyre3D implements OnDestroy {
       wheel.add(hub);
       studs(T, wheel, n === 6 ? 6 : 5, rimR * 0.2, face + 0.05, dark);
     }
-    const cap = new T.Mesh(cyl(T, rimR * 0.11, 0.03), new T.MeshStandardMaterial({ color: 0xffcc00, metalness: 0.3, roughness: 0.35 }));
-    cap.position.z = face + 0.07;
-    wheel.add(cap);
+    if (!this.rimTex || tread === 'commercial' || tread === 'motorcycle') {
+      const cap = new T.Mesh(cyl(T, rimR * 0.11, 0.03), new T.MeshStandardMaterial({ color: 0xffcc00, metalness: 0.3, roughness: 0.35 }));
+      cap.position.z = face + 0.07;
+      wheel.add(cap);
+    }
 
     pivot.add(still, wheel);
     // bigger tyres (truck) appear bigger than boda boda tyres
@@ -312,6 +329,7 @@ export class Tyre3D implements OnDestroy {
     this.observers.forEach((o) => o.disconnect());
     if (this.pivot) dispose(this.pivot);
     this.scene?.environment?.dispose();
+    this.rimTex?.dispose();
     this.renderer?.dispose();
   }
 }
@@ -407,7 +425,7 @@ function dispose(root: THREE.Object3D) {
   root.traverse((o: any) => {
     o.geometry?.dispose();
     for (const m of [].concat(o.material || [])) {
-      for (const v of Object.values(m as object)) if (v && (v as any).isTexture) (v as THREE.Texture).dispose();
+      for (const v of Object.values(m as object)) if (v && (v as any).isTexture && !(v as any).userData?.keep) (v as THREE.Texture).dispose();
       (m as THREE.Material).dispose();
     }
   });

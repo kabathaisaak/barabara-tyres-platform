@@ -30,14 +30,17 @@
       repeating-linear-gradient(115deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 14px),
       linear-gradient(135deg, #a80f07 0%, #c8150b 45%, #6d0804 100%);
   }
-  /* wall of tyres along the bottom of the hero, under a red wash so the text stays readable */
-  .hero-bg { position: relative; isolation: isolate; }
+  /* photos slide past behind the hero in an endless loop, under a red wash so the text stays readable */
+  .hero-bg { position: relative; isolation: isolate; overflow: hidden; }
   .hero-bg::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(90deg, rgb(140 12 6 / 0.9) 0%, rgb(140 12 6 / 0.55) 55%, rgb(110 8 4 / 0.35) 100%),
-      url(/img/tyre-wall.webp) center bottom / auto 78% repeat-x;
-    mix-blend-mode: normal;
+    background: linear-gradient(90deg, rgb(140 12 6 / 0.9) 0%, rgb(150 14 7 / 0.72) 50%, rgb(110 8 4 / 0.5) 100%);
   }
+  .hero-slides { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+  .hero-track { display: flex; height: 100%; width: max-content; animation: hero-slide 70s linear infinite; }
+  .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; margin-right: 2rem; filter: saturate(0.85); }
+  @keyframes hero-slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .hero-track { animation: none; } }
   .hero-float { animation: hero-float 4s ease-in-out infinite; }
   @keyframes hero-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
   @media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }

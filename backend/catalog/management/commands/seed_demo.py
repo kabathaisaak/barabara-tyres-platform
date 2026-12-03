@@ -108,6 +108,9 @@ PARTS = [
     ("lighting", "Headlight assembly, right", "Depo", "imported", "212-11Q4R", 18500, 12300, [2, 2, 0], "Toyota Fielder 2015-2024"),
     ("lighting", "H4 halogen bulbs (pair)", "Philips", "imported", "12342PR", 1200, 680, [30, 40, 15], "*"),
     ("lighting", "LED tail lamp, left", "Depo", "imported", "212-19P1L", 9500, 6300, [2, 3, 1], "Toyota Probox 2014-2024"),
+    ("wheels", "Alloy wheel 17x8.5 hex-spoke, matte black (6x139.7)", "Aftermarket", "imported", "AW-17-6139-HX", 18500, 13000, [8, 8, 4], "Toyota Prado 2009-2024|Toyota Hilux 2016-2024", "rim-4x4-hex-matte-black.webp"),
+    ("wheels", "Alloy wheel 19x8.5 multi-spoke, gloss black (5x112)", "Aftermarket", "imported", "AW-19-5112-MS", 24500, 17500, [4, 8, 0], "Volkswagen Golf 2013-2024|BMW 3 Series 2019-2024", "rim-multispoke-gloss-black.webp"),
+    ("wheels", "Alloy wheel 15x7 9-spoke, black with red lip (4x100)", "Aftermarket", "imported", "AW-15-4100-9S", 9500, 6400, [8, 8, 4], "Honda Fit 2013-2020|Toyota Vitz 2010-2020", "rim-9spoke-black-red-lip.webp"),
 ]
 
 CUSTOMERS = [
@@ -200,10 +203,14 @@ class Command(BaseCommand):
                     physical_condition=x["cond"], sidewall_condition=x["side"], repair_history=x["rep"], country_of_origin=x["org"],
                     status="passed", inspected_by="Daniel Wekesa", inspected_at=ago(10 + i),
                 )
-        for i, (cat, name, brand, origin, pn, price, cost, st, fits) in enumerate(PARTS):
+        for i, row in enumerate(PARTS):
+            cat, name, brand, origin, pn, price, cost, st, fits = row[:9]
             p = Product.objects.create(sku=f"SP-{201 + i}", kind="part", name=name, brand=brand, origin=origin, part_number=pn, part_category=cat,
                                        price=price, cost=cost, universal_fit=fits == "*", reorder_level=5)
             put_stock(p, st)
+            if len(row) > 9:
+                with open(Path(__file__).resolve().parents[2] / "seed_images" / row[9], "rb") as fh:
+                    p.image.save(row[9], File(fh), save=True)
             if fits != "*":
                 for f in fits.split("|"):
                     *mm, years = f.split(" ")
