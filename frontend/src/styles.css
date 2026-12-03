@@ -30,6 +30,17 @@
       repeating-linear-gradient(115deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 14px),
       linear-gradient(135deg, #a80f07 0%, #c8150b 45%, #6d0804 100%);
   }
+  /* wall of tyres along the bottom of the hero, under a red wash so the text stays readable */
+  .hero-bg { position: relative; isolation: isolate; }
+  .hero-bg::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgb(140 12 6 / 0.9) 0%, rgb(140 12 6 / 0.55) 55%, rgb(110 8 4 / 0.35) 100%),
+      url(/img/tyre-wall.webp) center bottom / auto 78% repeat-x;
+    mix-blend-mode: normal;
+  }
+  .hero-float { animation: hero-float 4s ease-in-out infinite; }
+  @keyframes hero-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }
   .hl-box { background: var(--color-road); color: var(--color-asphalt); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   input, select, textarea { font-size: 16px; }
   :focus-visible { outline: 2px solid var(--color-road-dark); outline-offset: 2px; }

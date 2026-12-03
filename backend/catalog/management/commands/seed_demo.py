@@ -8,6 +8,9 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
+from pathlib import Path
+
+from django.core.files import File
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -69,6 +72,7 @@ TYRES = [
     ("special", "Bridgestone", "Turanza T005 RFT", "225/45R17", "91W", 23900, 17800, [2, 4, 0], {"special": "Run-flat"}),
     ("special", "Pirelli", "P Zero", "225/45R17", "94Y", 26500, 19800, [2, 2, 0], {"special": "Performance"}),
     ("special", "Firestone", "Super All Traction 23°", "14.9-28", "8PR", 42000, 32000, [0, 4, 0], {"special": "Agricultural"}),
+    ("4x4", "Ultra Force", "Ultra A/T", "175/80R14", "92T XL", 9800, 7100, [8, 6, 4], {"photo": "ultraforce-at-175-80r14.webp"}),
 ]
 
 # category, name, brand, origin, part no, price, cost, stock, fits ("*" = universal)
@@ -186,6 +190,9 @@ class Command(BaseCommand):
                 warranty="14-day fitment warranty (grade tyre)" if cat == "grade" else "Manufacturer warranty against defects, 5 years from DOT date",
             )
             put_stock(p, st)
+            if x.get("photo"):
+                with open(Path(__file__).resolve().parents[2] / "seed_images" / x["photo"], "rb") as fh:
+                    p.image.save(x["photo"], File(fh), save=True)
             if cat == "grade":
                 tr = x["tr"]
                 TyreInspection.objects.create(

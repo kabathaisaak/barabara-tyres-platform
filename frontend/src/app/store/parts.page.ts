@@ -1,16 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from '../core/api.service';
 import { Cart } from '../core/cart.service';
 import { KesPipe } from '../core/format';
 import { Toast } from '../core/toast.service';
+import { PartIcon } from '../shared/part-icon';
 
 const VKEY = 'westlands.vehicle';
 
 @Component({
   selector: 'parts-page',
-  imports: [FormsModule, RouterLink, KesPipe],
+  imports: [FormsModule, RouterLink, KesPipe, PartIcon],
   template: `
     <section class="border-b border-line bg-panel">
       <div class="wrap grid gap-6 py-8 lg:grid-cols-[1fr_1.2fr] lg:items-end">
@@ -54,7 +55,7 @@ const VKEY = 'westlands.vehicle';
             @if (p.image) {
               <img [src]="p.image" [alt]="p.name" loading="lazy" class="h-16 w-16 rounded-lg object-cover" />
             } @else {
-              <div class="grid h-16 w-16 place-items-center rounded-lg bg-asphalt text-center text-[10px] font-extrabold uppercase leading-tight text-road">{{ p.part_category_label.split(' ')[0] }}</div>
+              <div class="grid h-16 w-16 place-items-center rounded-lg bg-asphalt p-3 text-road"><part-icon class="h-full w-full" [cat]="p.part_category" /></div>
             }
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
@@ -102,7 +103,7 @@ export class PartsPage {
   cats = signal<any[]>([]);
   parts = signal<any[]>([]);
   loading = signal(true);
-  cat = signal('');
+  cat = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('cat') || '');
   vehicle = signal<{ make: string; model: string; year: string } | null>(this.saved());
   make = this.vehicle()?.make || '';
   model = this.vehicle()?.model || '';

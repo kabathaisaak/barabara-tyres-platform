@@ -4,12 +4,13 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../core/api.service';
 import { ProductCard } from '../shared/product-card';
 import { Tyre3D } from '../shared/tyre-3d';
+import { PartIcon } from '../shared/part-icon';
 
 type Mode = 'size' | 'vehicle' | 'brand';
 
 @Component({
   selector: 'tyres-page',
-  imports: [FormsModule, ProductCard, Tyre3D, RouterLink],
+  imports: [FormsModule, ProductCard, Tyre3D, PartIcon, RouterLink],
   template: `
     <section class="hero-bg text-white">
       <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
@@ -54,7 +55,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
             <div class="relative aspect-square">
               <div class="absolute inset-x-[12%] bottom-[2%] h-[10%] rounded-[50%] bg-black/45 blur-xl"></div>
               @if (sl.image) {
-                <img [src]="sl.image" [alt]="sl.size + ' tyre'" class="relative h-full w-full rounded-full object-cover" />
+                <img [src]="sl.image" [alt]="sl.name + ', ' + sl.size" class="hero-float relative h-full w-full object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]" />
               } @else {
                 <tyre-3d class="relative h-full w-full" [size]="sl.size" [loadSpeed]="sl.loadSpeed" [category]="sl.category" />
               }
@@ -112,8 +113,29 @@ type Mode = 'size' | 'vehicle' | 'brand';
       }
     </section>
 
+    <section class="border-t-8 border-road bg-asphalt text-white">
+      <div class="wrap py-12">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-road">Local and imported, matched to your car</p>
+            <h2 class="text-4xl sm:text-5xl">Spare parts <span class="hl">for every make</span></h2>
+          </div>
+          <a routerLink="/parts" class="btn-primary">Shop all parts →</a>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          @for (c of f()?.part_categories; track c.value) {
+            <a [routerLink]="['/parts']" [queryParams]="{ cat: c.value }" class="group rounded-xl border-2 border-white/10 bg-white/5 p-3 text-center transition hover:-translate-y-0.5 hover:border-road hover:bg-white/10 sm:p-4">
+              <part-icon class="mx-auto h-12 w-12 text-road transition group-hover:scale-110 sm:h-14 sm:w-14" [cat]="c.value" />
+              <p class="mt-2 text-xs font-extrabold leading-tight sm:text-sm">{{ c.label }}</p>
+              <p class="text-[11px] text-slate-400">{{ c.count }} {{ c.count === 1 ? 'item' : 'items' }}</p>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+
     <section class="bg-asphalt text-white">
-      <div class="wrap grid gap-8 py-12 md:grid-cols-3">
+      <div class="wrap grid gap-8 border-t border-white/10 py-12 md:grid-cols-3">
         @for (b of benefits; track b.t) {
           <div class="border-l-8 border-road pl-4"><h3 class="display text-2xl">{{ b.t }}</h3><p class="mt-2 text-slate-300">{{ b.d }}</p></div>
         }
@@ -154,9 +176,11 @@ export class TyresPage {
       if (!ps.length) continue;
       const bySize: Record<string, any[]> = {};
       for (const p of ps) (bySize[p.size] ||= []).push(p);
-      const [sz, list] = Object.entries(bySize).sort((a, b) => b[1].length - a[1].length)[0];
+      // a size with a real product photo leads its category, otherwise the size with most choice
+      const [sz, list] = Object.entries(bySize).sort((a, b) => +b[1].some((p) => p.image) - +a[1].some((p) => p.image) || b[1].length - a[1].length)[0];
+      const photo = list.find((p) => p.image);
       const cheapest = list.reduce((a, b) => (+a.price <= +b.price ? a : b));
-      out.push({ size: sz, category: c, label: labels[c], loadSpeed: cheapest.load_speed, price: +cheapest.price, count: list.length, image: list.find((p) => p.image)?.image || '' });
+      out.push({ size: sz, category: c, label: labels[c], loadSpeed: cheapest.load_speed, price: +cheapest.price, count: list.length, image: photo?.image || '', name: photo ? photo.brand + ' ' + photo.pattern : '' });
     }
     return out;
   });

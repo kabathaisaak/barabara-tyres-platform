@@ -6,10 +6,11 @@ import { KesPipe, kes } from '../core/format';
 import { Toast } from '../core/toast.service';
 import { Modal } from '../shared/modal';
 import { TyreGraphic } from '../shared/tyre-graphic';
+import { PartIcon } from '../shared/part-icon';
 
 @Component({
   selector: 'inventory-page',
-  imports: [FormsModule, DatePipe, KesPipe, Modal, TyreGraphic],
+  imports: [FormsModule, DatePipe, KesPipe, Modal, TyreGraphic, PartIcon],
   template: `
     <div class="flex flex-wrap items-end gap-3">
       <h1 class="mr-auto text-4xl sm:text-5xl">Inventory</h1>
@@ -43,7 +44,7 @@ import { TyreGraphic } from '../shared/tyre-graphic';
                   <button class="block h-12 w-12 overflow-hidden rounded-md bg-asphalt" (click)="edit(p)" [attr.aria-label]="'Image for ' + p.sku">
                     @if (p.image) { <img [src]="p.image" alt="" class="h-full w-full object-cover" /> }
                     @else if (p.kind === 'tyre') { <tyre-graphic class="h-full w-full" [size]="p.size" [category]="p.tyre_category" [showText]="false" /> }
-                    @else { <span class="grid h-full place-items-center text-[9px] font-bold uppercase text-road">No photo</span> }
+                    @else { <part-icon class="block h-full w-full p-2.5 text-road" [cat]="p.part_category" /> }
                   </button>
                 </td>
                 <td class="whitespace-nowrap font-mono text-xs">{{ p.sku }}</td>
