@@ -25,7 +25,7 @@ from workshop.models import JobCard, JobEvent, JobPart, JobService, Service, Tec
 D = Decimal
 
 WAREHOUSES = [
-    ("IA", "Industrial Area shop", "Enterprise Rd, Industrial Area, Nairobi", True),
+    ("WL", "Westlands shop", "Waiyaki Way, Westlands, Nairobi", True),
     ("MR", "Mombasa Rd warehouse", "Mombasa Rd, near Cabanas, Nairobi", False),
     ("TR", "Thika Rd branch", "Thika Rd, Roysambu, Nairobi", True),
 ]
@@ -145,7 +145,7 @@ FX = {"USD": D("129.30"), "JPY": D("0.8600"), "AED": D("35.20")}
 
 
 class Command(BaseCommand):
-    help = "Load demo data for the Barabara Tyres & Auto platform"
+    help = "Load demo data for the Westlands Auto Tyres platform"
 
     def add_arguments(self, parser):
         parser.add_argument("--reset", action="store_true")

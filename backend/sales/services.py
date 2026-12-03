@@ -92,7 +92,7 @@ def checkout(data):
         payment = start_payment(method=method, amount=order.total, order=order, phone=phone, card_reference=data.get("card_reference", ""))
     except RuntimeError as e:
         raise CheckoutError(f"M-Pesa: {e}")
-    notify(customer, f"Barabara: order {order.number} confirmed. Total KES {order.total:,.0f}. Track at our site with your order number.", order.number)
+    notify(customer, f"Westlands Auto: order {order.number} confirmed. Total KES {order.total:,.0f}. Track at our site with your order number.", order.number)
     return order, payment
 
 
@@ -138,7 +138,7 @@ def advance_order(order, user=""):
         "collected": "was collected. Thank you! Rate us on the tracking page.",
     }.get(nxt)
     if msg:
-        notify(order.customer, f"Barabara: order {order.number} {msg}", order.number)
+        notify(order.customer, f"Westlands Auto: order {order.number} {msg}", order.number)
     return order
 
 
@@ -165,5 +165,5 @@ def request_quote(data):
     c = data["customer"]
     customer = Customer.upsert(c["name"], c["phone"], c.get("email", ""))
     q = Quotation.objects.create(number=next_number(Quotation, "QT-"), customer=customer, vehicle=data.get("vehicle", ""), request=data["request"])
-    notify(customer, f"Barabara: we received quotation request {q.number}. We'll reply with a price shortly.", q.number)
+    notify(customer, f"Westlands Auto: we received quotation request {q.number}. We'll reply with a price shortly.", q.number)
     return q

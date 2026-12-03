@@ -4,7 +4,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { tap } from 'rxjs';
 import { Api } from './api.service';
 
-const KEY = 'barabara.token';
+const KEY = 'westlands.token';
 
 function read(): string | null {
   try { return localStorage.getItem(KEY); } catch { return null; }

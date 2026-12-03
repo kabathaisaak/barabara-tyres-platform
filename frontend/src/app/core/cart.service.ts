@@ -12,7 +12,7 @@ export interface CartLine {
   fitNote?: string;
 }
 
-const KEY = 'barabara.cart';
+const KEY = 'westlands.cart';
 
 @Injectable({ providedIn: 'root' })
 export class Cart {

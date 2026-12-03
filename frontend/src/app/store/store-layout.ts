@@ -15,7 +15,7 @@ import { Cart } from '../core/cart.service';
       <div class="wrap flex h-16 items-center gap-3">
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
           <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-road bg-asphalt"><span class="h-2.5 w-2.5 rounded-full bg-road"></span></span>
-          <span class="display text-2xl leading-none">Barabara<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-road">Tyres & Auto</span></span>
+          <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-road">Auto Tyres</span></span>
         </a>
         <nav class="ml-4 hidden items-center gap-1 text-sm font-medium md:flex">
           @for (l of links; track l.path) {
@@ -41,12 +41,12 @@ import { Cart } from '../core/cart.service';
       <div class="lane-line"></div>
       <div class="wrap grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p class="display text-3xl text-white">Barabara <span class="text-road">Tyres & Auto</span></p>
+          <p class="display text-3xl text-white">Westlands <span class="text-road">Auto Tyres</span></p>
           <p class="mt-2">New and grade tyres, local and imported spare parts, and a full tyre workshop.</p>
         </div>
         <div>
           <p class="font-semibold text-white">Branches</p>
-          <p class="mt-2">Industrial Area shop, Enterprise Rd<br />Thika Rd branch, Roysambu<br />Warehouse: Mombasa Rd</p>
+          <p class="mt-2">Westlands shop, Waiyaki Way<br />Thika Rd branch, Roysambu<br />Warehouse: Mombasa Rd</p>
         </div>
         <div>
           <p class="font-semibold text-white">Workshop hours</p>
@@ -54,7 +54,7 @@ import { Cart } from '../core/cart.service';
         </div>
         <div>
           <p class="font-semibold text-white">Contact</p>
-          <p class="mt-2">0700 000 555<br />hello&#64;barabara.example<br /><a routerLink="/admin" class="text-road hover:underline">Staff login</a></p>
+          <p class="mt-2">0700 000 555<br />hello&#64;westlandsauto.example<br /><a routerLink="/admin" class="text-road hover:underline">Staff login</a></p>
         </div>
       </div>
       <p class="wrap pb-6 text-xs text-slate-500">Business name, contacts and catalogue are sample data. Prices in KES include 16% VAT.</p>

@@ -6,7 +6,7 @@ import { Cart } from '../core/cart.service';
 import { KesPipe } from '../core/format';
 import { Toast } from '../core/toast.service';
 
-const VKEY = 'barabara.vehicle';
+const VKEY = 'westlands.vehicle';
 
 @Component({
   selector: 'parts-page',

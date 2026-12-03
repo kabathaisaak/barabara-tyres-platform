@@ -1,4 +1,4 @@
-"""Django settings for the Barabara Tyres & Auto platform."""
+"""Django settings for the Westlands Auto Tyres platform."""
 import os
 from pathlib import Path
 
@@ -121,7 +121,7 @@ IMPORT_DUTY_RATE = 25  # EAC CET default for tyres/most parts; editable per purc
 IDF_RATE = 3.5  # Import Declaration Fee, % of customs value
 RDL_RATE = 2.5  # Railway Development Levy, % of customs value
 DELIVERY_ZONES = [
-    {"code": "cbd", "name": "Nairobi CBD & Industrial Area", "fee": 300},
+    {"code": "cbd", "name": "Nairobi CBD & Westlands", "fee": 300},
     {"code": "nairobi", "name": "Other Nairobi estates", "fee": 500},
     {"code": "metro", "name": "Kiambu, Machakos, Kajiado", "fee": 900},
     {"code": "country", "name": "Rest of Kenya by courier", "fee": 1500},
@@ -141,7 +141,7 @@ MPESA = {
 }
 BANK_DETAILS = {
     "bank": os.getenv("BANK_NAME", "Sample Bank Kenya"),
-    "account_name": os.getenv("BANK_ACCOUNT_NAME", "Barabara Tyres & Auto Ltd"),
+    "account_name": os.getenv("BANK_ACCOUNT_NAME", "Westlands Auto Tyres Ltd"),
     "account_number": os.getenv("BANK_ACCOUNT_NUMBER", "0100 2345 6789"),
-    "branch": os.getenv("BANK_BRANCH", "Industrial Area"),
+    "branch": os.getenv("BANK_BRANCH", "Westlands"),
 }

@@ -11,7 +11,7 @@ import { Auth } from '../core/auth.service';
     <div class="grid min-h-screen place-items-center bg-asphalt px-4">
       <form class="w-full max-w-sm rounded-xl bg-white p-6" (submit)="$event.preventDefault(); submit()">
         <p class="display text-2xl font-extrabold">Staff login</p>
-        <p class="text-sm text-slate-500">Barabara Tyres & Auto management</p>
+        <p class="text-sm text-slate-500">Westlands Auto Tyres management</p>
         <label class="field mt-5">Username<input class="input" name="u" [(ngModel)]="u" autocomplete="username" /></label>
         <label class="field mt-3">Password<input type="password" class="input" name="p" [(ngModel)]="p" autocomplete="current-password" /></label>
         @if (error()) { <p class="mt-3 text-sm text-brake">{{ error() }}</p> }

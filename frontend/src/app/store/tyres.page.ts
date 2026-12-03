@@ -102,7 +102,7 @@ export class TyresPage {
   modes: { v: Mode; l: string }[] = [{ v: 'size', l: 'By size' }, { v: 'vehicle', l: 'By vehicle' }, { v: 'brand', l: 'By brand' }];
   benefits = [
     { t: 'Inspected grade tyres', d: 'Ex-Japan and EU tyres graded A to C with measured tread depth and photos, so you know what you are buying.' },
-    { t: 'Fit it the same day', d: 'Add fitting and balancing at checkout and collect at Industrial Area or Thika Rd. Alignment from KES 2,500.' },
+    { t: 'Fit it the same day', d: 'Add fitting and balancing at checkout and collect at Westlands or Thika Rd. Alignment from KES 2,500.' },
     { t: 'Delivery across Kenya', d: 'Same-day delivery in Nairobi from KES 300, courier to other towns from KES 1,500.' },
   ];
   mode = signal<Mode>('size');

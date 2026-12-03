@@ -1,4 +1,4 @@
-# Barabara Tyres & Auto Platform
+# Westlands Auto Tyres Platform
 
 An integrated **tyre sales, spare parts and automotive services management system** for a Kenyan business:
 online shop, workshop job cards, spare-parts importation, multi-warehouse inventory, customers, finance and reports.

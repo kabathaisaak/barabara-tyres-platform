@@ -68,7 +68,7 @@ def create_job(data, source="walk_in"):
         job.steps_done = 1
         job.save(update_fields=["steps_done"])
         JobEvent.objects.create(job=job, step=JobCard.STEPS[0], note=f"Mileage {job.mileage or '-'}")
-    notify(customer, f"Barabara: job card {job.number} created. {'Help is being dispatched.' if source == 'roadside' else ''}".strip(), job.number)
+    notify(customer, f"Westlands Auto: job card {job.number} created. {'Help is being dispatched.' if source == 'roadside' else ''}".strip(), job.number)
     return job
 
 
@@ -142,7 +142,7 @@ def advance(job: JobCard, data: dict, user=""):
             raise WorkflowError("Add at least one service or part")
         job.save()
         note = f"Estimate KES {job.total:,.0f}"
-        notify(job.customer, f"Barabara: estimate for {job.number} is KES {job.total:,.0f}. Approve or decline on our tracking page.", job.number)
+        notify(job.customer, f"Westlands Auto: estimate for {job.number} is KES {job.total:,.0f}. Approve or decline on our tracking page.", job.number)
     elif step == 3:
         if not data.get("approved"):
             job.status = "rejected"
@@ -189,7 +189,7 @@ def advance(job: JobCard, data: dict, user=""):
         job.status = "closed"
         job.closed_at = timezone.now()
         note = f"Receipt {job.receipt_number}, vehicle released"
-        notify(job.customer, f"Barabara: your vehicle is ready. Receipt {job.receipt_number}. Rate our service on the tracking page.", job.number)
+        notify(job.customer, f"Westlands Auto: your vehicle is ready. Receipt {job.receipt_number}. Rate our service on the tracking page.", job.number)
     else:
         raise WorkflowError("Unknown step")
 

@@ -51,6 +51,6 @@ export class TyreGraphic {
   spin = input(0);
   blocks = Array.from({ length: 48 }, (_, i) => i * 7.5);
   spokes = [0, 72, 144, 216, 288];
-  top = computed(() => `BARABARA · ${this.size()} ${this.loadSpeed()}`.trim());
+  top = computed(() => `WESTLANDS · ${this.size()} ${this.loadSpeed()}`.trim());
   bottom = computed(() => 'TUBELESS · RADIAL · INSPECTED IN NAIROBI');
 }
