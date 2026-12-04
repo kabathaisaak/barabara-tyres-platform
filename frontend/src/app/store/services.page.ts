@@ -159,7 +159,12 @@ export class ServicesPage {
   form: any = { name: '', phone: '', reg: '', make: '', model: '', when: '', mileage: '', notes: '', location: '', vehicle: '', request: '' };
 
   constructor() {
-    this.api.get<any[]>('services/').subscribe((s) => this.services.set(s));
+    this.api.get<any[]>('services/').subscribe((s) => {
+      this.services.set(s);
+      // links like /services?book=BAL#book (the shop assistant sends these) preselect that service
+      const code = new URLSearchParams(location.search).get('book')?.toUpperCase();
+      if (code && s.some((x) => x.code === code)) code === 'RSA' ? (this.tab.set('roadside'), this.goForm()) : (this.picked.clear(), this.bookOne(code));
+    });
   }
   bookable = () => this.services().filter((s) => s.code !== 'RSA');
   rsaPrice = () => this.services().find((s) => s.code === 'RSA')?.price || 3500;

@@ -5,10 +5,11 @@ import { filter, map } from 'rxjs';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Api } from '../core/api.service';
 import { Cart } from '../core/cart.service';
+import { AssistantChat } from '../shared/assistant-chat';
 
 @Component({
   selector: 'store-layout',
-  imports: [RouterOutlet, RouterLink, NgTemplateOutlet],
+  imports: [RouterOutlet, RouterLink, NgTemplateOutlet, AssistantChat],
   template: `
     <div class="bg-flame-dark text-white">
       <p class="wrap flex justify-center gap-x-6 overflow-hidden whitespace-nowrap py-1.5 text-xs font-extrabold uppercase tracking-wider sm:text-[13px]">
@@ -111,6 +112,7 @@ import { Cart } from '../core/cart.service';
       </div>
       <p class="wrap pb-6 text-xs text-slate-500">Business name, contacts and catalogue are sample data. Prices in KES include 16% VAT.</p>
     </footer>
+    <assistant-chat />
   `,
 })
 export class StoreLayout {

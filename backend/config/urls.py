@@ -7,6 +7,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.routers import DefaultRouter
 
+from assistant import views as assistant
 from catalog import views as catalog
 from customers import views as customers
 from finance import views as finance
@@ -56,6 +57,7 @@ api = [
     path("store/bookings/", workshop.book_service),
     path("store/jobs/<str:number>/decision/", sales.customer_job_decision),
     path("store/track/", sales.track),
+    path("store/assistant/", assistant.assistant),
     path("store/feedback/", sales.leave_feedback),
     path("payments/mpesa/callback/", finance.mpesa_callback),
     path("admin/stock/adjust/", inventory.adjust_stock),
