@@ -51,9 +51,9 @@ const VKEY = 'westlands.vehicle';
       </div>
       <div class="mt-4 divide-y divide-line rounded-lg border border-line">
         @for (p of parts(); track p.id) {
-          <div class="grid grid-cols-[64px_1fr] gap-3 p-4 sm:grid-cols-[64px_1fr_auto] sm:items-center">
+          <div class="grid grid-cols-[96px_1fr] items-center gap-3 p-4 sm:grid-cols-[112px_1fr_auto]">
             @if (p.image) {
-              <img [src]="p.image" [alt]="p.name" loading="lazy" class="h-16 w-16 rounded-lg border border-line bg-white object-contain p-1" />
+              <img [src]="p.image" [alt]="p.name" loading="lazy" class="aspect-square w-full rounded-lg border border-line bg-white object-contain" />
             } @else {
               <div class="grid h-16 w-16 place-items-center rounded-lg bg-road/20 p-3 text-ink"><part-icon class="h-full w-full" [cat]="p.part_category" /></div>
             }
