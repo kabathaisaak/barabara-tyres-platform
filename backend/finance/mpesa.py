@@ -79,7 +79,10 @@ def stk_query(checkout_request_id: str):
         headers={"Authorization": f"Bearer {_token()}"},
         timeout=20,
     )
-    data = r.json()
+    try:
+        data = r.json()
+    except ValueError:  # Daraja sometimes answers with an HTML error page or rate-limit text
+        return "pending", f"Daraja returned HTTP {r.status_code}"
     code = str(data.get("ResultCode", ""))
     desc = data.get("ResultDesc") or data.get("errorMessage") or ""
     if code == "0":
