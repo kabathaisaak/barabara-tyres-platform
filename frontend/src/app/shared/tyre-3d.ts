@@ -46,6 +46,7 @@ const TREADS: Record<Tread, { n: number; depth: number; crown: number; cols: Col
 export const VIEWS = [
   { name: 'Angled', yaw: -0.6, pitch: 0.16 },
   { name: 'Sidewall', yaw: -0.04, pitch: 0.03 },
+  { name: 'Side view', yaw: -1.57, pitch: 0 },
   { name: 'Tread', yaw: -1.47, pitch: 0.1 },
   { name: 'Tread from above', yaw: -1.15, pitch: 0.78 },
   { name: 'Low angle', yaw: 0.55, pitch: -0.22 },

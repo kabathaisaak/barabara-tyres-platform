@@ -3,6 +3,7 @@ import { Component, ElementRef, OnDestroy, afterNextRender, input, signal, viewC
 /** Poses the photo turntable drifts through, forever: tilt (deg), zoom and pan (share of the frame). */
 export const PHOTO_VIEWS = [
   { name: 'Whole tyre', yaw: -16, pitch: 4, zoom: 1, x: 0, y: 0 },
+  { name: 'Side view', yaw: 62, pitch: 2, zoom: 1.05, x: 0, y: 0 },
   { name: 'Sidewall', yaw: 14, pitch: 2, zoom: 1.45, x: -0.14, y: 0.05 },
   { name: 'Tread', yaw: -24, pitch: -4, zoom: 1.55, x: 0.15, y: 0 },
   { name: 'From above', yaw: 4, pitch: 18, zoom: 1.3, x: 0, y: 0.14 },
@@ -19,7 +20,11 @@ const HOLD = 2.4, MOVE = 1.9, SEG = HOLD + MOVE;
   template: `
     <div #stage class="relative h-full w-full touch-pan-y cursor-grab select-none overflow-hidden [perspective:1100px]">
       <div #card class="absolute inset-[9%] will-change-transform [transform-style:preserve-3d]">
-        <img [src]="src()" [alt]="alt()" draggable="false" class="h-full w-full object-contain drop-shadow-[0_22px_22px_rgba(15,30,50,0.28)]" />
+        <!-- stacked, darkened copies give the photo real depth, so turning it to the side shows a solid edge -->
+        @for (d of depth; track d) {
+          <img [src]="src()" alt="" aria-hidden="true" draggable="false" class="absolute inset-0 h-full w-full object-contain" [style.transform]="'translateZ(' + -d + 'px)'" [style.filter]="'brightness(' + (0.22 + d / 400) + ')'" />
+        }
+        <img [src]="src()" [alt]="alt()" draggable="false" class="relative h-full w-full object-contain drop-shadow-[0_22px_22px_rgba(15,30,50,0.28)]" />
         <div #shine class="pointer-events-none absolute inset-0 mix-blend-soft-light"></div>
       </div>
       <img [src]="src()" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute inset-x-[9%] bottom-0 h-[16%] w-[82%] scale-y-[-1] object-contain object-top opacity-[0.12] blur-[1px] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
@@ -37,6 +42,7 @@ export class Photo3D implements OnDestroy {
   src = input.required<string>();
   alt = input('');
   view = signal(0);
+  depth = Array.from({ length: 14 }, (_, i) => (i + 1) * 3);
 
   private card = viewChild<ElementRef<HTMLElement>>('card');
   private shine = viewChild<ElementRef<HTMLElement>>('shine');
