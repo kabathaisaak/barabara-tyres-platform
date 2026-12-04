@@ -13,41 +13,41 @@ const VKEY = 'westlands.vehicle';
   selector: 'parts-page',
   imports: [FormsModule, RouterLink, KesPipe, PartIcon],
   template: `
-    <section class="border-b border-line bg-panel">
-      <div class="wrap grid gap-6 py-8 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+    <section class="border-b-2 border-line bg-white">
+      <div class="wrap grid items-center gap-6 py-8 md:grid-cols-[1fr_auto]">
         <div>
-          <h1 class="text-5xl sm:text-6xl">Spare parts that fit your vehicle</h1>
-          <p class="mt-2 max-w-lg text-slate-600">Choose your vehicle and we check every part against its make, model and year. Local stock ships today; imported parts on request.</p>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Local and imported</p>
+          <h1 class="text-5xl sm:text-6xl">Spare parts that <span class="text-brake">fit your vehicle</span></h1>
+          <p class="mt-2 max-w-lg font-medium text-slate-600">Browse the parts in stock below, then use the search form to check what fits your make, model and year. Local stock ships today; imported parts on request.</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="/parts#available" class="btn-primary">Parts for sale ↓</a>
+            <a href="/parts#find" class="btn-ghost border-2 border-asphalt bg-white">Search for a part</a>
+          </div>
         </div>
-        <div class="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-[1fr_1fr_110px_auto] sm:items-end">
-          <label class="field">Make<select class="input" [(ngModel)]="make" (ngModelChange)="model = ''"><option value="">Any vehicle</option>@for (m of makes(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
-          <label class="field">Model<select class="input" [(ngModel)]="model" [disabled]="!make"><option value="">Choose</option>@for (m of models(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
-          <label class="field">Year<select class="input" [(ngModel)]="year"><option value="">Any</option>@for (y of years; track y) {<option [value]="y">{{ y }}</option>}</select></label>
-          <button class="btn-dark" (click)="setVehicle()">Check fit</button>
-        </div>
+        <img src="/img/spare-parts.webp" alt="Shock absorbers, brake disc, filters and bearing" class="mx-auto hidden w-full max-w-[340px] drop-shadow-[0_16px_20px_rgba(0,0,0,0.18)] md:block" />
       </div>
     </section>
 
-    <section class="wrap py-8">
+    <section id="available" class="wrap scroll-mt-24 py-8">
+      <h2 class="mb-4 text-4xl sm:text-5xl">Parts available for sale</h2>
       @if (vehicle(); as v) {
-        <div class="mb-5 flex flex-wrap items-center gap-3 rounded-lg bg-asphalt px-4 py-3 text-white">
-          <span class="text-sm">Showing fit for <b class="text-road">{{ v.make }} {{ v.model }} {{ v.year || '' }}</b></span>
+        <div class="mb-5 flex flex-wrap items-center gap-3 rounded-lg border-2 border-road bg-road/15 px-4 py-3 text-ink">
+          <span class="text-sm">Showing fit for <b>{{ v.make }} {{ v.model }} {{ v.year || '' }}</b></span>
           <label class="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" class="h-4 w-4 accent-yellow-400" [(ngModel)]="onlyFits" (ngModelChange)="load()" /> Only parts that fit</label>
-          <button class="text-sm text-slate-300 underline" (click)="clearVehicle()">Change</button>
+          <button class="text-sm font-semibold underline" (click)="clearVehicle()">Change</button>
         </div>
       }
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="!cat() ? 'border-asphalt bg-asphalt text-white' : 'border-line hover:border-asphalt'" (click)="setCat('')"><b>All parts</b></button>
+        <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="!cat() ? 'border-road-dark bg-road text-ink' : 'border-line hover:border-asphalt'" (click)="setCat('')"><b>All parts</b></button>
         @for (c of cats(); track c.value) {
-          <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="cat() === c.value ? 'border-asphalt bg-asphalt text-white' : 'border-line hover:border-asphalt'" (click)="setCat(c.value)">
+          <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="cat() === c.value ? 'border-road-dark bg-road text-ink' : 'border-line hover:border-asphalt'" (click)="setCat(c.value)">
             <b class="block leading-tight">{{ c.label }}</b><span class="text-xs opacity-60">{{ c.count }} items</span>
           </button>
         }
       </div>
       <div class="mt-6 flex flex-wrap items-end gap-3">
-        <h2 class="mr-auto text-3xl sm:text-4xl">{{ parts().length }} parts</h2>
-        <input class="input !mt-0 !w-64" placeholder="Part name or number" [(ngModel)]="q" (keyup.enter)="load()" aria-label="Search parts" />
-        <select class="input !mt-0 !w-40" [(ngModel)]="origin" (ngModelChange)="load()" aria-label="Origin"><option value="">Local & imported</option><option value="local">Local</option><option value="imported">Imported</option></select>
+        <h3 class="mr-auto text-2xl sm:text-3xl">{{ parts().length }} parts{{ q ? ' matching “' + q + '”' : '' }}</h3>
+        @if (q || origin || cat()) { <button class="btn-ghost btn-sm" (click)="q = ''; origin = ''; setCat('')">Clear filters</button> }
       </div>
       <div class="mt-4 divide-y divide-line rounded-lg border border-line">
         @for (p of parts(); track p.id) {
@@ -55,7 +55,7 @@ const VKEY = 'westlands.vehicle';
             @if (p.image) {
               <img [src]="p.image" [alt]="p.name" loading="lazy" class="h-16 w-16 rounded-lg object-cover" />
             } @else {
-              <div class="grid h-16 w-16 place-items-center rounded-lg bg-asphalt p-3 text-road"><part-icon class="h-full w-full" [cat]="p.part_category" /></div>
+              <div class="grid h-16 w-16 place-items-center rounded-lg bg-road/20 p-3 text-ink"><part-icon class="h-full w-full" [cat]="p.part_category" /></div>
             }
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
@@ -91,6 +91,39 @@ const VKEY = 'westlands.vehicle';
       <div class="mt-8 grid gap-4 rounded-xl bg-panel p-5 sm:grid-cols-[1fr_auto] sm:items-center">
         <div><h3 class="text-xl font-extrabold">Can't find the part?</h3><p class="text-slate-600">We import from Japan, the UAE, India and China. Typical lead time 7–10 days by air, 30–45 days by sea.</p></div>
         <a routerLink="/services" fragment="quote" class="btn-primary">Request a quotation</a>
+      </div>
+    </section>
+
+    <section id="find" class="scroll-mt-24 border-y-2 border-line bg-panel">
+      <div class="wrap grid items-center gap-8 py-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Looking for something specific?</p>
+          <h2 class="text-4xl sm:text-5xl">Search for the part <span class="hl-box">you need</span></h2>
+          <p class="mt-3 max-w-md font-medium text-slate-600">Tell us your vehicle and we only show parts that fit it, or search by part name or number.</p>
+        </div>
+        <div class="finder overflow-hidden rounded-2xl border-2 border-line bg-white text-ink shadow-xl">
+          <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white p-1.5 text-ink"><part-icon class="h-full w-full" cat="transmission" /></span>
+            <div class="min-w-0">
+              <p class="display text-2xl leading-none text-ink sm:text-3xl">Find your <span class="text-brake">spare part</span></p>
+              <p class="mt-0.5 text-xs font-semibold text-ink/70">Match by vehicle, or search by name or part number</p>
+            </div>
+          </div>
+          <div class="grid gap-4 p-4 sm:p-5">
+            <p class="finder-section"><b>1</b>Your vehicle</p>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <label class="finder-field"><span class="finder-label">Make</span><select class="finder-input" [(ngModel)]="make" (ngModelChange)="model = ''"><option value="">Any vehicle</option>@for (m of makes(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
+              <label class="finder-field"><span class="finder-label">Model</span><select class="finder-input" [(ngModel)]="model" [disabled]="!make"><option value="">Choose</option>@for (m of models(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
+              <label class="finder-field col-span-2 sm:col-span-1"><span class="finder-label">Year</span><select class="finder-input" [(ngModel)]="year"><option value="">Any</option>@for (y of years; track y) {<option [value]="y">{{ y }}</option>}</select></label>
+            </div>
+            <p class="finder-section"><b>2</b>The part</p>
+            <div class="grid gap-3 sm:grid-cols-[1fr_180px]">
+              <label class="finder-field"><span class="finder-label">Part name or number</span><input class="finder-input" placeholder="e.g. brake pads, 0986AB2392" [(ngModel)]="q" (keyup.enter)="findParts()" /></label>
+              <label class="finder-field"><span class="finder-label">Origin</span><select class="finder-input" [(ngModel)]="origin"><option value="">Local & imported</option><option value="local">Local</option><option value="imported">Imported</option></select></label>
+            </div>
+            <button class="btn-primary min-h-13 w-full text-base" (click)="findParts()">Find parts →</button>
+          </div>
+        </div>
       </div>
     </section>
   `,
@@ -134,6 +167,10 @@ export class PartsPage {
   clearVehicle() {
     this.make = this.model = this.year = '';
     this.setVehicle();
+  }
+  findParts() {
+    this.setVehicle();
+    setTimeout(() => document.getElementById('available')?.scrollIntoView({ behavior: 'smooth' }));
   }
   setCat(c: string) {
     this.cat.set(c);

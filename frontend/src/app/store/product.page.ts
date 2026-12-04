@@ -20,7 +20,7 @@ import { TyreGraphic } from '../shared/tyre-graphic';
             @if (p.image) {
               <img [src]="p.image" [alt]="p.display_name" class="aspect-square w-full rounded-xl bg-panel object-cover" />
             } @else if (p.kind === 'tyre') {
-              <div class="rounded-xl bg-asphalt p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" [category]="p.tyre_category" /></div></div>
+              <div class="rounded-xl border-2 border-line bg-panel p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" [category]="p.tyre_category" /></div></div>
             } @else {
               <div class="grid aspect-[4/3] place-items-center rounded-xl bg-panel p-6 text-center">
                 <div><p class="display text-3xl font-extrabold">{{ p.part_number }}</p><p class="mt-2 text-slate-500">{{ p.part_category_label }}</p></div>
@@ -59,11 +59,11 @@ import { TyreGraphic } from '../shared/tyre-graphic';
               <span class="tag" [class]="i.status === 'passed' ? 'bg-ok/10 text-ok' : 'bg-road/20'">{{ i.status === 'passed' ? 'Passed' : i.status }} · {{ i.inspected_by }}{{ i.inspected_at ? ', ' + date(i.inspected_at) : '' }}</span>
             </div>
             <div class="mt-5 grid gap-6 md:grid-cols-[280px_1fr]">
-              <div class="rounded-lg bg-asphalt p-5 text-white">
-                <p class="text-sm text-slate-300">Grade</p>
-                <p class="display text-6xl font-extrabold text-road">{{ i.grade }}</p>
-                <p class="mt-1 text-xs text-slate-400">{{ i.grade_label }}</p>
-                <p class="mt-4 text-sm text-slate-300">Tread depth</p>
+              <div class="rounded-lg border-2 border-road bg-road/15 p-5 text-ink">
+                <p class="text-sm text-slate-600">Grade</p>
+                <p class="display text-6xl font-extrabold text-ink">{{ i.grade }}</p>
+                <p class="mt-1 text-xs text-slate-500">{{ i.grade_label }}</p>
+                <p class="mt-4 text-sm text-slate-600">Tread depth</p>
                 <p class="display text-3xl font-extrabold">{{ i.tread_depth_mm }} mm</p>
                 <div class="mt-3 flex h-20 items-end gap-2" aria-label="Tread readings across the tyre">
                   @for (t of readings(i); track $index) {

@@ -13,16 +13,16 @@ import { InvoiceDoc } from '../shared/invoice';
     <div class="wrap py-8">
       @if (result(); as r) {
         <div class="mx-auto max-w-3xl">
-          <div class="rounded-xl bg-asphalt p-6 text-white">
-            <p class="text-sm font-semibold text-road">Order confirmed</p>
+          <div class="rounded-xl border-2 border-ok bg-ok/5 p-6 text-ink">
+            <p class="text-sm font-semibold text-ok">Order confirmed</p>
             <h1 class="mt-1 text-5xl sm:text-6xl">{{ r.order.number }}</h1>
-            <p class="mt-2 text-slate-300">
+            <p class="mt-2 text-slate-600">
               @if (r.order.payment_status === 'paid') { Payment received. Your stock is allocated and the invoice is below. }
               @else if (r.order.payment_method === 'bank') { Pay by bank transfer using {{ r.order.number }} as the reference. We hold your items for 48 hours. }
               @else { Pay {{ r.order.total | kes }} in cash or card on {{ r.order.fulfilment === 'delivery' ? 'delivery' : 'collection' }}. Your items are reserved. }
             </p>
-            @if (r.order.fitting_job_number) { <p class="mt-2 text-slate-300">Fitting booked on job card <b class="text-white">{{ r.order.fitting_job_number }}</b>, pay for fitting at the workshop.</p> }
-            <p class="mt-2 text-sm text-slate-400">We've sent an SMS confirmation to {{ form.phone }}.</p>
+            @if (r.order.fitting_job_number) { <p class="mt-2 text-slate-600">Fitting booked on job card <b>{{ r.order.fitting_job_number }}</b>, pay for fitting at the workshop.</p> }
+            <p class="mt-2 text-sm text-slate-500">We've sent an SMS confirmation to {{ form.phone }}.</p>
             <a [routerLink]="['/track']" [queryParams]="{ ref: r.order.number, phone: form.phone }" class="btn-primary mt-4">Track this order</a>
           </div>
           @if (r.order.payment_method === 'bank' && r.order.payment_status !== 'paid') {

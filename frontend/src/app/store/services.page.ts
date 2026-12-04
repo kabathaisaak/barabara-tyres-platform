@@ -8,55 +8,74 @@ import { KesPipe } from '../core/format';
   selector: 'services-page',
   imports: [FormsModule, KesPipe, RouterLink],
   template: `
-    <section class="bg-asphalt text-white">
+    <section class="border-b-2 border-line bg-white">
       <div class="wrap py-10">
         <div class="grid items-center gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
           <div>
-            <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and roadside help</h1>
-            <p class="mt-3 max-w-2xl text-slate-300">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Westlands workshop</p>
+            <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and <span class="text-brake">roadside help</span></h1>
+            <p class="mt-3 max-w-2xl font-medium text-slate-600">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a href="/services#services" class="btn-primary">Our services ↓</a>
+              <a href="/services#book" class="btn-ghost border-2 border-asphalt bg-white">Book the workshop</a>
+            </div>
           </div>
           <img src="/img/wheel-balancing.webp" alt="Wheel on a computerised balancing machine" class="aspect-[4/3] w-full rounded-xl border-4 border-road object-cover shadow-xl md:aspect-square" />
         </div>
         <ol class="mt-6 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 lg:grid-cols-8">
           @for (s of steps; track s; let i = $index) {
-            <li class="rounded-lg bg-asphalt-2 p-3"><span class="display block text-xl font-extrabold text-road">{{ i + 1 }}</span>{{ s }}</li>
+            <li class="rounded-lg border-2 border-line bg-panel p-3 font-semibold"><span class="display block text-xl text-brake">{{ i + 1 }}</span>{{ s }}</li>
           }
         </ol>
       </div>
       <div class="lane-line"></div>
     </section>
 
-    <section class="wrap grid gap-8 py-10 lg:grid-cols-[1fr_1fr]">
-      <div class="min-w-0">
-        <h2 class="text-3xl sm:text-4xl">Services and prices</h2>
-        <div class="mt-4 overflow-x-auto rounded-lg border border-line">
-          <table class="tbl">
-            <thead><tr><th>Service</th><th>Unit</th><th class="num">Price</th></tr></thead>
-            <tbody>
-              @for (s of services(); track s.id) {
-                <tr><td><b>{{ s.name }}</b><br /><span class="text-xs text-slate-500">We record: {{ s.records }}</span></td><td class="whitespace-nowrap">{{ s.unit }}</td><td class="num font-semibold">{{ s.price | kes }}</td></tr>
-              }
-            </tbody>
-          </table>
-        </div>
+    <section id="services" class="wrap scroll-mt-24 py-10">
+      <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Fixed prices, VAT included</p>
+      <h2 class="text-4xl sm:text-5xl">Workshop services available</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        @for (s of services(); track s.id) {
+          <div class="flex flex-col rounded-xl border-2 border-line bg-white p-4 transition hover:border-asphalt">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-extrabold leading-snug">{{ s.name }}</h3>
+              <p class="display shrink-0 text-2xl">{{ s.price | kes }}</p>
+            </div>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{{ s.unit }}</p>
+            <p class="mt-2 flex-1 text-sm text-slate-600">We record: {{ s.records }}</p>
+            @if (s.code !== 'RSA') {
+              <button class="btn-ghost btn-sm mt-3 self-start border-2 border-asphalt" (click)="bookOne(s.code)">Book this</button>
+            } @else {
+              <button class="btn-ghost btn-sm mt-3 self-start border-2 border-asphalt" (click)="tab.set('roadside'); goForm()">Get help now</button>
+            }
+          </div>
+        }
       </div>
+    </section>
 
+    <section id="book" class="scroll-mt-24 border-y-2 border-line bg-panel">
+      <div class="wrap grid gap-8 py-12 lg:grid-cols-[0.7fr_1.3fr]">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Book, call us out or ask for a price</p>
+          <h2 class="text-4xl sm:text-5xl">Book the <span class="hl-box">workshop</span></h2>
+          <p class="mt-3 max-w-md font-medium text-slate-600">Choose a time and the services you need. We confirm by SMS, open a job card when you arrive and send you the estimate to approve before any work starts.</p>
+        </div>
       <div class="min-w-0">
-        <div class="finder overflow-hidden rounded-2xl border-2 border-asphalt bg-white text-ink shadow-[0_10px_0_0_#1b1f23]">
-          <div class="flex items-center gap-3 bg-asphalt px-4 py-3 sm:px-5">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-road text-asphalt">
+        <div class="finder overflow-hidden rounded-2xl border-2 border-line bg-white text-ink shadow-xl">
+          <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-ink">
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg>
             </span>
             <div class="min-w-0">
-              <p class="display text-2xl leading-none text-white sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-road">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
-              <p class="mt-0.5 text-xs font-semibold text-slate-400">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
+              <p class="display text-2xl leading-none text-ink sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-brake">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
+              <p class="mt-0.5 text-xs font-semibold text-ink/70">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
             </div>
           </div>
           <div class="p-4 sm:p-5">
         <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
           @for (t of tabs; track t.v) {
             <button role="tab" [attr.aria-selected]="tab() === t.v" class="rounded-lg px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:text-sm"
-              [class]="tab() === t.v ? 'bg-road text-asphalt shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
+              [class]="tab() === t.v ? 'bg-road text-ink shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
           }
         </div>
         <div id="quote"></div>
@@ -123,6 +142,7 @@ import { KesPipe } from '../core/format';
           </div>
         </div>
       </div>
+      </div>
     </section>
   `,
 })
@@ -143,6 +163,15 @@ export class ServicesPage {
   }
   bookable = () => this.services().filter((s) => s.code !== 'RSA');
   rsaPrice = () => this.services().find((s) => s.code === 'RSA')?.price || 3500;
+  bookOne(code: string) {
+    this.tab.set('book');
+    this.picked.add(code);
+    this.goForm();
+  }
+  goForm() {
+    this.done.set(null);
+    setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }));
+  }
   toggle(c: string) {
     this.picked.has(c) ? this.picked.delete(c) : this.picked.add(c);
   }

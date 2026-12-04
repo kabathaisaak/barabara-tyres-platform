@@ -18,19 +18,19 @@ import { TyreGraphic } from './tyre-graphic';
           @if (!p.image) { <span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Illustration</span> }
         </a>
       }
-      <a [routerLink]="['/product', p.id]" class="relative block bg-asphalt px-4 pb-3 pt-4 text-white">
+      <a [routerLink]="['/product', p.id]" class="relative block bg-panel px-4 pb-3 pt-4 text-ink">
         <div class="flex items-start justify-between gap-2">
-          <span class="tag bg-white/10 text-slate-200">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
+          <span class="tag border border-line bg-white text-slate-700">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
           @if (p.inspection) {
             <span class="tag bg-road text-asphalt">Grade {{ p.inspection.grade }}</span>
           } @else if (p.special_type) {
-            <span class="tag bg-white text-asphalt">{{ p.special_type }}</span>
+            <span class="tag bg-road text-ink">{{ p.special_type }}</span>
           }
         </div>
         <div class="mt-3 flex items-end justify-between gap-2">
           <div class="min-w-0">
-            <p class="display text-4xl text-road">{{ p.size }}</p>
-            <p class="text-xs text-slate-400">Load/speed {{ p.load_speed }}</p>
+            <p class="display text-4xl text-ink">{{ p.size }}</p>
+            <p class="text-xs font-semibold text-slate-500">Load/speed {{ p.load_speed }}</p>
           </div>
           @if (!photo(p)) {
             <tyre-graphic class="-mb-1 h-24 w-24 shrink-0" [size]="p.size" [category]="p.tyre_category" [showText]="false" />

@@ -15,26 +15,26 @@ import { Cart } from '../core/cart.service';
         <span>Lipa na M-Pesa</span><span class="hidden sm:inline">Same-day delivery in Nairobi</span><span>Roadside help 24/7</span><span class="hidden md:inline">Inspected grade tyres</span>
       </p>
     </div>
-    <header class="sticky top-0 z-40 border-b-4 border-road bg-asphalt text-white">
+    <header class="sticky top-0 z-40 border-b-4 border-road bg-white text-ink shadow-sm">
       <div class="flex h-16 items-center gap-3 px-4 lg:px-6">
-        <button class="grid h-10 w-10 place-items-center rounded-md border-2 border-white/20 lg:hidden" (click)="open.set(true)" aria-label="Open menu" [attr.aria-expanded]="open()">
+        <button class="grid h-10 w-10 place-items-center rounded-md border-2 border-line lg:hidden" (click)="open.set(true)" aria-label="Open menu" [attr.aria-expanded]="open()">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
-          <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-road bg-asphalt"><span class="h-2.5 w-2.5 rounded-full bg-road"></span></span>
-          <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-road">Auto Tyres</span></span>
+          <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-asphalt bg-road"><span class="h-2.5 w-2.5 rounded-full bg-asphalt"></span></span>
+          <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-brake">Auto Tyres</span></span>
         </a>
         <div class="ml-auto flex items-center gap-2">
-          <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm text-slate-200 hover:text-white sm:inline lg:hidden">Track order</a>
+          <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:text-ink sm:inline lg:hidden">Track order</a>
           <a routerLink="/cart" class="btn-primary btn-sm" aria-label="Cart">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2l2-8H6.2" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></svg>
-            Cart <span class="rounded bg-asphalt px-1.5 text-xs text-road">{{ cart.count() }}</span>
+            Cart <span class="rounded bg-white px-1.5 text-xs text-ink">{{ cart.count() }}</span>
           </a>
         </div>
       </div>
     </header>
     <div class="flex">
-      <aside class="sticky top-[68px] hidden h-[calc(100vh-68px)] w-64 shrink-0 overflow-y-auto border-r-4 border-road bg-asphalt lg:block">
+      <aside class="sticky top-[68px] hidden h-[calc(100vh-68px)] w-64 shrink-0 overflow-y-auto border-r-2 border-line bg-panel lg:block">
         <ng-container *ngTemplateOutlet="side" />
       </aside>
       <main class="min-h-[70vh] min-w-0 flex-1"><router-outlet /></main>
@@ -43,10 +43,10 @@ import { Cart } from '../core/cart.service';
     @if (open()) {
       <div class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="absolute inset-0 bg-black/50" (click)="open.set(false)"></div>
-        <aside class="drawer-in absolute inset-y-0 left-0 flex w-[82%] max-w-[300px] flex-col overflow-y-auto border-r-4 border-road bg-asphalt">
+        <aside class="drawer-in absolute inset-y-0 left-0 flex w-[82%] max-w-[300px] flex-col overflow-y-auto border-r-4 border-road bg-white">
           <div class="flex items-center justify-between px-4 py-3">
-            <span class="display text-xl text-white">Menu</span>
-            <button class="grid h-9 w-9 place-items-center rounded-md text-white hover:bg-white/10" (click)="open.set(false)" aria-label="Close menu">✕</button>
+            <span class="display text-xl text-ink">Menu</span>
+            <button class="grid h-9 w-9 place-items-center rounded-md text-ink hover:bg-panel" (click)="open.set(false)" aria-label="Close menu">✕</button>
           </div>
           <ng-container *ngTemplateOutlet="side" />
         </aside>
@@ -54,14 +54,14 @@ import { Cart } from '../core/cart.service';
     }
 
     <ng-template #side>
-      <nav class="flex flex-col gap-3 p-4 text-white" aria-label="Shop sections">
+      <nav class="flex flex-col gap-3 p-4 text-ink" aria-label="Shop sections">
         @for (sec of sections; track sec.path) {
           @let on = isActive(sec.path);
-          <div class="rounded-xl" [class.bg-asphalt-2]="on">
+          <div class="rounded-xl" [class.bg-white]="on" [class.shadow-sm]="on">
             <a [routerLink]="sec.path" (click)="open.set(false)"
                class="flex items-center gap-3 rounded-xl border-2 px-3 py-3 font-extrabold uppercase tracking-wide transition"
-               [class]="on ? 'border-road bg-road text-asphalt shadow-[0_4px_0_#b38f00]' : 'border-white/15 text-white hover:border-road hover:text-road'">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-asphalt text-road' : 'bg-white/10 text-road'">
+               [class]="on ? 'border-road bg-road text-asphalt shadow-[0_4px_0_#b38f00]' : 'border-line bg-white text-ink hover:border-asphalt'">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-white text-ink' : 'bg-road text-ink'">
                 @switch (sec.icon) {
                   @case ('tyre') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg> }
                   @case ('part') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M10.5 2.5h3l.5 2.6 2 .9 2.2-1.5 2.1 2.1-1.5 2.2.9 2 2.6.5v3l-2.6.5-.9 2 1.5 2.2-2.1 2.1-2.2-1.5-2 .9-.5 2.6h-3l-.5-2.6-2-.9-2.2 1.5-2.1-2.1 1.5-2.2-.9-2-2.6-.5v-3l2.6-.5.9-2-1.5-2.2 2.1-2.1 2.2 1.5 2-.9z" /><circle cx="12" cy="12" r="3" /></svg> }
@@ -76,8 +76,8 @@ import { Cart } from '../core/cart.service';
                 @for (c of sec.subs(); track c.v) {
                   <li>
                     <a [routerLink]="sec.path" [queryParams]="c.v ? { cat: c.v } : {}" [fragment]="c.f" (click)="open.set(false)"
-                       class="flex items-center justify-between rounded-md px-3 py-1.5 font-semibold transition hover:bg-white/10 hover:text-road"
-                       [class.text-road]="c.v === currentCat()" [class.text-slate-300]="c.v !== currentCat()">
+                       class="flex items-center justify-between rounded-md px-3 py-1.5 font-semibold transition hover:bg-road/20"
+                       [class.bg-road]="c.v === currentCat()" [class.text-ink]="true">
                       <span>{{ c.l }}</span>@if (c.n !== undefined) { <span class="text-xs text-slate-500">{{ c.n }}</span> }
                     </a>
                   </li>
@@ -86,27 +86,27 @@ import { Cart } from '../core/cart.service';
             }
           </div>
         }
-        <a routerLink="/track" (click)="open.set(false)" class="mt-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-300 hover:text-road">Track my order</a>
+        <a routerLink="/track" (click)="open.set(false)" class="mt-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:text-ink">Track my order</a>
       </nav>
     </ng-template>
-    <footer class="mt-16 bg-asphalt text-slate-300">
+    <footer class="mt-16 border-t-2 border-line bg-panel text-slate-600">
       <div class="lane-line"></div>
       <div class="wrap grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p class="display text-3xl text-white">Westlands <span class="text-road">Auto Tyres</span></p>
+          <p class="display text-3xl text-ink">Westlands <span class="text-brake">Auto Tyres</span></p>
           <p class="mt-2">New and grade tyres, local and imported spare parts, and a full tyre workshop.</p>
         </div>
         <div>
-          <p class="font-semibold text-white">Branches</p>
+          <p class="font-semibold text-ink">Branches</p>
           <p class="mt-2">Westlands shop, Waiyaki Way<br />Thika Rd branch, Roysambu<br />Warehouse: Mombasa Rd</p>
         </div>
         <div>
-          <p class="font-semibold text-white">Workshop hours</p>
+          <p class="font-semibold text-ink">Workshop hours</p>
           <p class="mt-2">Mon to Sat 7:30 to 18:30<br />Sun 9:00 to 14:00<br />Roadside help 24/7 in Nairobi</p>
         </div>
         <div>
-          <p class="font-semibold text-white">Contact</p>
-          <p class="mt-2">0700 000 555<br />hello&#64;westlandsauto.example<br /><a routerLink="/admin" class="text-road hover:underline">Staff login</a></p>
+          <p class="font-semibold text-ink">Contact</p>
+          <p class="mt-2">0700 000 555<br />hello&#64;westlandsauto.example<br /><a routerLink="/admin" class="font-semibold text-ink underline">Staff login</a></p>
         </div>
       </div>
       <p class="wrap pb-6 text-xs text-slate-500">Business name, contacts and catalogue are sample data. Prices in KES include 16% VAT.</p>
