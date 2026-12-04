@@ -36,29 +36,64 @@ import { KesPipe } from '../core/format';
       <h2 class="text-4xl sm:text-5xl">Workshop services available</h2>
       <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         @for (s of services(); track s.id) {
-          <div class="flex flex-col rounded-xl border-2 border-line bg-white p-4 transition hover:border-asphalt">
+          <div class="group flex flex-col rounded-xl border-2 border-line border-t-4 border-t-road bg-white p-4 transition hover:-translate-y-0.5 hover:border-t-flame hover:shadow-lg">
             <div class="flex items-start justify-between gap-3">
-              <h3 class="font-extrabold leading-snug">{{ s.name }}</h3>
-              <p class="display shrink-0 text-2xl">{{ s.price | kes }}</p>
+              <div class="flex min-w-0 items-start gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-road-soft text-road-dark transition group-hover:bg-flame-soft group-hover:text-flame-dark">
+                  @switch (iconFor(s.code)) {
+                    @case ('tyre') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg> }
+                    @case ('road') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg> }
+                    @case ('check') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z" /><path d="M9 13l2 2 4-4" /></svg> }
+                    @default { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg> }
+                  }
+                </span>
+                <h3 class="pt-1 font-extrabold leading-snug text-ink">{{ s.name }}</h3>
+              </div>
+              <p class="display shrink-0 text-2xl text-road-dark">{{ s.price | kes }}</p>
             </div>
-            <p class="mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{{ s.unit }}</p>
-            <p class="mt-2 flex-1 text-sm text-slate-600">We record: {{ s.records }}</p>
+            <p class="mt-2 text-xs font-bold uppercase tracking-wide text-flame-dark">{{ s.unit }}</p>
+            <p class="mt-1 flex-1 text-sm text-slate-600">We record: {{ s.records }}</p>
             @if (s.code !== 'RSA') {
-              <button class="btn-ghost btn-sm mt-3 self-start border-2 border-asphalt" (click)="bookOne(s.code)">Book this</button>
+              <button class="btn-primary btn-sm mt-3 self-start" (click)="bookOne(s.code)">Book this →</button>
             } @else {
-              <button class="btn-ghost btn-sm mt-3 self-start border-2 border-asphalt" (click)="tab.set('roadside'); goForm()">Get help now</button>
+              <button class="btn-accent btn-sm mt-3 self-start" (click)="tab.set('roadside'); goForm()">Get help now →</button>
             }
           </div>
         }
       </div>
     </section>
 
+    <section class="wrap pb-10" aria-label="Inside our workshop">
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        @for (g of gallery; track g.src) {
+          <figure class="group relative overflow-hidden rounded-xl border-2 border-line bg-asphalt">
+            <img [src]="g.src" [alt]="g.alt" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-asphalt/90 to-transparent px-3 pb-2.5 pt-10 text-sm font-extrabold text-white">{{ g.label }}</figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+
     <section id="book" class="scroll-mt-24 border-y-2 border-line bg-panel">
       <div class="wrap grid gap-8 py-12 lg:grid-cols-[0.7fr_1.3fr]">
-        <div>
+        <div class="lg:sticky lg:top-24 lg:self-start">
           <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Book, call us out or ask for a price</p>
-          <h2 class="text-4xl sm:text-5xl">Book the <span class="hl-box">workshop</span></h2>
+          <h2 class="mt-1 text-4xl leading-[1.1] sm:text-5xl">Book the <span class="hl-box inline-block">workshop</span></h2>
           <p class="mt-3 max-w-md font-medium text-slate-600">Choose a time and the services you need. We confirm by SMS, open a job card when you arrive and send you the estimate to approve before any work starts.</p>
+          <div class="relative mt-6 hidden sm:block">
+            <img src="/img/workshop-shopfront.webp" alt="New all-terrain tyres stacked outside the Westlands shop" class="aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-xl" loading="lazy" />
+            <img src="/img/rim-showroom.webp" alt="Alloy rim on display" class="absolute -bottom-6 -right-3 w-[42%] rotate-3 rounded-xl border-4 border-white object-cover shadow-xl" loading="lazy" />
+            <span class="absolute left-3 top-3 rounded-md bg-flame px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-white shadow">Westlands, Waiyaki Way</span>
+          </div>
+          <ul class="mt-10 grid gap-2.5 text-sm font-semibold text-ink">
+            @for (b of perks; track b) {
+              <li class="flex items-start gap-2.5"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-flame text-white"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg></span>{{ b }}</li>
+            }
+          </ul>
+          <div class="mt-5 grid grid-cols-2 gap-3 rounded-xl border-2 border-line bg-white p-4 text-sm">
+            <div><p class="text-xs font-extrabold uppercase tracking-wider text-flame-dark">Open</p><p class="mt-1 font-semibold text-ink">Mon to Sat 7:30 to 18:30<br />Sun 9:00 to 14:00</p></div>
+            <div><p class="text-xs font-extrabold uppercase tracking-wider text-flame-dark">Call us</p><p class="mt-1 font-semibold text-ink">0700 000 555<br /><span class="text-slate-500">Roadside 24/7</span></p></div>
+          </div>
         </div>
       <div class="min-w-0">
         <div class="finder overflow-hidden rounded-2xl border-2 border-line bg-white text-ink shadow-xl">
@@ -107,11 +142,14 @@ import { KesPipe } from '../core/format';
                   <legend class="finder-section"><b>3</b>Services needed</legend>
                   <div class="mt-3 grid gap-2 sm:grid-cols-2">
                     @for (s of bookable(); track s.code) {
-                      <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-sm font-bold transition"
-                        [class]="picked.has(s.code) ? 'border-asphalt bg-road/20' : 'border-slate-200 hover:border-slate-400'">
-                        <input type="checkbox" class="h-5 w-5 accent-blue-700" [checked]="picked.has(s.code)" (change)="toggle(s.code)" />
+                      <label class="flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm font-bold transition"
+                        [class]="picked.has(s.code) ? 'border-flame bg-flame-soft text-ink shadow-[0_3px_0_0_#e25d0e33]' : 'border-slate-200 bg-white hover:border-road'">
+                        <input type="checkbox" class="sr-only" [checked]="picked.has(s.code)" (change)="toggle(s.code)" />
+                        <span class="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition" [class]="picked.has(s.code) ? 'border-flame bg-flame text-white' : 'border-slate-300 bg-white text-transparent'">
+                          <svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+                        </span>
                         <span class="min-w-0 flex-1 leading-tight">{{ s.name }}</span>
-                        <span class="shrink-0 text-xs font-semibold text-slate-500">{{ s.price | kes }}</span>
+                        <span class="shrink-0 text-xs font-extrabold" [class]="picked.has(s.code) ? 'text-flame-dark' : 'text-slate-500'">{{ s.price | kes }}</span>
                       </label>
                     }
                   </div>
@@ -135,8 +173,14 @@ import { KesPipe } from '../core/format';
                 <label class="finder-field"><span class="finder-label">What do you need?</span><textarea class="finder-input" rows="4" name="req" [(ngModel)]="form.request" placeholder="Part name, part number, tyre size or the work needed" required></textarea></label>
               }
             }
+            @if (tab() === 'book') {
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-road-soft px-4 py-3">
+                <p class="text-sm font-bold text-ink">{{ picked.size }} {{ picked.size === 1 ? 'service' : 'services' }} picked <span class="block text-xs font-semibold text-slate-500">Final price on the estimate you approve</span></p>
+                <p class="display shrink-0 text-2xl text-road-dark"><span class="mr-1 font-sans text-xs font-bold uppercase text-slate-500">From</span>{{ pickedTotal() | kes }}</p>
+              </div>
+            }
             @if (error()) { <p class="rounded-lg bg-brake/10 px-3 py-2 text-sm font-bold text-brake">{{ error() }}</p> }
-            <button class="btn-primary min-h-13 w-full text-base" [disabled]="busy()">{{ tab() === 'book' ? 'Book service →' : tab() === 'roadside' ? 'Send for help →' : 'Request quotation →' }}</button>
+            <button class="btn-accent min-h-13 w-full text-base" [disabled]="busy()">{{ tab() === 'book' ? 'Book service →' : tab() === 'roadside' ? 'Send for help →' : 'Request quotation →' }}</button>
           </form>
         }
           </div>
@@ -156,6 +200,19 @@ export class ServicesPage {
   error = signal('');
   done = signal<{ title: string; number: string; text: string } | null>(null);
   picked = new Set<string>(['BAL']);
+  gallery = [
+    { src: '/img/workshop-shopfront.webp', alt: 'All-terrain tyres stacked outside the shop', label: 'Fresh stock at the shop' },
+    { src: '/img/wheel-balancing.webp', alt: 'Wheel on the computerised balancer', label: 'Computer wheel balancing' },
+    { src: '/img/tyre-stock.webp', alt: 'Rows of new all-terrain tyres', label: 'Tyres in stock today' },
+    { src: '/img/rim-showroom.webp', alt: 'Alloy rim on display in the showroom', label: 'Alloy rims fitted while you wait' },
+  ];
+  perks = ['Estimate on your phone before any work starts', 'Trained technicians, every job on a job card', 'Pay by M-Pesa, card or cash, receipt by SMS', 'Track the job live with your job card number'];
+  iconFor(code: string) {
+    return code === 'RSA' ? 'road' : code === 'INS' ? 'check' : ['PUN', 'PAT', 'FIT', 'BAL', 'ALN', 'ROT', 'TUB', 'VAL'].includes(code) ? 'tyre' : 'tool';
+  }
+  pickedTotal() {
+    return this.services().filter((s) => this.picked.has(s.code)).reduce((t, s) => t + Number(s.price), 0);
+  }
   form: any = { name: '', phone: '', reg: '', make: '', model: '', when: '', mileage: '', notes: '', location: '', vehicle: '', request: '' };
 
   constructor() {
