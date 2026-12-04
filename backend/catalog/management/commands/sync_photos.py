@@ -4,6 +4,9 @@ For each tyre in seed_demo.TYRES and part in seed_demo.PARTS that has a photo: a
 photo to the matching product (tyres: same brand, pattern and size; parts: same part number)
 if it has none, or create the product with its placeholder price and stock if it is missing.
 Safe to run more than once.
+
+--refresh also replaces photos that came from seed_images earlier (for example after the
+backgrounds were removed). Photos uploaded in Admin are never touched.
 """
 import re
 from pathlib import Path
@@ -23,8 +26,13 @@ IMAGES = Path(__file__).resolve().parents[2] / "seed_images"
 class Command(BaseCommand):
     help = "Attach seed photos to tyres and parts, adding photographed ones that are missing (no reset)."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--refresh", action="store_true", help="Replace earlier seed photos with the current files.")
+
     @transaction.atomic
     def handle(self, *args, **opts):
+        self.refresh = opts["refresh"]
+        self.seed_stems = {f.stem for f in IMAGES.iterdir()} | {"tyre-photo-z07"}
         whs = list(Warehouse.objects.order_by("id"))
         nxt = self.next_sku("TY")
         for cat, brand, pattern, size, ls, price, cost, st, x in TYRES:
@@ -42,7 +50,7 @@ class Command(BaseCommand):
                 for w, q in zip(whs, st):
                     StockLevel.objects.create(product=p, warehouse=w, quantity=q)
                 self.stdout.write(f"added {p.sku} {p.name} {size}")
-            if not p.image:
+            if self.wants(p, photo):
                 self.attach(p, photo)
         nxt = self.next_sku("SP")
         for row in PARTS:
@@ -60,8 +68,16 @@ class Command(BaseCommand):
                 for w, q in zip(whs, st):
                     StockLevel.objects.create(product=p, warehouse=w, quantity=q)
                 self.stdout.write(f"added {p.sku} {p.name}")
-            if not p.image:
+            if self.wants(p, photo):
                 self.attach(p, photo)
+
+    def wants(self, p, photo):
+        if not p.image:
+            return True
+        if not self.refresh:
+            return False
+        stem = Path(p.image.name).stem
+        return any(stem == s or stem.startswith(s + "_") for s in self.seed_stems)
 
     def next_sku(self, prefix):
         skus = Product.objects.filter(sku__startswith=f"{prefix}-").values_list("sku", flat=True)
@@ -69,6 +85,8 @@ class Command(BaseCommand):
         return max(nums, default=100 if prefix == "TY" else 200) + 1
 
     def attach(self, p, photo):
+        if p.image:
+            p.image.delete(save=False)
         with open(IMAGES / photo, "rb") as fh:
             p.image.save(photo, File(fh), save=True)
         self.stdout.write(f"photo  {p.sku} {p.name}")

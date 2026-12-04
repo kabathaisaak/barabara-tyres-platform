@@ -77,6 +77,8 @@ export class Tyre3D implements OnDestroy {
   category = input('');
   loadSpeed = input('');
   brand = input('WESTLANDS');
+  /** Tread pattern name, e.g. 'Ultra A/T' or 'Dueler H/T 684': picks the tread blocks. */
+  pattern = input('');
   /** Showcase mode: endlessly moves between the camera VIEWS and can be dragged round. */
   views = input(false);
   failed = signal(false);
@@ -113,8 +115,8 @@ export class Tyre3D implements OnDestroy {
   constructor() {
     afterNextRender(() => this.init());
     effect(() => {
-      const s = this.size(), c = this.category(), l = this.loadSpeed(), b = this.brand();
-      if (this.T) this.rebuild(s, c, l, b);
+      const s = this.size(), c = this.category(), l = this.loadSpeed(), b = this.brand(), pt = this.pattern();
+      if (this.T) this.rebuild(s, c, l, b, pt);
     });
   }
 
@@ -199,7 +201,7 @@ export class Tyre3D implements OnDestroy {
         this.rimTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         this.rimTex.userData['keep'] = true;
       }
-      this.rebuild(this.size(), this.category(), this.loadSpeed(), this.brand());
+      this.rebuild(this.size(), this.category(), this.loadSpeed(), this.brand(), this.pattern());
       this.last = performance.now();
       this.raf = requestAnimationFrame((n) => this.frame(n));
     } catch {
@@ -255,7 +257,7 @@ export class Tyre3D implements OnDestroy {
     this.renderer!.render(this.scene!, this.camera!);
   }
 
-  private rebuild(size: string, category: string, loadSpeed: string, brand: string) {
+  private rebuild(size: string, category: string, loadSpeed: string, brand: string, pattern = '') {
     const T = this.T!, pivot = this.pivot!;
     for (const g of [this.wheel, this.still]) if (g) { pivot.remove(g); dispose(g); }
     const tread: Tread = category === '4x4' || category === 'commercial' || category === 'motorcycle' ? category : 'car';
@@ -263,7 +265,7 @@ export class Tyre3D implements OnDestroy {
     const R = rim / 2 + sidewall;
     const rimR = Math.min(0.78, rim / 2 / R);
     const hw = Math.min(0.42, Math.max(0.16, width / 2 / R));
-    const spec = TREADS[tread];
+    const spec = TREADS[treadFor(pattern, tread)];
 
     const wheel = new T.Group();
     const still = new T.Group();
@@ -396,6 +398,15 @@ export class Tyre3D implements OnDestroy {
     this.rimTex?.dispose();
     this.renderer?.dispose();
   }
+}
+
+/** Tread blocks follow the pattern name: A/T and M/T get chunky blocks, H/T and highway tyres get ribs. */
+function treadFor(pattern: string, kind: Tread): Tread {
+  const p = pattern.toUpperCase();
+  if (kind === 'motorcycle' || kind === 'commercial') return kind;
+  if (/\b(A\/T|M\/T|AT|MT|R\/T)\b|ALL[- ]TERRAIN|MUD|KO2|OPEN COUNTRY|BRAVO/.test(p)) return '4x4';
+  if (/\b(H\/T|H\/L|HT)\b|HIGHWAY|COMMERCIO|LIGHT TRUCK/.test(p)) return 'car';
+  return kind === '4x4' ? 'car' : kind;
 }
 
 function cyl(T: typeof THREE, r: number, h: number) {
