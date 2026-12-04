@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
-/* Brand: asphalt, Westlands blue and brake red. Display type is Archivo (expanded),
+/* Brand: slate charcoal, Westlands azure blue and brake red. Display type is Archivo (expanded),
    echoing the lettering moulded into a tyre sidewall. */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --color-asphalt: #1b1f23;
-  --color-asphalt-2: #262b30;
-  --color-ink: #15181b;
-  --color-road: #1554c0;
-  --color-road-dark: #0f3f91;
+  --color-asphalt: #22303f;
+  --color-asphalt-2: #2d3d4f;
+  --color-ink: #263445;
+  --color-road: #1a66e0;
+  --color-road-dark: #1452b8;
   --color-brake: #e3170a;
   --color-ok: #15803d;
   --color-panel: #f3f4f5;
   --color-line: #e2e5e8;
+  --color-road-soft: #e8f0fd;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color: #3b4a5c; }
   /* Loud display face: Anton, uppercase, tight. One weight only, so no faux bold. */
   h1, h2, .display { font-family: var(--font-display); font-weight: 400 !important; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98; }
   h3 { font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
@@ -48,7 +49,7 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-road text-white shadow-[0_4px_0_0_#0b2f6b] hover:bg-road-dark; }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-road text-white shadow-[0_4px_0_0_#0e3f8f] hover:bg-road-dark; }
   .btn-dark { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-asphalt text-white shadow-[0_4px_0_0_#000] hover:bg-brake; }
   .btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 border border-line bg-white text-ink hover:bg-panel; }
   .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 border border-brake/40 bg-white text-brake hover:bg-brake/5; }
@@ -60,7 +61,7 @@
   .finder-label b { display: grid; place-items: center; height: 1.2rem; width: 1.2rem; border-radius: 9999px; background: var(--color-road); color: #fff; font-size: 0.68rem; }
   .finder-input { margin-top: 0.35rem; display: block; width: 100%; border-radius: 0.6rem; border: 2px solid #cbd5e1; background: #fff; padding: 0.6rem 0.7rem; font-size: 16px; font-weight: 700; color: var(--color-ink); transition: border-color .15s, box-shadow .15s; }
   .finder-input:hover { border-color: var(--color-asphalt); }
-  .finder-input:focus { outline: none; border-color: var(--color-asphalt); box-shadow: 0 0 0 4px rgb(21 84 192 / 0.3); }
+  .finder-input:focus { outline: none; border-color: var(--color-asphalt); box-shadow: 0 0 0 4px rgb(26 102 224 / 0.3); }
   .finder-input:disabled { background: #f1f5f9; color: #94a3b8; }
   .finder-section { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-ink); }
   .finder-section b { display: grid; place-items: center; height: 1.5rem; width: 1.5rem; border-radius: 0.4rem; background: var(--color-road); color: #fff; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; }

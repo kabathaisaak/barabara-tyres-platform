@@ -84,7 +84,7 @@ export function tyreGeometry(size: string): { sidewall: number; rim: number; wid
         @for (s of spokes; track s) {
           <circle cx="200" [attr.cy]="200 - g().rimR * 0.19" [attr.r]="Math.max(2, g().rimR * 0.04)" fill="#59616a" [attr.transform]="'rotate(' + (s + 36) + ' 200 200)'" />
         }
-        <circle cx="200" cy="200" [attr.r]="Math.max(4, g().rimR * 0.1)" fill="#1554c0" />
+        <circle cx="200" cy="200" [attr.r]="Math.max(4, g().rimR * 0.1)" fill="#1a66e0" />
       </g>
     </svg>
   `,

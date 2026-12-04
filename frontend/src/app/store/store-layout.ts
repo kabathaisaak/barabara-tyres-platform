@@ -60,7 +60,7 @@ import { Cart } from '../core/cart.service';
           <div class="rounded-xl" [class.bg-white]="on" [class.shadow-sm]="on">
             <a [routerLink]="sec.path" (click)="open.set(false)"
                class="flex items-center gap-3 rounded-xl border-2 px-3 py-3 font-extrabold uppercase tracking-wide transition"
-               [class]="on ? 'border-road bg-road text-white shadow-[0_4px_0_#0b2f6b]' : 'border-line bg-white text-ink hover:border-asphalt'">
+               [class]="on ? 'border-road bg-road text-white shadow-[0_4px_0_#0e3f8f]' : 'border-line bg-white text-ink hover:border-asphalt'">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-white text-road' : 'bg-road text-white'">
                 @switch (sec.icon) {
                   @case ('tyre') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg> }

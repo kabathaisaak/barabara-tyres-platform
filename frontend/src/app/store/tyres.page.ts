@@ -89,7 +89,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
               <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
                 @for (m of modes; track m.v) {
                   <button role="tab" [attr.aria-selected]="mode() === m.v" class="rounded-lg px-2 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm"
-                    [class]="mode() === m.v ? 'bg-road text-white shadow-[0_3px_0_0_#0b2f6b]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="mode.set(m.v)">{{ m.l }}</button>
+                    [class]="mode() === m.v ? 'bg-road text-white shadow-[0_3px_0_0_#0e3f8f]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="mode.set(m.v)">{{ m.l }}</button>
                 }
               </div>
               @switch (mode()) {

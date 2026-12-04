@@ -373,7 +373,7 @@ export class Tyre3D implements OnDestroy {
       studs(T, wheel, n === 6 ? 6 : 5, rimR * 0.2, face + 0.05, dark);
     }
     if (!this.rimTex || tread === 'commercial' || tread === 'motorcycle') {
-      const cap = new T.Mesh(cyl(T, rimR * 0.11, 0.03), new T.MeshStandardMaterial({ color: 0x1554c0, metalness: 0.3, roughness: 0.35 }));
+      const cap = new T.Mesh(cyl(T, rimR * 0.11, 0.03), new T.MeshStandardMaterial({ color: 0x1a66e0, metalness: 0.3, roughness: 0.35 }));
       cap.position.z = face + 0.07;
       wheel.add(cap);
     }

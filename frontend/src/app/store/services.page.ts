@@ -75,7 +75,7 @@ import { KesPipe } from '../core/format';
         <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
           @for (t of tabs; track t.v) {
             <button role="tab" [attr.aria-selected]="tab() === t.v" class="rounded-lg px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:text-sm"
-              [class]="tab() === t.v ? 'bg-road text-white shadow-[0_3px_0_0_#0b2f6b]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
+              [class]="tab() === t.v ? 'bg-road text-white shadow-[0_3px_0_0_#0e3f8f]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
           }
         </div>
         <div id="quote"></div>

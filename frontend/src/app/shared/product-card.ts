@@ -10,7 +10,7 @@ import { Toast } from '../core/toast.service';
   imports: [RouterLink, KesPipe, FormsModule],
   template: `
     @let p = product();
-    <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#1554c0]">
+    <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#1a66e0]">
       <a [routerLink]="['/product', p.id]" class="relative block h-44 border-b-4 border-road bg-white">
         @if (p.image) {
           <img [src]="p.image" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-full w-full object-contain p-2" />
