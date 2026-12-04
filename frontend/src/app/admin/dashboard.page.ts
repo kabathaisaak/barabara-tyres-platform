@@ -44,7 +44,7 @@ import { KesPipe, kes } from '../core/format';
           <h2 class="font-bold">Workshop pipeline</h2>
           <ul class="mt-3 grid gap-1.5 text-sm">
             @for (s of d.jobs_by_step; track s.step) {
-              <li class="flex justify-between"><span>{{ s.step }}</span><b class="tabular-nums" [class.text-road-dark]="s.count">{{ s.count }}</b></li>
+              <li class="flex justify-between"><span>{{ s.step }}</span><b class="tabular-nums" [class.text-orange-700]="s.count">{{ s.count }}</b></li>
             }
           </ul>
         </section>

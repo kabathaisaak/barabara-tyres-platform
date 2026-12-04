@@ -20,7 +20,7 @@ import { Toast } from '../core/toast.service';
       @for (m of byMethod(); track m.method) {
         <div class="kpi"><p class="text-xs text-slate-500">{{ m.label }} received (30 days)</p><p class="display text-lg font-extrabold">{{ m.amount | kes }}</p><p class="text-xs text-slate-500">{{ m.count }} payments</p></div>
       }
-      <div class="kpi"><p class="text-xs text-slate-500">Awaiting confirmation</p><p class="display text-lg font-extrabold text-road-dark">{{ pendingTotal() | kes }}</p></div>
+      <div class="kpi"><p class="text-xs text-slate-500">Awaiting confirmation</p><p class="display text-lg font-extrabold text-orange-700">{{ pendingTotal() | kes }}</p></div>
     </div>
 
     @if (tab() === 'payments') {

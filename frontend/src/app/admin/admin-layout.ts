@@ -9,12 +9,12 @@ import { Auth } from '../core/auth.service';
     <div class="min-h-screen bg-panel lg:grid lg:grid-cols-[220px_1fr]">
       <aside class="bg-asphalt text-slate-300 lg:sticky lg:top-0 lg:h-screen">
         <div class="flex items-center justify-between px-4 py-4 lg:block">
-          <a routerLink="/admin" class="display text-2xl text-white">Westlands <span class="text-road">Admin</span></a>
+          <a routerLink="/admin" class="display text-2xl text-white">Westlands <span class="text-sky-400">Admin</span></a>
           <div class="flex gap-3 text-sm lg:hidden"><a routerLink="/" class="hover:text-white">Shop</a><button (click)="logout()" class="hover:text-white">Log out</button></div>
         </div>
         <nav class="flex gap-1 overflow-x-auto px-2 pb-3 text-sm lg:flex-col lg:overflow-visible">
           @for (l of links; track l.path) {
-            <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-road" [routerLinkActiveOptions]="{ exact: l.path === '/admin' }" class="shrink-0 rounded-md px-3 py-2 font-medium hover:text-white">{{ l.label }}</a>
+            <a [routerLink]="l.path" routerLinkActive="!bg-asphalt-2 !text-sky-300" [routerLinkActiveOptions]="{ exact: l.path === '/admin' }" class="shrink-0 rounded-md px-3 py-2 font-medium hover:text-white">{{ l.label }}</a>
           }
         </nav>
         <div class="hidden px-4 pt-6 text-sm lg:block">

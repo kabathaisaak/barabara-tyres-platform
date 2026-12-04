@@ -21,7 +21,7 @@ import { Cart } from '../core/cart.service';
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
-          <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-asphalt bg-road"><span class="h-2.5 w-2.5 rounded-full bg-asphalt"></span></span>
+          <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-asphalt bg-road"><span class="h-2.5 w-2.5 rounded-full bg-white"></span></span>
           <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-brake">Auto Tyres</span></span>
         </a>
         <div class="ml-auto flex items-center gap-2">
@@ -60,8 +60,8 @@ import { Cart } from '../core/cart.service';
           <div class="rounded-xl" [class.bg-white]="on" [class.shadow-sm]="on">
             <a [routerLink]="sec.path" (click)="open.set(false)"
                class="flex items-center gap-3 rounded-xl border-2 px-3 py-3 font-extrabold uppercase tracking-wide transition"
-               [class]="on ? 'border-road bg-road text-asphalt shadow-[0_4px_0_#b38f00]' : 'border-line bg-white text-ink hover:border-asphalt'">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-white text-ink' : 'bg-road text-ink'">
+               [class]="on ? 'border-road bg-road text-white shadow-[0_4px_0_#0b2f6b]' : 'border-line bg-white text-ink hover:border-asphalt'">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg" [class]="on ? 'bg-white text-road' : 'bg-road text-white'">
                 @switch (sec.icon) {
                   @case ('tyre') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg> }
                   @case ('part') { <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M10.5 2.5h3l.5 2.6 2 .9 2.2-1.5 2.1 2.1-1.5 2.2.9 2 2.6.5v3l-2.6.5-.9 2 1.5 2.2-2.1 2.1-2.2-1.5-2 .9-.5 2.6h-3l-.5-2.6-2-.9-2.2 1.5-2.1-2.1 1.5-2.2-.9-2-2.6-.5v-3l2.6-.5.9-2-1.5-2.2 2.1-2.1 2.2 1.5 2-.9z" /><circle cx="12" cy="12" r="3" /></svg> }
@@ -77,7 +77,7 @@ import { Cart } from '../core/cart.service';
                   <li>
                     <a [routerLink]="sec.path" [queryParams]="c.v ? { cat: c.v } : {}" [fragment]="c.f" (click)="open.set(false)"
                        class="flex items-center justify-between rounded-md px-3 py-1.5 font-semibold transition hover:bg-road/20"
-                       [class.bg-road]="c.v === currentCat()" [class.text-ink]="true">
+                       [class.bg-road]="c.v === currentCat()" [class.text-white]="c.v === currentCat()">
                       <span>{{ c.l }}</span>@if (c.n !== undefined) { <span class="text-xs text-slate-500">{{ c.n }}</span> }
                     </a>
                   </li>

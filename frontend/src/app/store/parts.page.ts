@@ -33,14 +33,14 @@ const VKEY = 'westlands.vehicle';
       @if (vehicle(); as v) {
         <div class="mb-5 flex flex-wrap items-center gap-3 rounded-lg border-2 border-road bg-road/15 px-4 py-3 text-ink">
           <span class="text-sm">Showing fit for <b>{{ v.make }} {{ v.model }} {{ v.year || '' }}</b></span>
-          <label class="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" class="h-4 w-4 accent-yellow-400" [(ngModel)]="onlyFits" (ngModelChange)="load()" /> Only parts that fit</label>
+          <label class="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" class="h-4 w-4 accent-blue-700" [(ngModel)]="onlyFits" (ngModelChange)="load()" /> Only parts that fit</label>
           <button class="text-sm font-semibold underline" (click)="clearVehicle()">Change</button>
         </div>
       }
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="!cat() ? 'border-road-dark bg-road text-ink' : 'border-line hover:border-asphalt'" (click)="setCat('')"><b>All parts</b></button>
+        <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="!cat() ? 'border-road-dark bg-road text-white' : 'border-line hover:border-asphalt'" (click)="setCat('')"><b>All parts</b></button>
         @for (c of cats(); track c.value) {
-          <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="cat() === c.value ? 'border-road-dark bg-road text-ink' : 'border-line hover:border-asphalt'" (click)="setCat(c.value)">
+          <button class="rounded-lg border px-3 py-3 text-left text-sm" [class]="cat() === c.value ? 'border-road-dark bg-road text-white' : 'border-line hover:border-asphalt'" (click)="setCat(c.value)">
             <b class="block leading-tight">{{ c.label }}</b><span class="text-xs opacity-60">{{ c.count }} items</span>
           </button>
         }
@@ -105,8 +105,8 @@ const VKEY = 'westlands.vehicle';
           <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white p-1.5 text-ink"><part-icon class="h-full w-full" cat="transmission" /></span>
             <div class="min-w-0">
-              <p class="display text-2xl leading-none text-ink sm:text-3xl">Find your <span class="text-brake">spare part</span></p>
-              <p class="mt-0.5 text-xs font-semibold text-ink/70">Match by vehicle, or search by name or part number</p>
+              <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-sky-200">spare part</span></p>
+              <p class="mt-0.5 text-xs font-semibold text-white/80">Match by vehicle, or search by name or part number</p>
             </div>
           </div>
           <div class="grid gap-4 p-4 sm:p-5">

@@ -11,7 +11,7 @@ import { TyreGraphic } from './tyre-graphic';
   imports: [RouterLink, KesPipe, FormsModule, TyreGraphic],
   template: `
     @let p = product();
-    <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#ffcc00]">
+    <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#1554c0]">
       @if (photo(p); as src) {
         <a [routerLink]="['/product', p.id]" class="relative block h-44 border-b-4 border-road bg-white">
           <img [src]="src" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-full w-full object-contain p-2" />
@@ -22,9 +22,9 @@ import { TyreGraphic } from './tyre-graphic';
         <div class="flex items-start justify-between gap-2">
           <span class="tag border border-line bg-white text-slate-700">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
           @if (p.inspection) {
-            <span class="tag bg-road text-asphalt">Grade {{ p.inspection.grade }}</span>
+            <span class="tag bg-road text-white">Grade {{ p.inspection.grade }}</span>
           } @else if (p.special_type) {
-            <span class="tag bg-road text-ink">{{ p.special_type }}</span>
+            <span class="tag bg-road text-white">{{ p.special_type }}</span>
           }
         </div>
         <div class="mt-3 flex items-end justify-between gap-2">
@@ -52,7 +52,7 @@ import { TyreGraphic } from './tyre-graphic';
         }
         <div class="mt-auto pt-4">
           <p class="display text-3xl">{{ p.price | kes }} <span class="font-sans text-xs font-normal text-slate-500">each</span></p>
-          <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-road-dark' : 'text-ok'">
+          <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-orange-700' : 'text-ok'">
             {{ p.available <= 0 ? 'Out of stock' : p.available <= 4 ? 'Only ' + p.available + ' left' : p.available + ' in stock' }}
           </p>
           <div class="mt-3 flex gap-2">

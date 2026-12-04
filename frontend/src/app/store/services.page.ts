@@ -67,15 +67,15 @@ import { KesPipe } from '../core/format';
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg>
             </span>
             <div class="min-w-0">
-              <p class="display text-2xl leading-none text-ink sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-brake">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
-              <p class="mt-0.5 text-xs font-semibold text-ink/70">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
+              <p class="display text-2xl leading-none text-white sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-sky-200">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
+              <p class="mt-0.5 text-xs font-semibold text-white/80">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
             </div>
           </div>
           <div class="p-4 sm:p-5">
         <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
           @for (t of tabs; track t.v) {
             <button role="tab" [attr.aria-selected]="tab() === t.v" class="rounded-lg px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:text-sm"
-              [class]="tab() === t.v ? 'bg-road text-ink shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
+              [class]="tab() === t.v ? 'bg-road text-white shadow-[0_3px_0_0_#0b2f6b]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
           }
         </div>
         <div id="quote"></div>
@@ -109,7 +109,7 @@ import { KesPipe } from '../core/format';
                     @for (s of bookable(); track s.code) {
                       <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-sm font-bold transition"
                         [class]="picked.has(s.code) ? 'border-asphalt bg-road/20' : 'border-slate-200 hover:border-slate-400'">
-                        <input type="checkbox" class="h-5 w-5 accent-yellow-500" [checked]="picked.has(s.code)" (change)="toggle(s.code)" />
+                        <input type="checkbox" class="h-5 w-5 accent-blue-700" [checked]="picked.has(s.code)" (change)="toggle(s.code)" />
                         <span class="min-w-0 flex-1 leading-tight">{{ s.name }}</span>
                         <span class="shrink-0 text-xs font-semibold text-slate-500">{{ s.price | kes }}</span>
                       </label>

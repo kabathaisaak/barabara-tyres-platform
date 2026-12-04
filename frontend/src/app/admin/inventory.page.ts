@@ -44,7 +44,7 @@ import { PartIcon } from '../shared/part-icon';
                   <button class="block h-12 w-12 overflow-hidden rounded-md bg-asphalt" (click)="edit(p)" [attr.aria-label]="'Image for ' + p.sku">
                     @if (p.image) { <img [src]="p.image" alt="" class="h-full w-full object-cover" /> }
                     @else if (p.kind === 'tyre') { <tyre-graphic class="h-full w-full" [size]="p.size" [category]="p.tyre_category" [showText]="false" /> }
-                    @else { <part-icon class="block h-full w-full p-2.5 text-road" [cat]="p.part_category" /> }
+                    @else { <part-icon class="block h-full w-full p-2.5 text-sky-400" [cat]="p.part_category" /> }
                   </button>
                 </td>
                 <td class="whitespace-nowrap font-mono text-xs">{{ p.sku }}</td>

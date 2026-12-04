@@ -50,7 +50,7 @@ import { InvoiceDoc } from '../shared/invoice';
                     <p class="font-bold">{{ l.name }}</p>
                     <p class="text-[13px] text-slate-500">{{ l.detail }} · {{ l.price | kes }} each</p>
                     @if (l.qty > l.available) { <p class="text-[13px] font-semibold text-brake">Only {{ l.available }} available. Reduce the quantity.</p> }
-                    @if (l.fitNote) { <p class="text-[13px] text-road-dark">{{ l.fitNote }}</p> }
+                    @if (l.fitNote) { <p class="text-[13px] text-orange-700">{{ l.fitNote }}</p> }
                   </div>
                   <div class="flex items-start gap-2">
                     <input type="number" min="1" [max]="l.available" class="input !mt-0 !w-20" [ngModel]="l.qty" (ngModelChange)="cart.setQty(l.id, +$event)" [name]="'q' + l.id" aria-label="Quantity" />
@@ -73,7 +73,7 @@ import { InvoiceDoc } from '../shared/invoice';
                 <label class="field mt-3">Branch<select class="input" name="br" [(ngModel)]="form.branch">@for (b of cfg()?.branches; track b.id) {<option [ngValue]="b.id">{{ b.name }} · {{ b.location }}</option>}</select></label>
                 @if (cart.tyreCount()) {
                   <label class="mt-3 flex items-start gap-2 rounded-lg bg-panel p-3 text-sm">
-                    <input type="checkbox" class="mt-0.5 h-4 w-4 accent-yellow-500" name="fit" [(ngModel)]="form.fitting" />
+                    <input type="checkbox" class="mt-0.5 h-4 w-4 accent-blue-700" name="fit" [(ngModel)]="form.fitting" />
                     <span><b>Book fitting and balancing</b> for {{ cart.tyreCount() }} tyres ({{ fitPrice() | kes }}, paid at the workshop). We open a job card for you.</span>
                   </label>
                   @if (form.fitting) { <label class="field mt-2">Preferred time<input type="datetime-local" class="input" name="fitwhen" [(ngModel)]="form.fitWhen" /></label> }

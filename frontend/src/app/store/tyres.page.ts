@@ -79,15 +79,15 @@ type Mode = 'size' | 'vehicle' | 'brand';
             <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border-4 border-ink bg-white"><span class="h-2 w-2 rounded-full bg-ink"></span></span>
               <div class="min-w-0">
-                <p class="display text-2xl leading-none text-ink sm:text-3xl">Find your <span class="text-brake">tyres</span></p>
-                <p class="mt-0.5 text-xs font-semibold text-ink/70">Search by size, by vehicle or by brand</p>
+                <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-sky-200">tyres</span></p>
+                <p class="mt-0.5 text-xs font-semibold text-white/80">Search by size, by vehicle or by brand</p>
               </div>
             </div>
             <div class="p-4 sm:p-5">
               <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
                 @for (m of modes; track m.v) {
                   <button role="tab" [attr.aria-selected]="mode() === m.v" class="rounded-lg px-2 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm"
-                    [class]="mode() === m.v ? 'bg-road text-ink shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="mode.set(m.v)">{{ m.l }}</button>
+                    [class]="mode() === m.v ? 'bg-road text-white shadow-[0_3px_0_0_#0b2f6b]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="mode.set(m.v)">{{ m.l }}</button>
                 }
               </div>
               @switch (mode()) {
