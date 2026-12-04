@@ -42,9 +42,21 @@ import { KesPipe } from '../core/format';
       </div>
 
       <div class="min-w-0">
-        <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold">
+        <div class="finder overflow-hidden rounded-2xl border-2 border-asphalt bg-white text-ink shadow-[0_10px_0_0_#1b1f23]">
+          <div class="flex items-center gap-3 bg-asphalt px-4 py-3 sm:px-5">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-road text-asphalt">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="display text-2xl leading-none text-white sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-road">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
+              <p class="mt-0.5 text-xs font-semibold text-slate-400">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
           @for (t of tabs; track t.v) {
-            <button class="flex-1 rounded-md px-3 py-2" [class]="tab() === t.v ? 'bg-white shadow-sm' : 'text-slate-500'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
+            <button role="tab" [attr.aria-selected]="tab() === t.v" class="rounded-lg px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:text-sm"
+              [class]="tab() === t.v ? 'bg-road text-asphalt shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="tab.set(t.v); done.set(null); error.set('')">{{ t.l }}</button>
           }
         </div>
         <div id="quote"></div>
@@ -56,48 +68,60 @@ import { KesPipe } from '../core/format';
             <a [routerLink]="['/track']" [queryParams]="{ ref: d.number, phone: form.phone }" class="btn-dark mt-4">Track it</a>
           </div>
         } @else {
-          <form class="mt-4 grid gap-3" (submit)="$event.preventDefault(); submit()">
+          <form class="mt-5 grid gap-4" (submit)="$event.preventDefault(); submit()">
+            <p class="finder-section"><b>1</b>Your details</p>
             <div class="grid gap-3 sm:grid-cols-2">
-              <label class="field">Your name<input class="input" name="name" [(ngModel)]="form.name" required /></label>
-              <label class="field">Phone (M-Pesa)<input class="input" name="phone" [(ngModel)]="form.phone" placeholder="07XX XXX XXX" required /></label>
+              <label class="finder-field"><span class="finder-label">Your name</span><input class="finder-input" name="name" [(ngModel)]="form.name" placeholder="Jane Wanjiku" required /></label>
+              <label class="finder-field"><span class="finder-label">Phone (M-Pesa)</span><input class="finder-input" name="phone" [(ngModel)]="form.phone" placeholder="07XX XXX XXX" required /></label>
             </div>
             @if (tab() !== 'quote') {
+              <p class="finder-section"><b>2</b>Your vehicle</p>
               <div class="grid gap-3 sm:grid-cols-3">
-                <label class="field">Registration<input class="input uppercase" name="reg" [(ngModel)]="form.reg" placeholder="KDA 123A" required /></label>
-                <label class="field">Make<input class="input" name="make" [(ngModel)]="form.make" placeholder="Toyota" /></label>
-                <label class="field">Model<input class="input" name="model" [(ngModel)]="form.model" placeholder="Fielder" /></label>
+                <label class="finder-field"><span class="finder-label">Registration</span><input class="finder-input uppercase" name="reg" [(ngModel)]="form.reg" placeholder="KDA 123A" required /></label>
+                <label class="finder-field"><span class="finder-label">Make</span><input class="finder-input" name="make" [(ngModel)]="form.make" placeholder="Toyota" /></label>
+                <label class="finder-field"><span class="finder-label">Model</span><input class="finder-input" name="model" [(ngModel)]="form.model" placeholder="Fielder" /></label>
               </div>
             }
             @switch (tab()) {
               @case ('book') {
                 <fieldset>
-                  <legend class="field">Services needed</legend>
-                  <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                  <legend class="finder-section"><b>3</b>Services needed</legend>
+                  <div class="mt-3 grid gap-2 sm:grid-cols-2">
                     @for (s of bookable(); track s.code) {
-                      <label class="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-sm"><input type="checkbox" class="h-4 w-4 accent-yellow-500" [checked]="picked.has(s.code)" (change)="toggle(s.code)" /> {{ s.name }}</label>
+                      <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-sm font-bold transition"
+                        [class]="picked.has(s.code) ? 'border-asphalt bg-road/20' : 'border-slate-200 hover:border-slate-400'">
+                        <input type="checkbox" class="h-5 w-5 accent-yellow-500" [checked]="picked.has(s.code)" (change)="toggle(s.code)" />
+                        <span class="min-w-0 flex-1 leading-tight">{{ s.name }}</span>
+                        <span class="shrink-0 text-xs font-semibold text-slate-500">{{ s.price | kes }}</span>
+                      </label>
                     }
                   </div>
                 </fieldset>
+                <p class="finder-section"><b>4</b>When</p>
                 <div class="grid gap-3 sm:grid-cols-2">
-                  <label class="field">Date and time<input type="datetime-local" class="input" name="when" [(ngModel)]="form.when" required /></label>
-                  <label class="field">Mileage (km)<input type="number" class="input" name="mileage" [(ngModel)]="form.mileage" /></label>
+                  <label class="finder-field"><span class="finder-label">Date and time</span><input type="datetime-local" class="finder-input" name="when" [(ngModel)]="form.when" required /></label>
+                  <label class="finder-field"><span class="finder-label">Mileage (km)</span><input type="number" class="finder-input" name="mileage" [(ngModel)]="form.mileage" placeholder="e.g. 84500" /></label>
                 </div>
-                <label class="field">Anything we should know?<textarea class="input" rows="2" name="notes" [(ngModel)]="form.notes"></textarea></label>
+                <label class="finder-field"><span class="finder-label">Anything we should know?</span><textarea class="finder-input" rows="2" name="notes" [(ngModel)]="form.notes" placeholder="Noise from the front left, pulls to one side…"></textarea></label>
               }
               @case ('roadside') {
-                <label class="field">Where are you?<input class="input" name="loc" [(ngModel)]="form.location" placeholder="e.g. Thika Rd, outbound, near Garden City" required /></label>
-                <label class="field">What happened?<textarea class="input" rows="2" name="notes" [(ngModel)]="form.notes" placeholder="Flat tyre, no spare…"></textarea></label>
-                <p class="text-sm text-slate-600">Call-out in Nairobi {{ rsaPrice() | kes }} plus repair. We dispatch the nearest technician and SMS you their name.</p>
+                <p class="finder-section"><b>3</b>Where and what</p>
+                <label class="finder-field"><span class="finder-label">Where are you?</span><input class="finder-input" name="loc" [(ngModel)]="form.location" placeholder="e.g. Thika Rd, outbound, near Garden City" required /></label>
+                <label class="finder-field"><span class="finder-label">What happened?</span><textarea class="finder-input" rows="2" name="notes" [(ngModel)]="form.notes" placeholder="Flat tyre, no spare…"></textarea></label>
+                <p class="rounded-lg bg-road/15 px-3 py-2 text-xs font-semibold">Call-out in Nairobi {{ rsaPrice() | kes }} plus repair. We dispatch the nearest technician and SMS you their name.</p>
               }
               @case ('quote') {
-                <label class="field">Vehicle (make, model, year)<input class="input" name="veh" [(ngModel)]="form.vehicle" placeholder="Toyota Fielder 2016" /></label>
-                <label class="field">What do you need?<textarea class="input" rows="4" name="req" [(ngModel)]="form.request" placeholder="Part name, part number, tyre size or the work needed" required></textarea></label>
+                <p class="finder-section"><b>2</b>What you need</p>
+                <label class="finder-field"><span class="finder-label">Vehicle (make, model, year)</span><input class="finder-input" name="veh" [(ngModel)]="form.vehicle" placeholder="Toyota Fielder 2016" /></label>
+                <label class="finder-field"><span class="finder-label">What do you need?</span><textarea class="finder-input" rows="4" name="req" [(ngModel)]="form.request" placeholder="Part name, part number, tyre size or the work needed" required></textarea></label>
               }
             }
-            @if (error()) { <p class="text-sm font-medium text-brake">{{ error() }}</p> }
-            <button class="btn-primary" [disabled]="busy()">{{ tab() === 'book' ? 'Book service' : tab() === 'roadside' ? 'Send for help' : 'Request quotation' }}</button>
+            @if (error()) { <p class="rounded-lg bg-brake/10 px-3 py-2 text-sm font-bold text-brake">{{ error() }}</p> }
+            <button class="btn-primary min-h-13 w-full text-base" [disabled]="busy()">{{ tab() === 'book' ? 'Book service →' : tab() === 'roadside' ? 'Send for help →' : 'Request quotation →' }}</button>
           </form>
         }
+          </div>
+        </div>
       </div>
     </section>
   `,

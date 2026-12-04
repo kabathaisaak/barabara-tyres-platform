@@ -24,36 +24,49 @@ type Mode = 'size' | 'vehicle' | 'brand';
           <h1 class="text-[52px] sm:text-7xl xl:text-[88px]">Tyres. Spare parts. <span class="hl">Workshop.</span><span class="mt-2 block text-[28px] sm:text-4xl"><span class="hl-box">All in one stop.</span></span></h1>
           <p class="mt-5 max-w-xl text-lg font-semibold text-slate-700">New tyres and inspected grade tyres, local and imported parts, fitting, balancing and alignment in Nairobi. Pay by M-Pesa, card, cash or bank transfer.</p>
 
-          <div class="mt-6 rounded-xl bg-white p-4 text-ink shadow-xl sm:p-5">
-            <div class="flex gap-1 rounded-lg bg-panel p-1 text-sm font-semibold" role="tablist">
-              @for (m of modes; track m.v) {
-                <button role="tab" class="flex-1 rounded-md px-3 py-2" [class]="mode() === m.v ? 'bg-white shadow-sm' : 'text-slate-500'" (click)="mode.set(m.v)">{{ m.l }}</button>
-              }
+          <div class="finder mt-6 overflow-hidden rounded-2xl border-2 border-asphalt bg-white text-ink shadow-[0_10px_0_0_#1b1f23]">
+            <div class="flex items-center gap-3 bg-asphalt px-4 py-3 sm:px-5">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border-4 border-road"><span class="h-2 w-2 rounded-full bg-road"></span></span>
+              <div class="min-w-0">
+                <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-road">tyres</span></p>
+                <p class="mt-0.5 text-xs font-semibold text-slate-400">Search by size, by vehicle or by brand</p>
+              </div>
             </div>
-            @switch (mode()) {
-              @case ('size') {
-                <div class="mt-4 grid grid-cols-3 gap-2">
-                  <label class="field">Width<select class="input" [(ngModel)]="w"><option value="">Any</option>@for (x of f()?.widths; track x) {<option [value]="x">{{ x }}</option>}</select></label>
-                  <label class="field">Profile<select class="input" [(ngModel)]="pr"><option value="">Any</option>@for (x of f()?.profiles; track x) {<option [value]="x">{{ x }}</option>}</select></label>
-                  <label class="field">Rim<select class="input" [(ngModel)]="r"><option value="">Any</option>@for (x of f()?.rims; track x) {<option [value]="x">R{{ x }}</option>}</select></label>
-                </div>
-                <label class="field mt-3">Truck, motorcycle and farm sizes
-                  <select class="input" [(ngModel)]="other"><option value="">-</option>@for (x of f()?.other_sizes; track x) {<option [value]="x">{{ x }}</option>}</select>
-                </label>
-                <p class="mt-2 text-xs text-slate-500">The size is on your tyre's sidewall, for example 185/60 R15.</p>
+            <div class="p-4 sm:p-5">
+              <div class="grid grid-cols-3 gap-1 rounded-xl bg-panel p-1" role="tablist">
+                @for (m of modes; track m.v) {
+                  <button role="tab" [attr.aria-selected]="mode() === m.v" class="rounded-lg px-2 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm"
+                    [class]="mode() === m.v ? 'bg-road text-asphalt shadow-[0_3px_0_0_#b38f00]' : 'text-slate-500 hover:bg-white hover:text-ink'" (click)="mode.set(m.v)">{{ m.l }}</button>
+                }
+              </div>
+              @switch (mode()) {
+                @case ('size') {
+                  <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                    <label class="finder-field"><span class="finder-label"><b>1</b>Width</span><select class="finder-input" [(ngModel)]="w"><option value="">Any</option>@for (x of f()?.widths; track x) {<option [value]="x">{{ x }}</option>}</select><span class="finder-hint">e.g. 185</span></label>
+                    <label class="finder-field"><span class="finder-label"><b>2</b>Profile</span><select class="finder-input" [(ngModel)]="pr"><option value="">Any</option>@for (x of f()?.profiles; track x) {<option [value]="x">{{ x }}</option>}</select><span class="finder-hint">e.g. 60</span></label>
+                    <label class="finder-field"><span class="finder-label"><b>3</b>Rim</span><select class="finder-input" [(ngModel)]="r"><option value="">Any</option>@for (x of f()?.rims; track x) {<option [value]="x">R{{ x }}</option>}</select><span class="finder-hint">e.g. R15</span></label>
+                  </div>
+                  <div class="mt-3 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>or<span class="h-px flex-1 bg-slate-200"></span></div>
+                  <label class="finder-field mt-2"><span class="finder-label">Truck, motorcycle and farm sizes</span>
+                    <select class="finder-input" [(ngModel)]="other"><option value="">Choose a size</option>@for (x of f()?.other_sizes; track x) {<option [value]="x">{{ x }}</option>}</select>
+                  </label>
+                  <p class="mt-3 flex items-center gap-2 rounded-lg bg-road/15 px-3 py-2 text-xs font-semibold text-ink">
+                    <span class="display rounded bg-asphalt px-1.5 text-road">185/60 R15</span> The size is on your tyre's sidewall.
+                  </p>
+                }
+                @case ('vehicle') {
+                  <div class="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
+                    <label class="finder-field"><span class="finder-label"><b>1</b>Make</span><select class="finder-input" [(ngModel)]="make" (ngModelChange)="model = ''"><option value="">Choose</option>@for (m of makes(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
+                    <label class="finder-field"><span class="finder-label"><b>2</b>Model</span><select class="finder-input" [(ngModel)]="model" [disabled]="!make"><option value="">Choose</option>@for (m of modelsFor(make); track m.id) {<option [value]="m.model">{{ m.model }}</option>}</select></label>
+                  </div>
+                  <p class="mt-3 rounded-lg bg-road/15 px-3 py-2 text-xs font-semibold text-ink">@if (vehicleSize()) { Standard size: <span class="display rounded bg-asphalt px-1.5 text-road">{{ vehicleSize() }}</span> } @else { We'll match your vehicle's standard tyre size. }</p>
+                }
+                @case ('brand') {
+                  <label class="finder-field mt-5"><span class="finder-label"><b>1</b>Brand</span><select class="finder-input" [(ngModel)]="brandPick"><option value="">All brands</option>@for (b of f()?.tyre_brands; track b) {<option [value]="b">{{ b }}</option>}</select></label>
+                }
               }
-              @case ('vehicle') {
-                <div class="mt-4 grid grid-cols-2 gap-2">
-                  <label class="field">Make<select class="input" [(ngModel)]="make" (ngModelChange)="model = ''"><option value="">Choose</option>@for (m of makes(); track m) {<option [value]="m">{{ m }}</option>}</select></label>
-                  <label class="field">Model<select class="input" [(ngModel)]="model" [disabled]="!make"><option value="">Choose</option>@for (m of modelsFor(make); track m.id) {<option [value]="m.model">{{ m.model }}</option>}</select></label>
-                </div>
-                <p class="mt-2 text-xs text-slate-500">@if (vehicleSize()) { Standard size: <b>{{ vehicleSize() }}</b> } @else { We'll match your vehicle's standard tyre size. }</p>
-              }
-              @case ('brand') {
-                <label class="field mt-4">Brand<select class="input" [(ngModel)]="brandPick"><option value="">All brands</option>@for (b of f()?.tyre_brands; track b) {<option [value]="b">{{ b }}</option>}</select></label>
-              }
-            }
-            <button class="btn-primary mt-4 min-h-13 w-full text-base" (click)="search()">Find my tyres →</button>
+              <button class="btn-primary mt-4 min-h-13 w-full text-base" (click)="search()">Find my tyres →</button>
+            </div>
           </div>
         </div>
       </div>

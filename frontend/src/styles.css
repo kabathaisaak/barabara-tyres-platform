@@ -54,6 +54,19 @@
   .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 border border-brake/40 bg-white text-brake hover:bg-brake/5; }
   .btn-sm { @apply min-h-9 px-3 text-[13px]; }
   .field { @apply block text-sm font-medium text-ink; }
+  /* tyre finder on the homepage */
+  .finder-field { display: block; min-width: 0; }
+  .finder-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-ink); }
+  .finder-label b { display: grid; place-items: center; height: 1.2rem; width: 1.2rem; border-radius: 9999px; background: var(--color-asphalt); color: var(--color-road); font-size: 0.68rem; }
+  .finder-input { margin-top: 0.35rem; display: block; width: 100%; border-radius: 0.6rem; border: 2px solid #cbd5e1; background: #fff; padding: 0.6rem 0.7rem; font-size: 16px; font-weight: 700; color: var(--color-ink); transition: border-color .15s, box-shadow .15s; }
+  .finder-input:hover { border-color: var(--color-asphalt); }
+  .finder-input:focus { outline: none; border-color: var(--color-asphalt); box-shadow: 0 0 0 4px rgb(255 204 0 / 0.55); }
+  .finder-input:disabled { background: #f1f5f9; color: #94a3b8; }
+  .finder-section { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-ink); }
+  .finder-section b { display: grid; place-items: center; height: 1.5rem; width: 1.5rem; border-radius: 0.4rem; background: var(--color-road); color: var(--color-asphalt); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; }
+  textarea.finder-input { font-weight: 500; }
+  .finder-input::placeholder { color: #94a3b8; font-weight: 500; }
+  .finder-hint { display: block; margin-top: 0.2rem; font-size: 0.68rem; color: #64748b; }
   .input { @apply mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-ink shadow-sm focus:border-asphalt focus:outline-none focus:ring-2 focus:ring-road/60; }
   .card { @apply rounded-lg border border-line bg-white; }
   .chip { @apply inline-flex items-center rounded-full border-2 border-line bg-white px-4 py-2 text-sm font-bold text-ink hover:border-asphalt; }
