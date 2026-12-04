@@ -45,9 +45,9 @@ VEHICLES = {
 TYRES = [
     ("new", "Michelin", "Energy XM2+", "185/60R15", "88H", 12800, 9300, [12, 8, 4], {}),
     ("new", "Westlake", "RP28", "185/60R15", "84H", 6900, 4700, [20, 24, 10], {}),
-    ("new", "Bridgestone", "Ecopia EP150", "195/65R15", "91H", 11500, 8200, [10, 12, 6], {}),
-    ("new", "Dunlop", "SP Touring R1", "195/65R15", "91T", 9400, 6600, [8, 16, 4], {}),
-    ("new", "Yokohama", "BluEarth-ES32", "175/65R15", "84H", 9200, 6500, [6, 8, 2], {}),
+    ("new", "Bridgestone", "Ecopia EP150", "195/65R15", "91H", 11500, 8200, [10, 12, 6], {"photo": "bridgestone-ecopia-ep150.webp"}),
+    ("new", "Dunlop", "SP Touring R1", "195/65R15", "91T", 9400, 6600, [8, 16, 4], {"photo": "dunlop-sp-touring-r1.webp"}),
+    ("new", "Yokohama", "BluEarth-ES32", "175/65R15", "84H", 9200, 6500, [6, 8, 2], {"photo": "yokohama-bluearth-es32.webp"}),
     ("new", "Triangle", "TR928", "155/80R14", "88S", 5600, 3800, [18, 30, 8], {}),
     ("new", "Toyo", "NanoEnergy 3", "175/70R14", "84T", 7900, 5500, [3, 6, 0], {}),
     ("new", "Continental", "PremiumContact 6", "205/55R16", "91V", 15900, 11600, [4, 8, 2], {}),
@@ -75,6 +75,11 @@ TYRES = [
     ("4x4", "Ultra Force", "Ultra A/T", "175/80R14", "92T XL", 9800, 7100, [8, 6, 4], {"photo": "ultraforce-at-175-80r14.webp"}),
     ("new", "MRF", "ZTX", "155/80R14", "88S", 6200, 4300, [12, 16, 6], {"photo": "mrf-ztx.webp"}),
     ("4x4", "Farroad", "FRD66 H/T", "265/65R17", "112H", 14500, 10400, [6, 6, 2], {"photo": "farroad-frd66.webp"}),
+    ("new", "Sailun", "Atrezzo Elite", "195/65R15", "91H", 7400, 5200, [8, 10, 4], {"photo": "sailun-atrezzo-elite.webp"}),
+    ("new", "CEAT", "EcoDrive", "175/65R14", "82T", 6500, 4500, [10, 12, 4], {"photo": "ceat-ecodrive.webp"}),
+    ("4x4", "Highway", "H/T All-Season", "225/65R17", "102H", 12500, 9000, [4, 6, 2], {"photo": "ht-suv-tyre.webp"}),
+    ("commercial", "Sailun", "Commercio VX1", "215/65R16C", "109/107T", 11800, 8500, [6, 8, 2], {"photo": "sailun-commercio-vx1.webp"}),
+    ("commercial", "Sailun", "Light Truck", "7.50R16", "122/118L", 16500, 12000, [4, 6, 2], {"photo": "sailun-light-truck.webp"}),
 ]
 
 # category, name, brand, origin, part no, price, cost, stock, fits ("*" = universal)
@@ -93,6 +98,9 @@ PARTS = [
     ("filters", "Air filter", "Sakura", "imported", "A-1182", 1600, 900, [20, 30, 10], "Toyota Fielder 2012-2024|Toyota Axio 2012-2024"),
     ("filters", "Engine oil 5W-30, 4 L", "Shell Helix HX7", "local", "HX7-5W30-4", 4300, 3250, [24, 40, 12], "*"),
     ("filters", "Diesel fuel filter", "Isuzu Genuine", "imported", "8-98159693-0", 2400, 1500, [10, 12, 2], "Isuzu NPR 2008-2024|Isuzu D-Max 2012-2024"),
+    ("filters", "Oil service kit: synthetic oil 4 L + oil filter", "Service kit", "imported", "KIT-SYN-4L", 5800, 4100, [12, 16, 6], "*", "synthetic-oil-filter-kit.webp"),
+    ("filters", "Air filter S 9190", "Bosch", "imported", "S9190", 2900, 1900, [8, 10, 4], "*", "bosch-s9190-air-filter.webp"),
+    ("brakes", "Brake pads, front", "Asimco", "imported", "ASM-BP-F", 3500, 2200, [10, 12, 6], "*", "asimco-brake-pads.webp"),
     ("transmission", "CVT fluid TC, 4 L", "Toyota Genuine", "imported", "08886-02105", 6800, 4900, [8, 10, 4], "Toyota Fielder 2012-2024|Toyota Axio 2012-2024|Toyota Vitz 2010-2020"),
     ("transmission", "CV joint, outer", "GKN", "imported", "304857", 5500, 3500, [6, 6, 2], "Toyota Fielder 2006-2024|Toyota Axio 2006-2024|Toyota Probox 2002-2024"),
     ("cooling", "Radiator", "Koyo", "imported", "PL011234", 14500, 9800, [2, 4, 0], "Toyota Probox 2002-2014|Toyota Fielder 2006-2012"),

@@ -7,17 +7,31 @@ import { KesPipe } from '../core/format';
 import { Toast } from '../core/toast.service';
 import { ProductCard } from '../shared/product-card';
 import { TyreGraphic } from '../shared/tyre-graphic';
+import { Tyre3D, VIEWS } from '../shared/tyre-3d';
 
 @Component({
   selector: 'product-page',
-  imports: [RouterLink, KesPipe, FormsModule, TyreGraphic, ProductCard],
+  imports: [RouterLink, KesPipe, FormsModule, TyreGraphic, ProductCard, Tyre3D],
   template: `
     @if (p(); as p) {
       <div class="wrap py-8">
         <a [routerLink]="p.kind === 'tyre' ? '/' : '/parts'" class="text-sm text-slate-500 hover:underline">← Back to {{ p.kind === 'tyre' ? 'tyres' : 'spare parts' }}</a>
         <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
           <div class="min-w-0">
-            @if (p.image) {
+            @if (p.kind === 'tyre' && !photoMode()) {
+              <div class="relative overflow-hidden rounded-xl border-2 border-line bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef2f8_60%,#dfe6f1_100%)]">
+                <span class="absolute left-3 top-3 z-10 rounded bg-road px-2 py-1 text-xs font-extrabold uppercase tracking-wide text-white">3D view</span>
+                <span class="absolute right-3 top-3 z-10 text-xs font-semibold text-slate-500">Drag to turn</span>
+                <tyre-3d #t3d class="aspect-square w-full" [views]="true" [size]="p.size" [category]="p.tyre_category" [loadSpeed]="p.load_speed" [brand]="p.brand.toUpperCase()" />
+                <div class="flex flex-wrap justify-center gap-1.5 border-t border-line bg-white/70 p-3">
+                  @for (v of views; track v.name) {
+                    <button class="rounded-full border px-3 py-1 text-xs font-bold transition" [class]="t3d.view() === $index ? 'border-road bg-road text-white' : 'border-line bg-white/90 text-ink hover:border-road'" (click)="t3d.show($index)">{{ v.name }}</button>
+                  }
+                </div>
+              </div>
+              @if (p.image) { <button class="mt-3 text-sm font-semibold text-road underline" (click)="photoMode.set(true)">See the product photo</button> }
+            } @else if (p.image) {
+              @if (p.kind === 'tyre') { <button class="mb-3 text-sm font-semibold text-road underline" (click)="photoMode.set(false)">← Back to 3D view</button> }
               <img [src]="p.image" [alt]="p.display_name" class="aspect-square w-full rounded-xl bg-panel object-cover" />
             } @else if (p.kind === 'tyre') {
               <div class="rounded-xl border-2 border-line bg-panel p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" [category]="p.tyre_category" /></div></div>
@@ -118,6 +132,8 @@ export class ProductPage {
   sameSize = signal<any[]>([]);
   related = computed(() => this.sameSize().filter((r) => r.id !== this.p()?.id).slice(0, 4));
   qty = 2;
+  views = VIEWS;
+  photoMode = signal(false);
 
   constructor() {
     effect(() => {

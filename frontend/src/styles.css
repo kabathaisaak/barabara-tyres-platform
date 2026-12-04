@@ -71,11 +71,6 @@
   .card { @apply rounded-lg border border-line bg-white; }
   .chip { @apply inline-flex items-center rounded-full border-2 border-line bg-white px-4 py-2 text-sm font-bold text-ink hover:border-asphalt; }
   .chip-on { @apply border-road bg-road text-white; }
-  /* blue "tyres for sale" band on the homepage */
-  .results-blue { @apply bg-road text-white; background-image: linear-gradient(160deg, #1554c0 0%, #0f3f91 100%); }
-  .results-blue .chip { @apply border-white/40 bg-white/10 text-white hover:border-white; }
-  .results-blue .chip-on { @apply border-white bg-white text-road; }
-  .results-blue product-card { @apply text-ink; }
   .tag { @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide; }
   .tbl { @apply w-full border-collapse text-sm; }
   .tbl th { @apply border-b border-line px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-slate-500; }

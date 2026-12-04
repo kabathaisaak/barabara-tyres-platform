@@ -4,20 +4,24 @@ import { RouterLink } from '@angular/router';
 import { Cart } from '../core/cart.service';
 import { KesPipe } from '../core/format';
 import { Toast } from '../core/toast.service';
-import { TyreGraphic } from './tyre-graphic';
 
 @Component({
   selector: 'product-card',
-  imports: [RouterLink, KesPipe, FormsModule, TyreGraphic],
+  imports: [RouterLink, KesPipe, FormsModule],
   template: `
     @let p = product();
     <article class="card flex h-full flex-col overflow-hidden border-2 transition hover:-translate-y-1 hover:border-asphalt hover:shadow-[0_8px_0_0_#1554c0]">
-      @if (photo(p); as src) {
-        <a [routerLink]="['/product', p.id]" class="relative block h-44 border-b-4 border-road bg-white">
-          <img [src]="src" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-full w-full object-contain p-2" />
-          @if (!p.image) { <span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Illustration</span> }
-        </a>
-      }
+      <a [routerLink]="['/product', p.id]" class="relative block h-44 border-b-4 border-road bg-white">
+        @if (p.image) {
+          <img [src]="p.image" [alt]="p.brand + ' ' + p.pattern" loading="lazy" class="h-full w-full object-contain p-2" />
+        } @else {
+          <span class="flex h-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,#f6f8fb_0_10px,#eef2f7_10px_20px)] text-slate-400">
+            <svg viewBox="0 0 24 24" class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+            <span class="text-xs font-bold uppercase tracking-wide">Photo coming soon</span>
+          </span>
+        }
+        @if (p.kind === 'tyre') { <span class="absolute bottom-2 right-2 rounded bg-road px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">View in 3D</span> }
+      </a>
       <a [routerLink]="['/product', p.id]" class="relative block bg-panel px-4 pb-3 pt-4 text-ink">
         <div class="flex items-start justify-between gap-2">
           <span class="tag border border-line bg-white text-slate-700">{{ p.tyre_category_label.split(' (')[0].split(' &')[0] }}</span>
@@ -32,9 +36,6 @@ import { TyreGraphic } from './tyre-graphic';
             <p class="display text-4xl text-ink">{{ p.size }}</p>
             <p class="text-xs font-semibold text-slate-500">Load/speed {{ p.load_speed }}</p>
           </div>
-          @if (!photo(p)) {
-            <tyre-graphic class="-mb-1 h-24 w-24 shrink-0" [size]="p.size" [category]="p.tyre_category" [showText]="false" />
-          }
         </div>
       </a>
       <div class="flex flex-1 flex-col p-4">
@@ -69,12 +70,6 @@ import { TyreGraphic } from './tyre-graphic';
 })
 export class ProductCard {
   product = input.required<any>();
-  /** The product's own photo; brand-new car tyres without one show a generic tyre photo, marked as an illustration. */
-  photo(p: any): string {
-    if (p.image) return p.image;
-    if (p.kind !== 'tyre' || !['new', 'special'].includes(p.tyre_category)) return '';
-    return p.id % 2 ? '/img/tyre-illus-1.webp' : '/img/tyre-illus-2.webp';
-  }
   private cart = inject(Cart);
   private toast = inject(Toast);
   qty = 2;

@@ -33,9 +33,9 @@ type Mode = 'size' | 'vehicle' | 'brand';
       <div class="lane-line"></div>
     </section>
 
-    <section id="results" class="results-blue scroll-mt-24">
+    <section id="results" class="scroll-mt-24">
      <div class="wrap py-10">
-      <p class="text-sm font-extrabold uppercase tracking-wider text-sky-200">In stock now</p>
+      <p class="text-sm font-extrabold uppercase tracking-wider text-brake">In stock now</p>
       <h2 class="mb-4 text-4xl sm:text-5xl">Tyres available for sale</h2>
       <div class="flex gap-2 overflow-x-auto pb-2">
         <button class="chip shrink-0" [class.chip-on]="!cat()" (click)="setCat('')">All tyres</button>
@@ -52,14 +52,14 @@ type Mode = 'size' | 'vehicle' | 'brand';
         @if (size() || brand() || cat() || q) { <button class="btn-ghost btn-sm" (click)="clear()">Clear filters</button> }
       </div>
       @if (cat() === 'grade') {
-        <p class="mt-4 rounded-lg border border-white/30 bg-white/10 p-3 text-sm">Every grade tyre has an inspection record: tread depth in mm, physical and sidewall condition, repair history, origin and photos. Open a tyre to see it.</p>
+        <p class="mt-4 rounded-lg border border-road/50 bg-road/10 p-3 text-sm">Every grade tyre has an inspection record: tread depth in mm, physical and sidewall condition, repair history, origin and photos. Open a tyre to see it.</p>
       }
       @if (loading()) {
-        <p class="py-16 text-center text-sky-100">Loading tyres…</p>
+        <p class="py-16 text-center text-slate-500">Loading tyres…</p>
       } @else if (!products().length) {
         <div class="py-16 text-center">
           <p class="text-lg font-semibold">No tyres match that search.</p>
-          <p class="mt-1 text-sky-100">We can import most sizes. <a routerLink="/services" fragment="quote" class="font-semibold underline">Request a quotation</a>.</p>
+          <p class="mt-1 text-slate-500">We can import most sizes. <a routerLink="/services" fragment="quote" class="font-semibold underline">Request a quotation</a>.</p>
         </div>
       } @else {
         <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -180,7 +180,9 @@ export class TyresPage {
   activeLabel = computed(() => [this.size() && ` in ${this.size()}`, this.brand() && ` by ${this.brand()}`].filter(Boolean).join(''));
   sorted = computed(() => {
     const s = this.sort, list = [...this.products()];
-    return s === 'brand' ? list.sort((a, b) => a.brand.localeCompare(b.brand)) : list.sort((a, b) => (s === '-price' ? -1 : 1) * (a.price - b.price));
+    // tyres with a real photo come first, then the chosen order
+    const pic = (a: any, b: any) => (b.image ? 1 : 0) - (a.image ? 1 : 0);
+    return s === 'brand' ? list.sort((a, b) => pic(a, b) || a.brand.localeCompare(b.brand)) : list.sort((a, b) => pic(a, b) || (s === '-price' ? -1 : 1) * (a.price - b.price));
   });
 
   constructor() {

@@ -5,7 +5,7 @@ let uid = 0;
 /** Parse a tyre size into sidewall height and rim diameter (mm) so the drawing is to scale. */
 export function tyreGeometry(size: string): { sidewall: number; rim: number; width: number } {
   const s = (size || '').toUpperCase().replace(/\s/g, '');
-  const metric = s.match(/^(\d{3})\/(\d{2})Z?R(\d{2}(?:\.\d)?)$/);
+  const metric = s.match(/^(\d{3})\/(\d{2})Z?R(\d{2}(?:\.\d)?)C?$/);
   if (metric) {
     const w = +metric[1], p = +metric[2], r = +metric[3];
     return { width: w, sidewall: (w * p) / 100, rim: r * 25.4 };
