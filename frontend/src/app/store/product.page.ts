@@ -49,7 +49,7 @@ import { Tyre3D, VIEWS } from '../shared/tyre-3d';
             <p class="mt-1 font-medium" [class]="p.available > 0 ? 'text-ok' : 'text-brake'">{{ p.available > 0 ? p.available + ' available across our branches' : 'Out of stock, request a quotation' }}</p>
             <div class="mt-4 flex max-w-sm gap-2">
               <input type="number" min="1" [max]="p.available" class="input !mt-0 !w-24" [(ngModel)]="qty" aria-label="Quantity" />
-              <button class="btn-dark flex-1" [disabled]="p.available <= 0" (click)="add(p)">Add to cart</button>
+              <button class="btn-accent flex-1" [disabled]="p.available <= 0" (click)="add(p)">Add to cart</button>
             </div>
             <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm">
               @if (p.kind === 'tyre') {

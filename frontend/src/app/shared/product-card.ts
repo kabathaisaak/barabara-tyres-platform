@@ -20,7 +20,7 @@ import { Toast } from '../core/toast.service';
             <span class="text-xs font-bold uppercase tracking-wide">Photo coming soon</span>
           </span>
         }
-        @if (p.kind === 'tyre') { <span class="absolute bottom-2 right-2 rounded bg-road px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">View in 3D</span> }
+        @if (p.kind === 'tyre') { <span class="absolute bottom-2 right-2 rounded bg-flame px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">View in 3D</span> }
       </a>
       <a [routerLink]="['/product', p.id]" class="relative block bg-panel px-4 pb-3 pt-4 text-ink">
         <div class="flex items-start justify-between gap-2">
@@ -53,14 +53,14 @@ import { Toast } from '../core/toast.service';
         }
         <div class="mt-auto pt-4">
           <p class="display text-3xl">{{ p.price | kes }} <span class="font-sans text-xs font-normal text-slate-500">each</span></p>
-          <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-orange-700' : 'text-ok'">
+          <p class="text-[13px]" [class]="p.available <= 0 ? 'text-brake' : p.available <= 4 ? 'text-flame-dark' : 'text-ok'">
             {{ p.available <= 0 ? 'Out of stock' : p.available <= 4 ? 'Only ' + p.available + ' left' : p.available + ' in stock' }}
           </p>
           <div class="mt-3 flex gap-2">
             <select class="input !mt-0 !w-20" [(ngModel)]="qty" [disabled]="p.available <= 0" aria-label="Quantity">
               @for (n of qtys(); track n) { <option [ngValue]="n">{{ n }}</option> }
             </select>
-            <button class="btn-dark flex-1" (click)="add()" [disabled]="p.available <= 0">Add to cart</button>
+            <button class="btn-accent flex-1" (click)="add()" [disabled]="p.available <= 0">Add to cart</button>
           </div>
         </div>
       </div>

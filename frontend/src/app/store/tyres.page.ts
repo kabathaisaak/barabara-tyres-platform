@@ -35,7 +35,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
 
     <section id="results" class="scroll-mt-24">
      <div class="wrap py-10">
-      <p class="text-sm font-extrabold uppercase tracking-wider text-brake">In stock now</p>
+      <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">In stock now</p>
       <h2 class="mb-4 text-4xl sm:text-5xl">Tyres available for sale</h2>
       <div class="flex gap-2 overflow-x-auto pb-2">
         <button class="chip shrink-0" [class.chip-on]="!cat()" (click)="setCat('')">All tyres</button>
@@ -72,7 +72,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
     <section id="find" class="scroll-mt-24 border-y-2 border-line bg-panel">
       <div class="wrap grid items-center gap-8 py-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Can't see your tyre?</p>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Can't see your tyre?</p>
           <h2 class="text-4xl sm:text-5xl">Search for the tyre <span class="hl-box">you want</span></h2>
           <p class="mt-3 max-w-md font-medium text-slate-600">Pick the size on your sidewall, your vehicle or a brand and we filter the tyres above. If we don't stock it, we'll import it: request a quotation.</p>
           <a routerLink="/services" fragment="quote" class="btn-ghost mt-4 border-2 border-asphalt bg-white">Request a quotation</a>
@@ -81,7 +81,7 @@ type Mode = 'size' | 'vehicle' | 'brand';
             <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border-4 border-ink bg-white"><span class="h-2 w-2 rounded-full bg-ink"></span></span>
               <div class="min-w-0">
-                <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-sky-200">tyres</span></p>
+                <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-orange-200">tyres</span></p>
                 <p class="mt-0.5 text-xs font-semibold text-white/80">Search by size, by vehicle or by brand</p>
               </div>
             </div>
@@ -128,8 +128,8 @@ type Mode = 'size' | 'vehicle' | 'brand';
       <div class="wrap py-12">
         <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
           <div>
-            <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Local and imported, matched to your car</p>
-            <h2 class="text-4xl sm:text-5xl">Spare parts <span class="text-brake">for every make</span></h2>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Local and imported, matched to your car</p>
+            <h2 class="text-4xl sm:text-5xl">Spare parts <span class="text-flame">for every make</span></h2>
             <p class="mt-3 max-w-xl font-medium text-slate-600">Shocks, brake discs and pads, filters, bearings, batteries, rims and more. Pick your vehicle and we only show parts that fit.</p>
             <a routerLink="/parts" class="btn-primary mt-5">Shop all parts →</a>
           </div>

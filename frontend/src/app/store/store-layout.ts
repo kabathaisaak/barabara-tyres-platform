@@ -10,7 +10,7 @@ import { Cart } from '../core/cart.service';
   selector: 'store-layout',
   imports: [RouterOutlet, RouterLink, NgTemplateOutlet],
   template: `
-    <div class="bg-brake text-white">
+    <div class="bg-flame-dark text-white">
       <p class="wrap flex justify-center gap-x-6 overflow-hidden whitespace-nowrap py-1.5 text-xs font-extrabold uppercase tracking-wider sm:text-[13px]">
         <span>Lipa na M-Pesa</span><span class="hidden sm:inline">Same-day delivery in Nairobi</span><span>Roadside help 24/7</span><span class="hidden md:inline">Inspected grade tyres</span>
       </p>
@@ -22,7 +22,7 @@ import { Cart } from '../core/cart.service';
         </button>
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
           <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-asphalt bg-road"><span class="h-2.5 w-2.5 rounded-full bg-white"></span></span>
-          <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-brake">Auto Tyres</span></span>
+          <span class="display text-2xl leading-none">Westlands<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-flame-dark">Auto Tyres</span></span>
         </a>
         <div class="ml-auto flex items-center gap-2">
           <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:text-ink sm:inline lg:hidden">Track order</a>
@@ -93,7 +93,7 @@ import { Cart } from '../core/cart.service';
       <div class="lane-line"></div>
       <div class="wrap grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p class="display text-3xl text-ink">Westlands <span class="text-brake">Auto Tyres</span></p>
+          <p class="display text-3xl text-ink">Westlands <span class="text-flame">Auto Tyres</span></p>
           <p class="mt-2">New and grade tyres, local and imported spare parts, and a full tyre workshop.</p>
         </div>
         <div>

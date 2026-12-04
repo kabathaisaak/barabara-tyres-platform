@@ -338,7 +338,7 @@ export class Tyre3D implements OnDestroy {
       const brake = new T.Mesh(cyl(T, rimR * 0.74, 0.035), new T.MeshStandardMaterial({ color: 0x8d9298, metalness: 0.9, roughness: 0.45 }));
       brake.position.z = -hw * 0.05;
       still.add(brake);
-      const cal = new T.Mesh(new T.TorusGeometry(rimR * 0.66, rimR * 0.1, 12, 24, 0.95), new T.MeshStandardMaterial({ color: 0xe3170a, metalness: 0.2, roughness: 0.32 }));
+      const cal = new T.Mesh(new T.TorusGeometry(rimR * 0.66, rimR * 0.1, 12, 24, 0.95), new T.MeshStandardMaterial({ color: 0xe25d0e, metalness: 0.2, roughness: 0.32 }));
       cal.rotation.z = Math.PI * 0.6;
       cal.position.z = hw * 0.08;
       still.add(cal);

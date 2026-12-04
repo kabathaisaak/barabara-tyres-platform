@@ -25,7 +25,7 @@ import { PartIcon } from '../shared/part-icon';
         @for (w of valuation(); track w.name) {
           <div class="kpi"><p class="text-xs text-slate-500">{{ w.name }}</p><p class="display text-lg font-extrabold">{{ w.units }} units</p><p class="text-xs text-slate-500">{{ w.value }} at cost</p></div>
         }
-        <div class="kpi"><p class="text-xs text-slate-500">Below reorder level</p><p class="display text-lg font-extrabold text-brake">{{ lowCount() }}</p></div>
+        <div class="kpi"><p class="text-xs text-slate-500">Below reorder level</p><p class="display text-lg font-extrabold text-flame-dark">{{ lowCount() }}</p></div>
       </div>
       <div class="mt-4 flex flex-wrap gap-2">
         <select class="input !mt-0 !w-36" [(ngModel)]="kind" (ngModelChange)="load()"><option value="">All products</option><option value="tyre">Tyres</option><option value="part">Spare parts</option></select>
@@ -44,7 +44,7 @@ import { PartIcon } from '../shared/part-icon';
                   <button class="block h-12 w-12 overflow-hidden rounded-md bg-asphalt" (click)="edit(p)" [attr.aria-label]="'Image for ' + p.sku">
                     @if (p.image) { <img [src]="p.image" alt="" class="h-full w-full object-cover" /> }
                     @else if (p.kind === 'tyre') { <tyre-graphic class="h-full w-full" [size]="p.size" [category]="p.tyre_category" [showText]="false" /> }
-                    @else { <part-icon class="block h-full w-full p-2.5 text-sky-400" [cat]="p.part_category" /> }
+                    @else { <part-icon class="block h-full w-full p-2.5 text-orange-400" [cat]="p.part_category" /> }
                   </button>
                 </td>
                 <td class="whitespace-nowrap font-mono text-xs">{{ p.sku }}</td>

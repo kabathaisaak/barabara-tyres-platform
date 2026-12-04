@@ -12,8 +12,8 @@ import { KesPipe } from '../core/format';
       <div class="wrap py-10">
         <div class="grid items-center gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
           <div>
-            <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Westlands workshop</p>
-            <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and <span class="text-brake">roadside help</span></h1>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Westlands workshop</p>
+            <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and <span class="text-flame">roadside help</span></h1>
             <p class="mt-3 max-w-2xl font-medium text-slate-600">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
             <div class="mt-4 flex flex-wrap gap-3">
               <a href="/services#services" class="btn-primary">Our services ↓</a>
@@ -24,7 +24,7 @@ import { KesPipe } from '../core/format';
         </div>
         <ol class="mt-6 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 lg:grid-cols-8">
           @for (s of steps; track s; let i = $index) {
-            <li class="rounded-lg border-2 border-line bg-panel p-3 font-semibold"><span class="display block text-xl text-brake">{{ i + 1 }}</span>{{ s }}</li>
+            <li class="rounded-lg border-2 border-line bg-panel p-3 font-semibold"><span class="display block text-xl text-flame">{{ i + 1 }}</span>{{ s }}</li>
           }
         </ol>
       </div>
@@ -32,7 +32,7 @@ import { KesPipe } from '../core/format';
     </section>
 
     <section id="services" class="wrap scroll-mt-24 py-10">
-      <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Fixed prices, VAT included</p>
+      <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Fixed prices, VAT included</p>
       <h2 class="text-4xl sm:text-5xl">Workshop services available</h2>
       <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         @for (s of services(); track s.id) {
@@ -56,7 +56,7 @@ import { KesPipe } from '../core/format';
     <section id="book" class="scroll-mt-24 border-y-2 border-line bg-panel">
       <div class="wrap grid gap-8 py-12 lg:grid-cols-[0.7fr_1.3fr]">
         <div>
-          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Book, call us out or ask for a price</p>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Book, call us out or ask for a price</p>
           <h2 class="text-4xl sm:text-5xl">Book the <span class="hl-box">workshop</span></h2>
           <p class="mt-3 max-w-md font-medium text-slate-600">Choose a time and the services you need. We confirm by SMS, open a job card when you arrive and send you the estimate to approve before any work starts.</p>
         </div>
@@ -67,7 +67,7 @@ import { KesPipe } from '../core/format';
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z" /></svg>
             </span>
             <div class="min-w-0">
-              <p class="display text-2xl leading-none text-white sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-sky-200">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
+              <p class="display text-2xl leading-none text-white sm:text-3xl">{{ tab() === 'book' ? 'Book the' : tab() === 'roadside' ? 'Roadside' : 'Get a' }} <span class="text-orange-200">{{ tab() === 'book' ? 'workshop' : tab() === 'roadside' ? 'help 24/7' : 'quotation' }}</span></p>
               <p class="mt-0.5 text-xs font-semibold text-white/80">{{ tab() === 'book' ? 'Pick a time, we open a job card when you arrive' : tab() === 'roadside' ? 'We send the nearest technician to you' : 'Parts, tyres or work: we reply with a price' }}</p>
             </div>
           </div>

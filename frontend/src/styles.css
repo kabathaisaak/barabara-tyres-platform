@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand: slate charcoal, Westlands azure blue and brake red. Display type is Archivo (expanded),
+/* Brand: slate charcoal text, Westlands azure blue (primary) and flame orange (accent); red is for errors only. Display type is Archivo (expanded),
    echoing the lettering moulded into a tyre sidewall. */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -10,7 +10,10 @@
   --color-ink: #263445;
   --color-road: #1a66e0;
   --color-road-dark: #1452b8;
-  --color-brake: #e3170a;
+  --color-brake: #d92d20; /* errors and warnings only */
+  --color-flame: #e25d0e; /* orange accent: highlights, Add to cart */
+  --color-flame-dark: #b8470a;
+  --color-flame-soft: #fff1e6;
   --color-ok: #15803d;
   --color-panel: #f3f4f5;
   --color-line: #e2e5e8;
@@ -35,7 +38,7 @@
   @media (min-width: 1024px) {
     .hero-bg::before { background: linear-gradient(90deg, rgb(255 255 255 / 0.94) 0%, rgb(255 255 255 / 0.8) 42%, rgb(255 255 255 / 0) 62%); }
   }
-  .hero-bg .hl { color: var(--color-brake); }
+  .hero-bg .hl { color: var(--color-flame); }
   .hero-slides { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
   .hero-track { display: flex; height: 100%; width: max-content; animation: hero-slide 90s linear infinite; }
   .hero-track img { height: 100%; width: auto; max-width: none; object-fit: cover; }
@@ -50,9 +53,10 @@
   .wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-road text-white shadow-[0_4px_0_0_#0e3f8f] hover:bg-road-dark; }
-  .btn-dark { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-asphalt text-white shadow-[0_4px_0_0_#000] hover:bg-brake; }
+  .btn-dark { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-asphalt text-white shadow-[0_4px_0_0_#141d27] hover:bg-road-dark; }
   .btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 border border-line bg-white text-ink hover:bg-panel; }
   .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 border border-brake/40 bg-white text-brake hover:bg-brake/5; }
+  .btn-accent { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold uppercase tracking-wide transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 bg-flame text-white shadow-[0_4px_0_0_#8a3507] hover:bg-flame-dark; }
   .btn-sm { @apply min-h-9 px-3 text-[13px]; }
   .field { @apply block text-sm font-medium text-ink; }
   /* tyre finder on the homepage */

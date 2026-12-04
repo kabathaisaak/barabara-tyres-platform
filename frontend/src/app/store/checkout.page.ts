@@ -50,7 +50,7 @@ import { InvoiceDoc } from '../shared/invoice';
                     <p class="font-bold">{{ l.name }}</p>
                     <p class="text-[13px] text-slate-500">{{ l.detail }} · {{ l.price | kes }} each</p>
                     @if (l.qty > l.available) { <p class="text-[13px] font-semibold text-brake">Only {{ l.available }} available. Reduce the quantity.</p> }
-                    @if (l.fitNote) { <p class="text-[13px] text-orange-700">{{ l.fitNote }}</p> }
+                    @if (l.fitNote) { <p class="text-[13px] text-flame-dark">{{ l.fitNote }}</p> }
                   </div>
                   <div class="flex items-start gap-2">
                     <input type="number" min="1" [max]="l.available" class="input !mt-0 !w-20" [ngModel]="l.qty" (ngModelChange)="cart.setQty(l.id, +$event)" [name]="'q' + l.id" aria-label="Quantity" />

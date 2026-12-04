@@ -23,7 +23,7 @@ import { KesPipe, kes } from '../core/format';
         <div class="kpi"><p class="text-xs text-slate-500">Gross profit (month)</p><p class="display mt-1 whitespace-nowrap text-lg font-extrabold">{{ d.month.gross_profit | kes }}</p><p class="text-xs text-slate-500">{{ d.month.gross_margin_pct }}% margin</p></div>
         <div class="kpi"><p class="text-xs text-slate-500">Net profit (month)</p><p class="display mt-1 whitespace-nowrap text-lg font-extrabold" [class.text-brake]="+d.month.net_profit < 0">{{ d.month.net_profit | kes }}</p><p class="text-xs text-slate-500">after {{ d.month.expenses | kes }} expenses</p></div>
         <a routerLink="/admin/workshop" class="kpi hover:border-asphalt"><p class="text-xs text-slate-500">Open job cards</p><p class="display mt-1 whitespace-nowrap text-lg font-extrabold">{{ d.open_jobs }}</p><p class="text-xs text-slate-500">{{ d.awaiting_approval.length }} awaiting approval</p></a>
-        <a routerLink="/admin/inventory" class="kpi hover:border-asphalt"><p class="text-xs text-slate-500">Low stock items</p><p class="display mt-1 whitespace-nowrap text-lg font-extrabold" [class.text-brake]="d.low_stock_count">{{ d.low_stock_count }}</p></a>
+        <a routerLink="/admin/inventory" class="kpi hover:border-asphalt"><p class="text-xs text-slate-500">Low stock items</p><p class="display mt-1 whitespace-nowrap text-lg font-extrabold" [class.text-flame-dark]="d.low_stock_count">{{ d.low_stock_count }}</p></a>
       </div>
 
       <section class="mt-5 rounded-lg border border-line bg-white p-4">
@@ -44,7 +44,7 @@ import { KesPipe, kes } from '../core/format';
           <h2 class="font-bold">Workshop pipeline</h2>
           <ul class="mt-3 grid gap-1.5 text-sm">
             @for (s of d.jobs_by_step; track s.step) {
-              <li class="flex justify-between"><span>{{ s.step }}</span><b class="tabular-nums" [class.text-orange-700]="s.count">{{ s.count }}</b></li>
+              <li class="flex justify-between"><span>{{ s.step }}</span><b class="tabular-nums" [class.text-flame-dark]="s.count">{{ s.count }}</b></li>
             }
           </ul>
         </section>
@@ -54,7 +54,7 @@ import { KesPipe, kes } from '../core/format';
             @for (j of d.awaiting_approval; track j.id) { <li><a routerLink="/admin/workshop" class="hover:underline"><b>{{ j.number }}</b> waiting for {{ j.customer__name }} to approve</a></li> }
             @for (o of d.pending_payments; track o.id) { <li><a routerLink="/admin/orders" class="hover:underline"><b>{{ o.number }}</b> payment pending ({{ o.payment_method }}) · {{ o.customer__name }}</a></li> }
             @if (d.pending_quotes) { <li><a routerLink="/admin/orders" class="hover:underline"><b>{{ d.pending_quotes }}</b> quotation request(s) to price</a></li> }
-            @for (l of d.low_stock.slice(0, 5); track l.id) { <li class="text-brake">{{ l.sku }} {{ l.name }}: {{ l.available }} left</li> }
+            @for (l of d.low_stock.slice(0, 5); track l.id) { <li class="text-flame-dark">{{ l.sku }} {{ l.name }}: {{ l.available }} left</li> }
           </ul>
         </section>
         <section class="rounded-lg border border-line bg-white p-4">

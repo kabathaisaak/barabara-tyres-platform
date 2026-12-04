@@ -41,7 +41,7 @@ import { BarList } from '../shared/bar-list';
             <tbody>@for (w of r.stock; track w.warehouse) {<tr><td>{{ w.warehouse }}</td><td class="num">{{ w.units }}</td><td class="num">{{ w.value_cost | kes }}</td><td class="num">{{ w.value_retail | kes }}</td></tr>}</tbody>
           </table></div>
           <h3 class="mt-4 text-sm font-bold">Reorder now ({{ r.low_stock.length }})</h3>
-          <ul class="mt-1 text-sm">@for (l of r.low_stock.slice(0, 8); track l.id) {<li class="flex justify-between border-b border-line py-1"><span>{{ l.sku }} {{ l.name }}</span><b class="text-brake">{{ l.available }}</b></li>}</ul>
+          <ul class="mt-1 text-sm">@for (l of r.low_stock.slice(0, 8); track l.id) {<li class="flex justify-between border-b border-line py-1"><span>{{ l.sku }} {{ l.name }}</span><b class="text-flame-dark">{{ l.available }}</b></li>}</ul>
         </section>
         <section class="rounded-lg border border-line bg-white p-4">
           <h2 class="font-bold">Customer feedback</h2>

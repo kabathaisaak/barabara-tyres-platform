@@ -16,8 +16,8 @@ const VKEY = 'westlands.vehicle';
     <section class="border-b-2 border-line bg-white">
       <div class="wrap grid items-center gap-6 py-8 md:grid-cols-[1fr_auto]">
         <div>
-          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Local and imported</p>
-          <h1 class="text-5xl sm:text-6xl">Spare parts that <span class="text-brake">fit your vehicle</span></h1>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Local and imported</p>
+          <h1 class="text-5xl sm:text-6xl">Spare parts that <span class="text-flame">fit your vehicle</span></h1>
           <p class="mt-2 max-w-lg font-medium text-slate-600">Browse the parts in stock below, then use the search form to check what fits your make, model and year. Local stock ships today; imported parts on request.</p>
           <div class="mt-4 flex flex-wrap gap-3">
             <a href="/parts#available" class="btn-primary">Parts for sale ↓</a>
@@ -60,7 +60,7 @@ const VKEY = 'westlands.vehicle';
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <a [routerLink]="['/product', p.id]" class="font-bold hover:underline">{{ p.name }}</a>
-                <span class="tag" [class]="p.origin === 'local' ? 'bg-emerald-50 text-emerald-800' : 'bg-sky-50 text-sky-800'">{{ p.origin === 'local' ? 'Local' : 'Imported' }}</span>
+                <span class="tag" [class]="p.origin === 'local' ? 'bg-emerald-50 text-emerald-800' : 'bg-road-soft text-road-dark'">{{ p.origin === 'local' ? 'Local' : 'Imported' }}</span>
                 @switch (p.compatible) {
                   @case (true) { <span class="tag bg-ok/10 text-ok">Fits your {{ vehicle()?.model }}</span> }
                   @case ('universal') { <span class="tag bg-panel text-slate-600">Universal</span> }
@@ -78,7 +78,7 @@ const VKEY = 'westlands.vehicle';
                 <p class="text-xs" [class]="p.available > 0 ? 'text-ok' : 'text-brake'">{{ p.available > 0 ? p.available + ' in stock' : 'Out of stock' }}</p>
               </div>
               @if (p.available > 0) {
-                <button class="btn-dark btn-sm" (click)="add(p)">Add</button>
+                <button class="btn-accent btn-sm" (click)="add(p)">Add</button>
               } @else {
                 <a routerLink="/services" fragment="quote" class="btn-ghost btn-sm">Quote</a>
               }
@@ -97,7 +97,7 @@ const VKEY = 'westlands.vehicle';
     <section id="find" class="scroll-mt-24 border-y-2 border-line bg-panel">
       <div class="wrap grid items-center gap-8 py-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p class="text-sm font-extrabold uppercase tracking-wider text-brake">Looking for something specific?</p>
+          <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Looking for something specific?</p>
           <h2 class="text-4xl sm:text-5xl">Search for the part <span class="hl-box">you need</span></h2>
           <p class="mt-3 max-w-md font-medium text-slate-600">Tell us your vehicle and we only show parts that fit it, or search by part name or number.</p>
         </div>
@@ -105,7 +105,7 @@ const VKEY = 'westlands.vehicle';
           <div class="flex items-center gap-3 border-b-2 border-road-dark bg-road px-4 py-3 sm:px-5">
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white p-1.5 text-ink"><part-icon class="h-full w-full" cat="transmission" /></span>
             <div class="min-w-0">
-              <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-sky-200">spare part</span></p>
+              <p class="display text-2xl leading-none text-white sm:text-3xl">Find your <span class="text-orange-200">spare part</span></p>
               <p class="mt-0.5 text-xs font-semibold text-white/80">Match by vehicle, or search by name or part number</p>
             </div>
           </div>
