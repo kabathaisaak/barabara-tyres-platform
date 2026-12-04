@@ -205,12 +205,19 @@ export class ServicesPage {
   picked = new Set<string>(['BAL']);
   gallery = [
     { src: '/img/workshop-bay.webp', alt: 'Tyre changer and wheel balancer in the workshop bay', label: 'Our workshop bay' },
-    { src: '/img/tyre-fitting.webp', alt: 'Technician fitting a tyre on the tyre changer', label: 'Tyre fitting on the changer' },
+    { src: '/img/motorcycle-fitting.webp', alt: 'Motorcycle tyre being fitted on the changer', label: 'Boda boda and motorbike tyres' },
     { src: '/img/wheel-balancing.webp', alt: 'Wheel on the computerised balancer', label: 'Computer wheel balancing' },
     { src: '/img/wheel-alignment.webp', alt: 'Alignment sensor clamped to a wheel', label: '4-wheel alignment' },
   ];
   perks = ['Estimate on your phone before any work starts', 'Trained technicians, every job on a job card', 'Pay by M-Pesa, card or cash, receipt by SMS', 'Track the job live with your job card number'];
-  photos: Record<string, string> = { FIT: '/img/tyre-fitting.webp', BAL: '/img/wheel-balancing.webp', ALN: '/img/wheel-alignment.webp' };
+  photos: Record<string, string> = {
+    FIT: '/img/tyre-fitting.webp',
+    BAL: '/img/wheel-balancing.webp',
+    ALN: '/img/wheel-alignment-2.webp',
+    VAL: '/img/valve-replacement.webp',
+    TUB: '/img/motorcycle-fitting.webp',
+    RSA: '/img/roadside-help.webp',
+  };
   /** Services with a workshop photo first, so the photo cards fill the top row together. */
   shownServices() {
     return [...this.services()].sort((a, b) => Number(!this.photos[a.code]) - Number(!this.photos[b.code]));
