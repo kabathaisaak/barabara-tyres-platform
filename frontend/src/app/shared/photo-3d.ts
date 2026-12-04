@@ -9,6 +9,16 @@ export const PHOTO_VIEWS = [
   { name: 'From above', yaw: 4, pitch: 18, zoom: 1.3, x: 0, y: 0.14 },
   { name: 'Low angle', yaw: 22, pitch: -14, zoom: 1.2, x: 0, y: -0.1 },
 ];
+/** The same idea for spare parts: no tread or sidewall, so the views are named for any object. */
+export const PART_VIEWS = [
+  { name: 'Front', yaw: -14, pitch: 4, zoom: 1, x: 0, y: 0 },
+  { name: 'Side view', yaw: 62, pitch: 2, zoom: 1.05, x: 0, y: 0 },
+  { name: 'Close-up', yaw: 12, pitch: 3, zoom: 1.5, x: -0.12, y: 0.04 },
+  { name: 'Other side', yaw: -58, pitch: -2, zoom: 1.05, x: 0, y: 0 },
+  { name: 'From above', yaw: 4, pitch: 20, zoom: 1.2, x: 0, y: 0.1 },
+  { name: 'Low angle', yaw: 20, pitch: -14, zoom: 1.15, x: 0, y: -0.08 },
+];
+type View = (typeof PHOTO_VIEWS)[number];
 const HOLD = 2.4, MOVE = 1.9, SEG = HOLD + MOVE;
 
 /**
@@ -41,6 +51,7 @@ const HOLD = 2.4, MOVE = 1.9, SEG = HOLD + MOVE;
 export class Photo3D implements OnDestroy {
   src = input.required<string>();
   alt = input('');
+  views = input<View[]>(PHOTO_VIEWS);
   view = signal(0);
   depth = Array.from({ length: 14 }, (_, i) => (i + 1) * 3);
 
@@ -50,6 +61,7 @@ export class Photo3D implements OnDestroy {
   private last = 0;
   private t = 0;
   private cur = { ...PHOTO_VIEWS[0] };
+  private started = false;
   private dragging = false;
   private dx = 0;
   private dy = 0;
@@ -107,9 +119,11 @@ export class Photo3D implements OnDestroy {
       this.dYaw -= this.dYaw * k;
       this.dPitch -= this.dPitch * k;
     }
-    const n = PHOTO_VIEWS.length, seg = Math.floor(this.t / SEG), loc = this.t - seg * SEG;
+    const V = this.views();
+    if (!this.started) (this.cur = { ...V[0] }), (this.started = true);
+    const n = V.length, seg = Math.floor(this.t / SEG), loc = this.t - seg * SEG;
     const ia = ((seg % n) + n) % n, ib = (ia + 1) % n;
-    const a = PHOTO_VIEWS[ia], b = PHOTO_VIEWS[ib];
+    const a = V[ia], b = V[ib];
     const u = Math.max(0, (loc - HOLD) / MOVE), e = u * u * (3 - 2 * u);
     const sway = this.reduced ? 0 : Math.sin(this.t * 0.8) * 4;
     const mix = (k: 'yaw' | 'pitch' | 'zoom' | 'x' | 'y') => a[k] + (b[k] - a[k]) * e;

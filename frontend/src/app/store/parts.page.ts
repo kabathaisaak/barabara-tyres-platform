@@ -53,7 +53,10 @@ const VKEY = 'westlands.vehicle';
         @for (p of parts(); track p.id) {
           <div class="grid grid-cols-[96px_1fr] items-center gap-3 p-4 sm:grid-cols-[112px_1fr_auto]">
             @if (p.image) {
-              <img [src]="p.image" [alt]="p.name" loading="lazy" class="aspect-square w-full rounded-lg border border-line bg-white object-contain" />
+              <a [routerLink]="['/product', p.id]" class="relative block" [attr.aria-label]="p.name + ' in 3D'">
+                <img [src]="p.image" [alt]="p.name" loading="lazy" class="aspect-square w-full rounded-lg border border-line bg-white object-contain transition hover:border-road" />
+                <span class="absolute bottom-1 right-1 rounded bg-flame px-1 py-px text-[9px] font-bold uppercase tracking-wide text-white">3D</span>
+              </a>
             } @else {
               <div class="grid h-16 w-16 place-items-center rounded-lg bg-road/20 p-3 text-ink"><part-icon class="h-full w-full" [cat]="p.part_category" /></div>
             }

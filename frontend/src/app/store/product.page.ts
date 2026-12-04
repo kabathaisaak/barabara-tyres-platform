@@ -8,7 +8,7 @@ import { Toast } from '../core/toast.service';
 import { ProductCard } from '../shared/product-card';
 import { TyreGraphic } from '../shared/tyre-graphic';
 import { Tyre3D, VIEWS } from '../shared/tyre-3d';
-import { Photo3D, PHOTO_VIEWS } from '../shared/photo-3d';
+import { Photo3D, PART_VIEWS, PHOTO_VIEWS } from '../shared/photo-3d';
 
 @Component({
   selector: 'product-page',
@@ -47,7 +47,16 @@ import { Photo3D, PHOTO_VIEWS } from '../shared/photo-3d';
                 </div>
               }
             } @else if (p.image) {
-              <img [src]="p.image" [alt]="p.display_name" class="aspect-square w-full rounded-xl bg-white object-contain" />
+              <div class="relative overflow-hidden bg-white">
+                <span class="absolute left-3 top-3 z-10 rounded bg-road px-2 py-1 text-xs font-extrabold uppercase tracking-wide text-white">This part in 3D</span>
+                <span class="absolute right-3 top-3 z-10 text-xs font-semibold text-slate-500">Drag to turn</span>
+                <photo-3d #pp class="aspect-square w-full" [src]="p.image" [alt]="p.display_name" [views]="partViews" />
+                <div class="flex flex-wrap justify-center gap-1.5 p-3">
+                  @for (v of partViews; track v.name) {
+                    <button class="rounded-full border px-3 py-1 text-xs font-bold transition" [class]="pp.view() === $index ? 'border-road bg-road text-white' : 'border-line bg-white/90 text-ink hover:border-road'" (click)="pp.show($index)">{{ v.name }}</button>
+                  }
+                </div>
+              </div>
             } @else if (p.kind === 'tyre') {
               <div class="rounded-xl border-2 border-line bg-panel p-6"><div class="mx-auto aspect-square max-w-[360px]"><tyre-graphic [size]="p.size" [loadSpeed]="p.load_speed" [category]="p.tyre_category" /></div></div>
             } @else {
@@ -149,6 +158,7 @@ export class ProductPage {
   qty = 2;
   views = VIEWS;
   photoViews = PHOTO_VIEWS;
+  partViews = PART_VIEWS;
   modelMode = signal(false);
 
   constructor() {

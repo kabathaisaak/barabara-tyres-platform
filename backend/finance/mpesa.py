@@ -65,6 +65,30 @@ def stk_push(phone: str, amount: int, account_ref: str, description: str):
     return {"simulated": False, "checkout_request_id": data["CheckoutRequestID"]}
 
 
+def stk_query(checkout_request_id: str):
+    """Ask Daraja how an STK push ended. Returns ("paid" | "failed" | "pending", description).
+
+    Used when the callback cannot reach this server (e.g. running on a PC without a public URL).
+    """
+    cfg = settings.MPESA
+    ts = datetime.now().strftime("%Y%m%d%H%M%S")
+    password = base64.b64encode(f"{cfg['SHORTCODE']}{cfg['PASSKEY']}{ts}".encode()).decode()
+    r = requests.post(
+        f"{BASE[cfg['ENV']]}/mpesa/stkpushquery/v1/query",
+        json={"BusinessShortCode": cfg["SHORTCODE"], "Password": password, "Timestamp": ts, "CheckoutRequestID": checkout_request_id},
+        headers={"Authorization": f"Bearer {_token()}"},
+        timeout=20,
+    )
+    data = r.json()
+    code = str(data.get("ResultCode", ""))
+    desc = data.get("ResultDesc") or data.get("errorMessage") or ""
+    if code == "0":
+        return "paid", desc
+    if code and code not in ("4999",):  # 4999 = still being processed
+        return "failed", desc
+    return "pending", desc
+
+
 def parse_callback(body: dict):
     """Return (checkout_request_id, success, receipt, description) from a Daraja callback body."""
     cb = body.get("Body", {}).get("stkCallback", {})

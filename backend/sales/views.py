@@ -63,10 +63,33 @@ def checkout(request):
     return Response({"order": OrderSerializer(order).data, "payment": {"id": payment.id, "status": payment.status, "method": payment.method, "reference": payment.reference}}, status=201)
 
 
+def _check_mpesa(p):
+    """If the Daraja callback hasn't arrived, ask Daraja directly (at most every 5 s per payment)."""
+    from django.core.cache import cache
+    from django.utils import timezone
+
+    from finance import mpesa
+    from finance.services import confirm_payment, fail_payment
+
+    if p.method != "mpesa" or p.status != "pending" or not p.checkout_request_id or mpesa.is_simulated():
+        return
+    if (timezone.now() - p.created_at).total_seconds() < 8 or not cache.add(f"stkq-{p.id}", 1, 5):
+        return
+    try:
+        state, desc = mpesa.stk_query(p.checkout_request_id)
+    except Exception:  # network or Daraja hiccup: keep waiting for the callback
+        return
+    if state == "paid":
+        confirm_payment(p, p.reference or p.checkout_request_id[-12:], desc)
+    elif state == "failed":
+        fail_payment(p, desc)
+
+
 @api_view(["GET"])
 @permission_classes([permissions.AllowAny])
 def payment_status(request, pk):
     p = get_object_or_404(Payment, pk=pk)
+    _check_mpesa(p)
     return Response({"id": p.id, "status": p.status, "reference": p.reference, "description": p.result_description})
 
 

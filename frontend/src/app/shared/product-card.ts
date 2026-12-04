@@ -20,7 +20,7 @@ import { Toast } from '../core/toast.service';
             <span class="text-xs font-bold uppercase tracking-wide">Photo coming soon</span>
           </span>
         }
-        @if (p.kind === 'tyre') { <span class="absolute bottom-2 right-2 rounded bg-flame px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">View in 3D</span> }
+        @if (p.kind === 'tyre' || p.image) { <span class="absolute bottom-2 right-2 rounded bg-flame px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">View in 3D</span> }
       </a>
       <a [routerLink]="['/product', p.id]" class="relative block bg-panel px-4 pb-3 pt-4 text-ink">
         <div class="flex items-start justify-between gap-2">
