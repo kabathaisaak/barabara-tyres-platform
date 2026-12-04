@@ -35,8 +35,11 @@ import { KesPipe } from '../core/format';
       <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Fixed prices, VAT included</p>
       <h2 class="text-4xl sm:text-5xl">Workshop services available</h2>
       <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        @for (s of services(); track s.id) {
-          <div class="group flex flex-col rounded-xl border-2 border-line border-t-4 border-t-road bg-white p-4 transition hover:-translate-y-0.5 hover:border-t-flame hover:shadow-lg">
+        @for (s of shownServices(); track s.id) {
+          <div class="group flex flex-col overflow-hidden rounded-xl border-2 border-line border-t-4 border-t-road bg-white p-4 transition hover:-translate-y-0.5 hover:border-t-flame hover:shadow-lg">
+            @if (photos[s.code]; as ph) {
+              <img [src]="ph" [alt]="s.name" loading="lazy" class="-mx-4 -mt-4 mb-4 aspect-[16/7] w-[calc(100%+2rem)] max-w-none object-cover transition duration-500 group-hover:scale-[1.03]" />
+            }
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-start gap-3">
                 <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-road-soft text-road-dark transition group-hover:bg-flame-soft group-hover:text-flame-dark">
@@ -201,12 +204,17 @@ export class ServicesPage {
   done = signal<{ title: string; number: string; text: string } | null>(null);
   picked = new Set<string>(['BAL']);
   gallery = [
-    { src: '/img/workshop-shopfront.webp', alt: 'All-terrain tyres stacked outside the shop', label: 'Fresh stock at the shop' },
+    { src: '/img/workshop-bay.webp', alt: 'Tyre changer and wheel balancer in the workshop bay', label: 'Our workshop bay' },
+    { src: '/img/tyre-fitting.webp', alt: 'Technician fitting a tyre on the tyre changer', label: 'Tyre fitting on the changer' },
     { src: '/img/wheel-balancing.webp', alt: 'Wheel on the computerised balancer', label: 'Computer wheel balancing' },
-    { src: '/img/tyre-stock.webp', alt: 'Rows of new all-terrain tyres', label: 'Tyres in stock today' },
-    { src: '/img/rim-showroom.webp', alt: 'Alloy rim on display in the showroom', label: 'Alloy rims fitted while you wait' },
+    { src: '/img/wheel-alignment.webp', alt: 'Alignment sensor clamped to a wheel', label: '4-wheel alignment' },
   ];
   perks = ['Estimate on your phone before any work starts', 'Trained technicians, every job on a job card', 'Pay by M-Pesa, card or cash, receipt by SMS', 'Track the job live with your job card number'];
+  photos: Record<string, string> = { FIT: '/img/tyre-fitting.webp', BAL: '/img/wheel-balancing.webp', ALN: '/img/wheel-alignment.webp' };
+  /** Services with a workshop photo first, so the photo cards fill the top row together. */
+  shownServices() {
+    return [...this.services()].sort((a, b) => Number(!this.photos[a.code]) - Number(!this.photos[b.code]));
+  }
   iconFor(code: string) {
     return code === 'RSA' ? 'road' : code === 'INS' ? 'check' : ['PUN', 'PAT', 'FIT', 'BAL', 'ALN', 'ROT', 'TUB', 'VAL'].includes(code) ? 'tyre' : 'tool';
   }
