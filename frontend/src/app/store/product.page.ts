@@ -21,19 +21,19 @@ import { Photo3D, PHOTO_VIEWS } from '../shared/photo-3d';
           <div class="min-w-0">
             @if (p.kind === 'tyre') {
               @let usePhoto = p.image && !modelMode();
-              <div class="relative overflow-hidden rounded-xl border-2 border-line bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef2f8_60%,#dfe6f1_100%)]">
+              <div class="relative overflow-hidden bg-white">
                 <span class="absolute left-3 top-3 z-10 rounded bg-road px-2 py-1 text-xs font-extrabold uppercase tracking-wide text-white">{{ usePhoto ? 'This tyre in 3D' : '3D model' }}</span>
                 <span class="absolute right-3 top-3 z-10 text-xs font-semibold text-slate-500">Drag to turn</span>
                 @if (usePhoto) {
                   <photo-3d #ph class="aspect-square w-full" [src]="p.image" [alt]="p.display_name" />
-                  <div class="flex flex-wrap justify-center gap-1.5 border-t border-line bg-white/70 p-3">
+                  <div class="flex flex-wrap justify-center gap-1.5 p-3">
                     @for (v of photoViews; track v.name) {
                       <button class="rounded-full border px-3 py-1 text-xs font-bold transition" [class]="ph.view() === $index ? 'border-road bg-road text-white' : 'border-line bg-white/90 text-ink hover:border-road'" (click)="ph.show($index)">{{ v.name }}</button>
                     }
                   </div>
                 } @else {
                   <tyre-3d #t3d class="aspect-square w-full" [views]="true" [size]="p.size" [category]="p.tyre_category" [pattern]="p.pattern" [loadSpeed]="p.load_speed" [brand]="p.brand.toUpperCase()" />
-                  <div class="flex flex-wrap justify-center gap-1.5 border-t border-line bg-white/70 p-3">
+                  <div class="flex flex-wrap justify-center gap-1.5 p-3">
                     @for (v of views; track v.name) {
                       <button class="rounded-full border px-3 py-1 text-xs font-bold transition" [class]="t3d.view() === $index ? 'border-road bg-road text-white' : 'border-line bg-white/90 text-ink hover:border-road'" (click)="t3d.show($index)">{{ v.name }}</button>
                     }
