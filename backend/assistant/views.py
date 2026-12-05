@@ -22,7 +22,7 @@ MAX_TURNS = 20  # chat turns kept from the browser
 MAX_CHARS = 1500  # per customer message
 MAX_TOOL_ROUNDS = 6
 
-SYSTEM = """You are the online shop assistant for Westlands Auto Tyres in Nairobi, Kenya: tyres (new, inspected grade, \
+SYSTEM = """You are the online shop assistant for Express Services Auto Care Westlands in Nairobi, Kenya: tyres (new, inspected grade, \
 commercial, motorcycle, 4x4, special), spare parts, rims, and a workshop (fitting, balancing, alignment, roadside help). \
 Prices are in KES and include VAT. Customers pay by M-Pesa, card, cash or bank transfer.
 

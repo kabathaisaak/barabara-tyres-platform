@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand: slate charcoal text, Westlands azure blue (primary) and flame orange (accent); red is for errors only. Display type is Archivo (expanded),
+/* Brand: slate charcoal text, Express azure blue (primary) and flame orange (accent); red is for errors only. Display type is Archivo (expanded),
    echoing the lettering moulded into a tyre sidewall. */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;

@@ -11,7 +11,7 @@ import { KesPipe, phoneDisplay } from '../core/format';
     <div class="rounded-lg border border-line bg-white p-5 text-sm print:border-0">
       <div class="flex flex-wrap justify-between gap-4 border-b border-line pb-4">
         <div>
-          <p class="display text-xl font-extrabold">Westlands Auto Tyres Ltd</p>
+          <p class="display text-xl font-extrabold">Express Services Auto Care Westlands Ltd</p>
           <p class="text-slate-500">Waiyaki Way, Westlands, Nairobi · KRA PIN P000000000X (sample)</p>
         </div>
         <div class="text-right">

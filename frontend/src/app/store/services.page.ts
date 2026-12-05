@@ -12,7 +12,7 @@ import { KesPipe } from '../core/format';
       <div class="wrap py-10">
         <div class="grid items-center gap-6 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px]">
           <div>
-            <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Westlands workshop</p>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-flame-dark">Express Services Auto Care workshop</p>
             <h1 class="max-w-3xl text-5xl sm:text-6xl">Tyre workshop, booking and <span class="text-flame">roadside help</span></h1>
             <p class="mt-3 max-w-2xl font-medium text-slate-600">Every job gets a job card: we inspect, send you an estimate to approve, assign a technician, check the work and release the car with a receipt.</p>
             <div class="mt-4 flex flex-wrap gap-3">
@@ -84,7 +84,7 @@ import { KesPipe } from '../core/format';
           <h2 class="mt-1 text-4xl leading-[1.1] sm:text-5xl">Book the <span class="hl-box inline-block">workshop</span></h2>
           <p class="mt-3 max-w-md font-medium text-slate-600">Choose a time and the services you need. We confirm by SMS, open a job card when you arrive and send you the estimate to approve before any work starts.</p>
           <div class="relative mt-6 hidden sm:block">
-            <img src="/img/workshop-shopfront.webp" alt="New all-terrain tyres stacked outside the Westlands shop" class="aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-xl" loading="lazy" />
+            <img src="/img/workshop-shopfront.webp" alt="New all-terrain tyres stacked outside the Express Services shop" class="aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-xl" loading="lazy" />
             <img src="/img/rim-showroom.webp" alt="Alloy rim on display" class="absolute -bottom-6 -right-3 w-[42%] rotate-3 rounded-xl border-4 border-white object-cover shadow-xl" loading="lazy" />
             <span class="absolute left-3 top-3 rounded-md bg-flame px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-white shadow">Westlands, Waiyaki Way</span>
           </div>

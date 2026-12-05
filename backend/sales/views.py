@@ -237,7 +237,7 @@ class QuotationViewSet(viewsets.ModelViewSet):
         q.status = "quoted"
         q.responded_at = timezone.now()
         q.save()
-        notify(q.customer, f"Westlands Auto: quotation {q.number} is KES {float(q.amount):,.0f}. Accept it on our tracking page.", q.number)
+        notify(q.customer, f"Express Auto Care: quotation {q.number} is KES {float(q.amount):,.0f}. Accept it on our tracking page.", q.number)
         return Response(QuotationSerializer(q).data)
 
     @action(detail=True, methods=["post"])

@@ -15,7 +15,7 @@ def start_payment(*, method, amount, order=None, job=None, phone="", card_refere
     cash and bank stay pending until staff confirm."""
     p = Payment.objects.create(order=order, job=job, method=method, amount=amount, phone=phone)
     if method == "mpesa":
-        res = mpesa.stk_push(phone, int(amount), (order or job).number, "Westlands")
+        res = mpesa.stk_push(phone, int(amount), (order or job).number, "Express Auto")
         p.checkout_request_id = res["checkout_request_id"]
         p.save(update_fields=["checkout_request_id"])
         if res.get("simulated"):

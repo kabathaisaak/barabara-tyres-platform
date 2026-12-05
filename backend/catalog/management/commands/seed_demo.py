@@ -214,7 +214,7 @@ FX = {"USD": D("129.30"), "JPY": D("0.8600"), "AED": D("35.20")}
 
 
 class Command(BaseCommand):
-    help = "Load demo data for the Westlands Auto Tyres platform"
+    help = "Load demo data for the Express Services Auto Care Westlands platform"
 
     def add_arguments(self, parser):
         parser.add_argument("--reset", action="store_true")

@@ -1,4 +1,4 @@
-"""Django settings for the Westlands Auto Tyres platform."""
+"""Django settings for the Express Services Auto Care Westlands platform."""
 import os
 from pathlib import Path
 
@@ -141,7 +141,7 @@ MPESA = {
 }
 BANK_DETAILS = {
     "bank": os.getenv("BANK_NAME", "Sample Bank Kenya"),
-    "account_name": os.getenv("BANK_ACCOUNT_NAME", "Westlands Auto Tyres Ltd"),
+    "account_name": os.getenv("BANK_ACCOUNT_NAME", "Express Services Auto Care Westlands Ltd"),
     "account_number": os.getenv("BANK_ACCOUNT_NUMBER", "0100 2345 6789"),
     "branch": os.getenv("BANK_BRANCH", "Westlands"),
 }

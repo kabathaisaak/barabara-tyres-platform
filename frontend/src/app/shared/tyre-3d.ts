@@ -77,7 +77,7 @@ export class Tyre3D implements OnDestroy {
   size = input('185/60R15');
   category = input('');
   loadSpeed = input('');
-  brand = input('WESTLANDS');
+  brand = input('EXPRESS');
   /** Tread pattern name, e.g. 'Ultra A/T' or 'Dueler H/T 684': picks the tread blocks. */
   pattern = input('');
   /** Showcase mode: endlessly moves between the camera VIEWS and can be dragged round. */

@@ -1,4 +1,4 @@
-# Westlands Auto Tyres Platform
+# Express Services Auto Care Westlands Platform
 
 An integrated **tyre sales, spare parts and automotive services management system** for a Kenyan business:
 online shop, workshop job cards, spare-parts importation, multi-warehouse inventory, customers, finance and reports.

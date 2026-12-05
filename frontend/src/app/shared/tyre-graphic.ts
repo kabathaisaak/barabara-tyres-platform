@@ -96,7 +96,7 @@ export class TyreGraphic {
   category = input('');
   spin = input(0);
   showText = input(true);
-  brand = input('WESTLANDS');
+  brand = input('EXPRESS');
   id = `tg${++uid}`;
   spokes = [0, 72, 144, 216, 288];
   Math = Math;
