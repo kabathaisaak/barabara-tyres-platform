@@ -23,7 +23,7 @@ import { AssistantChat } from '../shared/assistant-chat';
         </button>
         <a routerLink="/" class="flex shrink-0 items-center gap-2">
           <span class="grid h-9 w-9 place-items-center rounded-full border-4 border-asphalt bg-road"><span class="h-2.5 w-2.5 rounded-full bg-white"></span></span>
-          <span class="display text-2xl leading-none">Express Services<span class="block font-sans text-[11px] font-bold normal-case tracking-wide text-flame-dark">Auto Care Westlands</span></span>
+          <span class="display text-2xl leading-none">Express Services<span class="block font-sans text-xs font-extrabold uppercase tracking-wider text-flame-dark">Auto Care Westlands</span></span>
         </a>
         <div class="ml-auto flex items-center gap-2">
           <a routerLink="/track" class="hidden rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:text-ink sm:inline lg:hidden">Track order</a>
